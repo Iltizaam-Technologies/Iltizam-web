@@ -78,7 +78,7 @@ export function PrivacyPolicySection() {
             <div className="rounded-xl border border-primary/20 bg-primary/5 p-5">
               <h4 className="font-semibold text-foreground mb-3">C. Payment Information</h4>
               <p className="text-muted-foreground leading-relaxed">
-                Payments are processed by <strong className="text-foreground">Stripe</strong>, a secure third-party
+                Payments are processed by <strong className="text-foreground">Whop</strong>, a secure third-party
                 provider. We do not store or access your full payment card details.
               </p>
             </div>
@@ -114,7 +114,7 @@ export function PrivacyPolicySection() {
             <div>
               <h4 className="font-semibold text-foreground mb-2">A. Essential Service Providers</h4>
               <ul className="ml-4 list-disc space-y-1">
-                <li>Stripe (payment processing)</li>
+                <li>Whop (payment processing and subscription management)</li>
                 <li>Cloud hosting providers (secure data storage)</li>
                 <li>Notification services (for push reminders)</li>
               </ul>

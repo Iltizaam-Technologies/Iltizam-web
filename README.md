@@ -17,7 +17,7 @@ Configure environment variables locally or in your hosting environment (do not c
 
 ## Core Capabilities
 
-- **User Web Portal & Subscriptions:** Account authentication, subscription management, and Stripe checkout/billing portal flows.
+- **User Web Portal & Subscriptions:** Account authentication, subscription management, and Whop checkout for Pro plans (monthly and yearly).
 - **Admin Dashboard & Reporting:** Live database-backed admin reporting, user management, goal monitoring, and account oversight.
 
 ## Local Development & Verification

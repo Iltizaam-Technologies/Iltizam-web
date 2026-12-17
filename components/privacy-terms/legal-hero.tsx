@@ -52,7 +52,7 @@ export function LegalHero({
             <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Payments</p>
             <p className="mt-1 flex items-center gap-1.5 font-semibold text-foreground">
               <CreditCard className="h-4 w-4 shrink-0 text-primary" />
-              Secured via Stripe
+              Secured via Whop
             </p>
           </div>
         </div>

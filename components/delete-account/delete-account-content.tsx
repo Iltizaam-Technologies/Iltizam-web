@@ -112,6 +112,12 @@ export function DeleteAccountContent() {
             ))}
           </ul>
 
+          <p className="text-muted-foreground leading-relaxed">
+            If you have an active Pro subscription, deleting your account cancels it with Whop immediately, so
+            you will not be charged again. If the subscription cannot be cancelled at that moment, your account
+            is kept and you are asked to try again.
+          </p>
+
           <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5">
             <div className="flex gap-3">
               <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
@@ -120,7 +126,7 @@ export function DeleteAccountContent() {
                 <p>
                   We may retain limited information where required by applicable law or for legitimate security and
                   fraud-prevention purposes. Any retained information is stored only for the period required by law
-                  or legitimate business obligations (for example, payment records processed by Stripe may be kept
+                  or legitimate business obligations (for example, payment records processed by Whop may be kept
                   as required for tax, accounting, or dispute resolution).
                 </p>
               </div>

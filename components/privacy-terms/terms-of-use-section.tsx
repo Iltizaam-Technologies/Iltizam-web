@@ -98,7 +98,11 @@ export function TermsOfUseSection() {
             <CardTitle>6. Payments & Subscriptions</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
-            <p>Subscriptions are processed securely via Stripe.</p>
+            <p>
+              Subscriptions are processed securely via Whop. Pro is available as a monthly or yearly plan and
+              renews automatically until you cancel. You can manage or cancel your subscription from your Whop
+              account.
+            </p>
             <div className="rounded-xl bg-muted/40 p-5">
               <h4 className="font-semibold text-foreground mb-3">Refund Policy</h4>
               <ul className="ml-4 list-disc space-y-2">
