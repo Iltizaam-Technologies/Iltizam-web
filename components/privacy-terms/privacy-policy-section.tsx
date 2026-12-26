@@ -1,6 +1,51 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { LEGAL } from "./legal-constants"
 
+/** Keep in step with what the backend really sends to each service. */
+const SERVICE_PROVIDERS = [
+  {
+    name: "Groq",
+    purpose: "AI coach replies and task suggestions",
+    shared:
+      "When you message the AI coach, we send Groq your message, recent messages from the same chat, the answers you gave when you joined (such as your personality type, main struggle, main life focus and coaching style), your commitment statement, and a summary of your progress. The summary includes the titles of your active goals, the names and streaks of your active habits, and your promise and focus session totals. When you ask for task suggestions, we send the goal's title, description and category, and the tasks already on it.",
+  },
+  {
+    name: "Meta (WhatsApp)",
+    purpose: "WhatsApp reminders",
+    shared:
+      "If you save a phone number and WhatsApp notifications are on, we send Meta your phone number and the text of each reminder or announcement. Meta tells us whether the message was delivered or read. Saving a number turns WhatsApp notifications on. You can turn them off in your Profile.",
+  },
+  {
+    name: "Expo",
+    purpose: "push notifications",
+    shared:
+      "We send Expo your device's push notification token and the text of each notification. Expo passes it to Google (Android) or Apple (iPhone) for delivery to your device.",
+  },
+  {
+    name: "Resend",
+    purpose: "email delivery",
+    shared:
+      "If you ask to reset your password, we send Resend your email address and the email with your reset code. If you use the contact form on our website, your name, email address, subject and message are emailed to us through Resend.",
+  },
+  {
+    name: "Whop",
+    purpose: "payment processing and subscription management",
+    shared:
+      "When you start a Pro checkout, we send Whop your Iltizaam account ID and the plan you chose. You give your payment details directly to Whop. Whop tells us your subscription status and when the paid period ends, and we may use the email address from your purchase to match it to your account. If you delete your account, we ask Whop to cancel any active subscription.",
+  },
+  {
+    name: "HarmonWeb",
+    purpose: "hosting for the App's server and database",
+    shared: "Your account information and the content you save in the App are stored there.",
+  },
+  {
+    name: "Vercel",
+    purpose: "hosting for our website",
+    shared:
+      "Vercel receives the technical information your browser sends when you visit, such as your IP address.",
+  },
+]
+
 export function PrivacyPolicySection() {
   return (
     <section id="privacy" className="scroll-mt-24 mb-20">
@@ -110,15 +155,17 @@ export function PrivacyPolicySection() {
             <CardTitle>4. Sharing Your Information</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
-            <p>We only share data with:</p>
+            <p>We share data with:</p>
             <div>
               <h4 className="font-semibold text-foreground mb-2">A. Essential Service Providers</h4>
-              <ul className="ml-4 list-disc space-y-1">
-                <li>Whop (payment processing and subscription management)</li>
-                <li>Cloud hosting providers (secure data storage)</li>
-                <li>Notification services (for push reminders)</li>
+              <ul className="ml-4 list-disc space-y-3">
+                {SERVICE_PROVIDERS.map((provider) => (
+                  <li key={provider.name}>
+                    <strong className="text-foreground">{provider.name}</strong> ({provider.purpose}).{" "}
+                    {provider.shared}
+                  </li>
+                ))}
               </ul>
-              <p className="mt-2">All third parties follow strict data protection standards.</p>
             </div>
             <div>
               <h4 className="font-semibold text-foreground mb-2">B. Legal Requirements</h4>
