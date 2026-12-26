@@ -23,10 +23,6 @@ export function ProviderConfiguration() {
           <li>WHATSAPP_TEMPLATE_NAME</li>
           <li>WHATSAPP_VERIFY_TOKEN</li>
         </ul>
-        <p className="text-sm text-muted-foreground">
-          Broadcasts on this page use the existing notification API. A green &quot;Connected&quot; state is not shown
-          here because this screen does not test Meta.
-        </p>
       </div>
     </div>
   )

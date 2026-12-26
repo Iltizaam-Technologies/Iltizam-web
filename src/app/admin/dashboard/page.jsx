@@ -76,7 +76,7 @@ export default function AdminDashboard() {
                   loading={chartsLoading}
                 />
               </div>
-              <div className="hidden lg:block">
+              <div>
                 <Sidebar signupsThisWeek={stats?.users?.signupsThisWeek} />
               </div>
             </div>

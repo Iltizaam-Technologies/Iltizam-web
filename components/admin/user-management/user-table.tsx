@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Search, MoreVertical, Eye, Lock } from "lucide-react"
+import { Search, Eye } from "lucide-react"
 import { UserAvatar } from "./user-avatar"
 
 export interface User {
@@ -125,9 +125,6 @@ export function UserTable({ users, searchQuery, setSearchQuery, filterStatus, se
                       <Eye size={16} />
                       View
                     </Link>
-                    <button className="p-2 hover:bg-muted rounded-lg transition">
-                      <MoreVertical size={18} className="text-muted-foreground" />
-                    </button>
                   </td>
                 </tr>
               )
@@ -174,15 +171,6 @@ export function UserTable({ users, searchQuery, setSearchQuery, filterStatus, se
                       <Eye size={14} />
                       View
                     </Link>
-                    <button
-                      type="button"
-                      disabled
-                      title="Deactivate is unavailable. Users have no suspended flag."
-                      className="flex-1 flex items-center justify-center gap-2 px-3 py-2 border border-border rounded-lg text-xs font-medium text-muted-foreground opacity-60 cursor-not-allowed"
-                    >
-                      <Lock size={14} />
-                      Deactivate unavailable
-                    </button>
                   </div>
                 </div>
               )}

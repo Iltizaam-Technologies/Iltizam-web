@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react"
 import { AdminNav } from "../../../../components/admin/admin-nav"
 import { Footer } from "../../../../components/footer"
-import { AIInsights } from "../../../../components/mood-analytics/ai-insights"
 import { EmotionalRiskFlags } from "../../../../components/mood-analytics/emotional-risk-flags"
 import { MoodAnalyticsHeader } from "../../../../components/mood-analytics/header"
 import { MoodDistribution } from "../../../../components/mood-analytics/mood-distribution"
@@ -47,7 +46,6 @@ export default function MoodAnalyticsPage() {
               <MoodDistribution distribution={distribution} loading={loading} />
             </div>
             <EmotionalRiskFlags riskData={riskFlags} loading={loading} />
-            <AIInsights />
           </div>
         </main>
       </div>

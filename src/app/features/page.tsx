@@ -1,4 +1,3 @@
-import { FeatureTestimonials } from "../../../components/features/feature-testimonials"
 import { FeaturesCTA } from "../../../components/features/features-cta"
 import { FeaturesGrid } from "../../../components/features/features-grid"
 import { FeaturesHero } from "../../../components/features/features-hero"
@@ -20,7 +19,6 @@ export default function FeaturesPage() {
       <FeaturesHero />
       <FeaturesGrid />
       <HighlightedFeatures />
-      <FeatureTestimonials />
       <FeaturesCTA />
       <Footer />
     </main>

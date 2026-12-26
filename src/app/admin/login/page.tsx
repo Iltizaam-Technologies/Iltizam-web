@@ -16,7 +16,6 @@ export default function AdminLoginPage() {
   const router = useRouter()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [rememberMe, setRememberMe] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
 
@@ -129,7 +128,7 @@ export default function AdminLoginPage() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="admin@iltizam.com"
+                    placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -158,21 +157,6 @@ export default function AdminLoginPage() {
                     disabled={isLoading}
                     className="border-border bg-input"
                   />
-                </div>
-
-                {/* Remember Me */}
-                <div className="flex items-center gap-2">
-                  <input
-                    id="remember"
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    disabled={isLoading}
-                    className="h-4 w-4 rounded border-border"
-                  />
-                  <label htmlFor="remember" className="text-sm text-muted-foreground">
-                    Remember me
-                  </label>
                 </div>
 
                 {/* Login Button */}

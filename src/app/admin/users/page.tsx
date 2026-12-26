@@ -6,6 +6,7 @@ import { UserManagementHeader } from "../../../../components/admin/user-manageme
 import { UserTable, type User } from "../../../../components/admin/user-management/user-table"
 import { Footer } from "../../../../components/footer"
 import { getUsers } from "@/lib/admin-api"
+import { useDebounced } from "@/lib/use-debounced"
 
 function mapSubscriptionToStatus(subscriptionStatus?: string): "Active" | "Inactive" | "Suspended" {
   if (!subscriptionStatus) return "Inactive"
@@ -52,6 +53,7 @@ function mapFilterToUserFilter(ui: string): "active" | "inactive" | "suspended" 
 
 export default function UserManagementPage() {
   const [searchQuery, setSearchQuery] = useState("")
+  const search = useDebounced(searchQuery.trim())
   const [filterStatus, setFilterStatus] = useState("all")
   const [filterRole, setFilterRole] = useState("all")
   const [users, setUsers] = useState<User[]>([])
@@ -69,6 +71,7 @@ export default function UserManagementPage() {
       limit,
       role: filterRole === "all" ? undefined : filterRole,
       userFilter: mapFilterToUserFilter(filterStatus),
+      search: search || undefined,
     })
       .then((res) => {
         if (cancelled) return
@@ -99,7 +102,7 @@ export default function UserManagementPage() {
     return () => {
       cancelled = true
     }
-  }, [pagination.page, filterStatus, filterRole])
+  }, [pagination.page, filterStatus, filterRole, search])
 
   return (
     <div className="min-h-screen bg-background">
@@ -113,13 +116,13 @@ export default function UserManagementPage() {
                 {error}
               </div>
             )}
-            {loading && !users.length ? (
+            {loading && !users.length && !searchQuery && !search ? (
               <div className="py-12 text-center text-muted-foreground">Loading users…</div>
             ) : (
               <UserTable
                 users={users}
                 searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
+                setSearchQuery={(v) => { setPagination((p) => ({ ...p, page: 1 })); setSearchQuery(v) }}
                 filterStatus={filterStatus}
                 setFilterStatus={(v) => { setPagination((p) => ({ ...p, page: 1 })); setFilterStatus(v) }}
                 filterRole={filterRole}

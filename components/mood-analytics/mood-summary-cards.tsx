@@ -22,7 +22,7 @@ export function MoodSummaryCards({ summary, loading }: MoodSummaryCardsProps) {
       icon: <Calendar className="w-6 h-6 text-primary" />,
       title: "Happiest Day",
       value: summary?.happiestDay ?? "—",
-      caption: "Peak engagement",
+      caption: "Highest average mood",
       badge: false,
     },
     {
@@ -36,7 +36,7 @@ export function MoodSummaryCards({ summary, loading }: MoodSummaryCardsProps) {
       icon: <Activity className="w-6 h-6 text-primary" />,
       title: "Emotional Engagement Rate",
       value: summary ? `${summary.engagementRate ?? 0}%` : "—",
-      caption: "Users logging moods regularly",
+      caption: "Users who logged a mood",
       badge: false,
     },
   ]
