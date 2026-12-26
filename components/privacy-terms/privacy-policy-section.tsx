@@ -97,11 +97,31 @@ export function PrivacyPolicySection() {
                   <strong className="text-foreground">Password</strong> — securely hashed; never stored in plain text
                 </li>
                 <li>
-                  <strong className="text-foreground">Profile photo</strong> — optional
+                  <strong className="text-foreground">Sign-up answers</strong> — such as your personality type, main struggle, life focus, coaching style and
+                  commitment statement; used to personalize your coaching
                 </li>
                 <li>
-                  <strong className="text-foreground">Journal entries, reflections, chat inputs</strong> — used only to
-                  personalize your accountability experience and generate AI-based coaching responses
+                  <strong className="text-foreground">Goals, tasks and habits</strong> — including your progress; used to track your commitments and to
+                  personalize your coaching
+                </li>
+                <li>
+                  <strong className="text-foreground">Savings goals</strong> — the names, amounts and deadlines you enter
+                </li>
+                <li>
+                  <strong className="text-foreground">Journal entries and moods</strong> — saved so you can look back on them. We also use moods in
+                  reports that help us understand how people are doing. The text of your journal entries is not sent to
+                  the AI coach
+                </li>
+                <li>
+                  <strong className="text-foreground">AI coach chats</strong> — kept on your phone, and sent to our AI provider to create replies
+                </li>
+                <li>
+                  <strong className="text-foreground">Community activity</strong> — your posts, comments, likes, reports and blocks. Your posts and
+                  comments are shown to other users with your name
+                </li>
+                <li>
+                  <strong className="text-foreground">Contact messages</strong> — your name, email address, subject and message when you use the contact
+                  form on our website
                 </li>
               </ul>
             </div>
@@ -114,14 +134,33 @@ export function PrivacyPolicySection() {
                   updates
                 </li>
                 <li>
-                  <strong className="text-foreground">Device information</strong> — may include device type, version,
-                  and basic usage logs
+                  <strong className="text-foreground">Device type</strong> — whether your phone is an Android phone or an iPhone, saved with the push
+                  notification token
+                </li>
+                <li>
+                  <strong className="text-foreground">Server logs</strong> — technical records of requests to our servers, such as your IP address
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-xl bg-muted/40 p-5">
+              <h4 className="font-semibold text-foreground mb-3">C. Phone Permissions</h4>
+              <ul className="space-y-2 text-muted-foreground ml-4 list-disc leading-relaxed">
+                <li>
+                  <strong className="text-foreground">Microphone</strong> — used only if you speak to the AI coach. Your phone&apos;s own speech service
+                  turns your voice into text, and may send the audio to Google or Apple to do so. We receive only the
+                  text you send
+                </li>
+                <li>
+                  <strong className="text-foreground">Accessibility (Android)</strong> — used only if you turn it on for focus mode. It lets the App see
+                  which app is open, so it can bring you back or take you out of an app you blocked. This information stays on
+                  your phone
                 </li>
               </ul>
             </div>
 
             <div className="rounded-xl border border-primary/20 bg-primary/5 p-5">
-              <h4 className="font-semibold text-foreground mb-3">C. Payment Information</h4>
+              <h4 className="font-semibold text-foreground mb-3">D. Payment Information</h4>
               <p className="text-muted-foreground leading-relaxed">
                 Payments are processed by <strong className="text-foreground">Whop</strong>, a secure third-party
                 provider. We do not store or access your full payment card details.
@@ -166,6 +205,7 @@ export function PrivacyPolicySection() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-3">We have data protection agreements with these providers.</p>
             </div>
             <div>
               <h4 className="font-semibold text-foreground mb-2">B. Legal Requirements</h4>
@@ -182,28 +222,16 @@ export function PrivacyPolicySection() {
           </CardHeader>
           <CardContent className="text-muted-foreground leading-relaxed">
             <p>
-              We implement industry-standard security measures, including encryption, hashed passwords, access controls,
-              and secure servers. No method of electronic transmission is 100% secure, but we take all reasonable steps
-              to protect your information.
+              Connections to our servers are encrypted, passwords are hashed, and only authorized staff can use our
+              admin tools. No method of electronic transmission is 100% secure, but we take reasonable steps to protect
+              your information.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>6. Children & Under-18 Users</CardTitle>
-          </CardHeader>
-          <CardContent className="text-muted-foreground leading-relaxed">
-            <p>
-              Users under 18 may use the App with parental knowledge or consent. We do not knowingly collect extra
-              information beyond what is required for functionality.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>7. User Rights</CardTitle>
+            <CardTitle>6. User Rights</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground leading-relaxed">
             <p className="mb-3">You can request at any time to:</p>
@@ -225,36 +253,35 @@ export function PrivacyPolicySection() {
 
         <Card>
           <CardHeader>
-            <CardTitle>8. Data Retention</CardTitle>
+            <CardTitle>7. Data Storage and Retention</CardTitle>
+          </CardHeader>
+          <CardContent className="text-muted-foreground leading-relaxed">
+            <p className="mb-3">
+              Your account information and the content you save in the App are stored in the United States.
+            </p>
+            <p className="mb-3">
+              We keep your data as long as your account is active. If you delete your account, your data is permanently
+              removed from our live systems, except where we are legally required to keep it.
+            </p>
+            <p>Backups, server logs and messages sent through our website contact form are kept for 60 days.</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>8. Cookies and Device Storage</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground leading-relaxed">
             <p>
-              We keep your data as long as your account is active. If you delete your account, your data is permanently
-              removed except where legally required.
+              The App and our website do not use cookies. The App keeps you signed in, and saves your AI coach chats, using
+              storage on your phone. Our website uses your browser&apos;s storage to remember your light or dark theme.
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader>
-            <CardTitle>9. Cookies</CardTitle>
-          </CardHeader>
-          <CardContent className="text-muted-foreground leading-relaxed">
-            <p className="mb-3">The App uses cookies and similar technologies for:</p>
-            <ul className="ml-4 list-disc space-y-1">
-              <li>Authentication</li>
-              <li>Session management</li>
-              <li>Personalization</li>
-            </ul>
-            <p className="mt-3">
-              You can disable cookies through your device settings, but the App may not function fully.
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>10. Changes to This Policy</CardTitle>
+            <CardTitle>9. Changes to This Policy</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground leading-relaxed">
             <p>

@@ -27,7 +27,7 @@ const REMOVED_DATA = [
   "Financial goals and related data",
   "Community posts, comments, and likes",
   "In-app notifications and push notification tokens",
-  "AI coaching chat history stored on our servers",
+  "AI coaching chats, which are kept only on your phone",
 ]
 
 export function DeleteAccountContent() {
@@ -98,7 +98,7 @@ export function DeleteAccountContent() {
         <CardContent className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
             Account deletion is <strong className="text-foreground">permanent</strong> and cannot be undone. The
-            following data associated with your account is removed from our servers:
+            following data associated with your account is removed:
           </p>
           <ul className="grid gap-2 sm:grid-cols-2">
             {REMOVED_DATA.map((item) => (
@@ -128,6 +128,10 @@ export function DeleteAccountContent() {
                   fraud-prevention purposes. Any retained information is stored only for the period required by law
                   or legitimate business obligations (for example, payment records processed by Whop may be kept
                   as required for tax, accounting, or dispute resolution).
+                </p>
+                <p>
+                  Messages you sent through our website contact form are not linked to your account, so deleting your
+                  account does not remove them. We keep those messages, backups and server logs for 60 days.
                 </p>
               </div>
             </div>
