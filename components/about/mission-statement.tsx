@@ -20,7 +20,7 @@ export function MissionStatement() {
               strong personal discipline through AI-guided routines, emotional support, and consistent accountability.
             </p>
             <p className="text-lg text-foreground/70 leading-relaxed">
-              We believe that commitment is not just about willpower—it's about having a trusted companion that
+              We believe that commitment is not just about willpower—it&apos;s about having a trusted companion that
               understands your challenges and guides you toward sustainable success.
             </p>
           </div>

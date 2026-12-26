@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import { BrandLogo } from "@/components/brand-logo"
@@ -16,9 +17,9 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            <a href="/" className="text-sm text-foreground hover:text-primary transition-colors font-medium">
+            <Link href="/" className="text-sm text-foreground hover:text-primary transition-colors font-medium">
               Home
-            </a>
+            </Link>
             <a href="/about" className="text-sm text-foreground hover:text-primary transition-colors font-medium">
               About
             </a>
@@ -51,9 +52,9 @@ export function Header() {
         {/* Mobile Navigation */}
         {isOpen && (
           <nav className="md:hidden mt-4 pb-4 space-y-4 border-t border-border pt-4">
-            <a href="/" className="block text-sm text-foreground hover:text-primary transition-colors">
+            <Link href="/" onClick={() => setIsOpen(false)} className="block text-sm text-foreground hover:text-primary transition-colors">
               Home
-            </a>
+            </Link>
             <a href="/about" className="block text-sm text-foreground hover:text-primary transition-colors">
               About
             </a>

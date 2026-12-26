@@ -21,6 +21,8 @@ jobs:
       - run: npm ci
       - name: Check types
         run: npx tsc --noEmit
+      - name: Check code style
+        run: npm run lint
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: "1"

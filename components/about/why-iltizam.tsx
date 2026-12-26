@@ -32,8 +32,8 @@ export function WhyIltizam() {
             <div className="space-y-4">
               <h3 className="text-2xl font-bold text-foreground">The Problem</h3>
               <p className="text-lg text-foreground/70 leading-relaxed">
-                In today's world, distraction is everywhere. We set ambitious goals but struggle with inconsistency.
-                Without accountability, even the best intentions fade. That's where ILTIZAAM comes in.
+                In today&apos;s world, distraction is everywhere. We set ambitious goals but struggle with inconsistency.
+                Without accountability, even the best intentions fade. That&apos;s where ILTIZAAM comes in.
               </p>
             </div>
 
