@@ -355,6 +355,36 @@ export function deleteCommunityPost(id: string): Promise<void> {
   return apiRequest<void>(`/api/community/posts/${id}`, { method: "DELETE" });
 }
 
+export interface CommunityReportItem {
+  type: "post" | "comment";
+  itemId: string;
+  /** Title of the post, or of the post the comment is on. */
+  title: string;
+  content: string;
+  author: { id: string; name: string };
+  reports: { reason: string; details?: string; createdAt: string }[];
+}
+
+export interface CommunityReportsResponse {
+  items: CommunityReportItem[];
+  pagination: { page: number; limit: number; total: number; totalPages: number };
+}
+
+export function getCommunityReports(page = 1): Promise<CommunityReportsResponse> {
+  return apiRequest<CommunityReportsResponse>(`/api/admin/community/reports?page=${page}`);
+}
+
+export function resolveCommunityReport(
+  type: CommunityReportItem["type"],
+  itemId: string,
+  action: "remove" | "keep"
+): Promise<void> {
+  return apiRequest<void>("/api/admin/community/reports/resolve", {
+    method: "POST",
+    body: JSON.stringify({ type, itemId, action }),
+  });
+}
+
 export interface UserGrowthPoint {
   month: string;
   usersRegistered: number;
