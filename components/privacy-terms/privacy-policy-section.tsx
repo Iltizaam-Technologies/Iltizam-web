@@ -25,7 +25,7 @@ const SERVICE_PROVIDERS = [
     name: "Resend",
     purpose: "email delivery",
     shared:
-      "If you ask to reset your password, we send Resend your email address and the email with your reset code. If you use the contact form on our website, your name, email address, subject and message are emailed to us through Resend.",
+      "When you confirm your email address or ask to reset your password, we send Resend your email address and the email with your code. If you use the contact form on our website, your name, email address, subject and message are emailed to us through Resend.",
   },
   {
     name: "Whop",
