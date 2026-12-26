@@ -52,6 +52,7 @@ export default function CommunityModerationPage() {
   useEffect(() => {
     // Loaded each time it is opened, because the reports view can change it.
     if (view === "posts") fetchPosts(pagination.page)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, pagination.page, filterDeleted])
 
   function handleDelete(postId: string) {

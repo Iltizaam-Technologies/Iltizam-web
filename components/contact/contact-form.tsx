@@ -61,7 +61,7 @@ export function ContactForm() {
         <div className="bg-card rounded-lg border border-border p-8 shadow-sm">
           {submitted && (
             <div className="mb-6 p-4 bg-primary/10 border border-primary/20 rounded-lg">
-              <p className="text-primary font-medium">Thank you for your message! We'll get back to you soon.</p>
+              <p className="text-primary font-medium">Thank you for your message! We&apos;ll get back to you soon.</p>
             </div>
           )}
           {error && (
