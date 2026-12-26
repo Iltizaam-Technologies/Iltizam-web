@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge"
-import { Mail, MapPin, Shield, CreditCard, Users, RefreshCw } from "lucide-react"
+import { Mail, MapPin, Shield, CreditCard, Users } from "lucide-react"
 import { LEGAL } from "./legal-constants"
 
 type LegalHeroProps = {
@@ -19,7 +19,7 @@ export function LegalHero({
       <div className="container relative mx-auto max-w-5xl px-4 py-14 md:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <Badge className="mb-4 bg-secondary text-secondary-foreground px-3 py-1 text-xs font-medium">
-            Legal · App Store & Play Store ready
+            Legal
           </Badge>
           <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">{title}</h1>
           <p className="mt-3 text-lg text-muted-foreground md:text-xl">{subtitle}</p>
@@ -66,13 +66,6 @@ export function LegalHero({
             <Badge className="gap-1.5 border border-border bg-background py-1.5">
               <Users className="h-3.5 w-3.5" />
               Community posts & comments
-            </Badge>
-            <Badge className="gap-1.5 border border-border bg-background py-1.5">
-              Users under 18 allowed
-            </Badge>
-            <Badge className="gap-1.5 border border-border bg-background py-1.5">
-              <RefreshCw className="h-3.5 w-3.5" />
-              7–14 day refund (first-time)
             </Badge>
           </div>
         )}
