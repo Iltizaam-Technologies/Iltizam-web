@@ -16,7 +16,7 @@ export function ContactHero() {
           Get in <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Touch</span>
         </h1>
         <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-          We're here to answer your questions and guide your ILTIZAAM journey. Let's start a conversation.
+          We&apos;re here to answer your questions and guide your ILTIZAAM journey. Let&apos;s start a conversation.
         </p>
       </div>
     </section>

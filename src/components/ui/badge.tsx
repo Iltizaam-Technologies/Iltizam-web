@@ -1,6 +1,6 @@
 import React from "react"
 
-type PropsWithChildren<T = {}> = React.PropsWithChildren<T>
+type PropsWithChildren<T> = React.PropsWithChildren<T>
 
 export const Badge: React.FC<
   PropsWithChildren<{ className?: string }>
