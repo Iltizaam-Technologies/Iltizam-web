@@ -28,21 +28,21 @@ export function Header() {
             <a href="/contact" className="text-sm text-foreground hover:text-primary transition-colors font-medium">
               Contact
             </a>
-            <a href="#testimonials" className="text-sm text-foreground hover:text-primary transition-colors font-medium">
-              Testimonials
+            <a href="/pricing" className="text-sm text-foreground hover:text-primary transition-colors font-medium">
+              Pricing
             </a>
             <div className="flex items-center gap-4 border-l border-border pl-4">
               <ThemeToggle />
-              <button className="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity shadow-sm">
+              <a href="/download" className="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity shadow-sm">
                 Get Started
-              </button>
+              </a>
             </div>
           </nav>
 
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-4 md:hidden">
             <ThemeToggle />
-            <button onClick={() => setIsOpen(!isOpen)}>
+            <button onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen}>
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
@@ -63,12 +63,12 @@ export function Header() {
             <a href="/contact" className="block text-sm text-foreground hover:text-primary transition-colors">
               Contact
             </a>
-            <a href="#testimonials" className="block text-sm text-foreground hover:text-primary transition-colors">
-              Testimonials
+            <a href="/pricing" className="block text-sm text-foreground hover:text-primary transition-colors">
+              Pricing
             </a>
-            <button className="w-full bg-primary text-primary-foreground px-6 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity shadow-sm">
+            <a href="/download" className="block text-center bg-primary text-primary-foreground px-6 py-2 rounded-lg font-medium text-sm hover:opacity-90 transition-opacity shadow-sm">
               Get Started
-            </button>
+            </a>
           </nav>
         )}
       </div>

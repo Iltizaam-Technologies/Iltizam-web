@@ -128,6 +128,16 @@ export function loginAdmin(email: string, password: string): Promise<LoginRespon
   });
 }
 
+/** Always succeeds for a valid address, so it never shows whether an account exists. */
+export function requestPasswordCode(email: string): Promise<{ message: string }> {
+  return apiRequest("/api/auth/forgot-password", { method: "POST", body: JSON.stringify({ email }) });
+}
+
+/** The reply's token is ignored: the admin then signs in as usual, which checks their role. */
+export async function resetPasswordWithCode(input: { email: string; code: string; password: string }): Promise<void> {
+  await apiRequest("/api/auth/reset-password", { method: "POST", body: JSON.stringify(input) });
+}
+
 export function getAdminMe(): Promise<Record<string, unknown>> {
   return apiRequest<Record<string, unknown>>("/api/admin/me");
 }
@@ -171,6 +181,8 @@ export function getUsers(params?: {
   /** Prefer over subscriptionStatus for admin list filters (aligned with dashboard KPI). */
   userFilter?: "active" | "inactive" | "suspended";
   subscriptionStatus?: string;
+  /** Part of a name or email. */
+  search?: string;
 }): Promise<AdminUsersResponse> {
   const search = new URLSearchParams();
   if (params?.page != null) search.set("page", String(params.page));
@@ -178,6 +190,7 @@ export function getUsers(params?: {
   if (params?.role) search.set("role", params.role);
   if (params?.userFilter) search.set("userFilter", params.userFilter);
   if (params?.subscriptionStatus) search.set("subscriptionStatus", params.subscriptionStatus);
+  if (params?.search) search.set("search", params.search);
   const q = search.toString();
   return apiRequest<AdminUsersResponse>(`/api/admin/users${q ? `?${q}` : ""}`);
 }
@@ -280,12 +293,15 @@ export function getAdminGoals(params?: {
   limit?: number;
   status?: string;
   category?: string;
+  /** Part of a goal title, or of its owner's name. */
+  search?: string;
 }): Promise<AdminGoalsResponse> {
   const search = new URLSearchParams();
   if (params?.page != null) search.set("page", String(params.page));
   if (params?.limit != null) search.set("limit", String(params.limit));
   if (params?.status) search.set("status", params.status);
   if (params?.category) search.set("category", params.category);
+  if (params?.search) search.set("search", params.search);
   const q = search.toString();
   return apiRequest<AdminGoalsResponse>(`/api/admin/goals${q ? `?${q}` : ""}`);
 }

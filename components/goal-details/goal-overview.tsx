@@ -51,7 +51,7 @@ export function GoalOverview({ goal: goalProp }: GoalOverviewProps) {
     endDate: "—",
     description: "No description.",
   }
-  const typeConfig = goalTypeConfig[goal.type as keyof typeof goalTypeConfig] ?? { bg: "bg-muted", text: "text-muted-foreground" }
+  const typeConfig = goalTypeConfig[goal.type.toLowerCase() as keyof typeof goalTypeConfig] ?? { bg: "bg-muted", text: "text-muted-foreground" }
   const statusBadge = statusConfig[goal.status as keyof typeof statusConfig] ?? statusConfig["In Progress"]
 
   return (
@@ -114,15 +114,6 @@ export function GoalOverview({ goal: goalProp }: GoalOverviewProps) {
         <div className="mb-6 border-t border-border pt-6">
           <h3 className="text-sm font-semibold text-foreground mb-3">Description</h3>
           <p className="text-sm text-muted-foreground leading-relaxed">{goal.description}</p>
-        </div>
-
-        <div className="flex gap-3 pt-6 border-t border-border">
-          <button className="flex-1 px-4 py-2.5 bg-primary text-primary-foreground rounded-lg font-medium hover:bg-primary/90 transition">
-            Mark as Completed
-          </button>
-          <button className="flex-1 px-4 py-2.5 border border-border text-foreground rounded-lg font-medium hover:bg-muted transition">
-            Archive Goal
-          </button>
         </div>
       </CardContent>
     </Card>

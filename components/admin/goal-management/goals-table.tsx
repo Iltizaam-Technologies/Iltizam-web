@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Search, MoreVertical, Eye, Archive } from "lucide-react"
+import { Search, Eye } from "lucide-react"
 
 export interface Goal {
   id: string
@@ -64,7 +64,7 @@ export function GoalsTable({
     const matchesSearch =
       goal.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       goal.ownerName.toLowerCase().includes(searchQuery.toLowerCase())
-    const matchesType = goalType === "all" || goal.goalType === goalType
+    const matchesType = goalType === "all" || goal.goalType.toLowerCase() === goalType
     const matchesStatus = goalStatus === "all" || goal.status === goalStatus
     return matchesSearch && matchesType && matchesStatus
   })
@@ -72,6 +72,7 @@ export function GoalsTable({
   const totalPages = useServerPagination ? pagination!.totalPages : Math.ceil(filteredGoals.length / itemsPerPage) || 1
   const currentPage = useServerPagination ? pagination!.page : localPage
   const onPageChange = useServerPagination ? pagination!.onPageChange : setLocalPage
+  const firstPageShown = Math.max(1, Math.min(currentPage - 4, totalPages - 9))
   const startIdx = (currentPage - 1) * itemsPerPage
   const paginatedGoals = useServerPagination ? filteredGoals : filteredGoals.slice(startIdx, startIdx + itemsPerPage)
 
@@ -133,10 +134,6 @@ export function GoalsTable({
               <option value="Archived">Archived</option>
             </select>
 
-            <button className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition">
-              Apply Filters
-            </button>
-
             <button
               onClick={handleReset}
               className="px-4 py-2 border border-border text-foreground rounded-lg text-sm font-medium hover:bg-muted transition"
@@ -164,7 +161,7 @@ export function GoalsTable({
           <tbody>
             {(loading ? [] : paginatedGoals).map((goal) => {
               const statusBadge = statusConfig[goal.status as keyof typeof statusConfig]
-              const typeBadge = goalTypeConfig[goal.goalType] || "bg-muted text-muted-foreground"
+              const typeBadge = goalTypeConfig[goal.goalType.toLowerCase()] || "bg-muted text-muted-foreground"
               return (
                 <tr key={goal.id} className="border-b border-border hover:bg-muted transition">
                   <td className="px-6 py-4 text-sm font-medium text-foreground">{goal.title}</td>
@@ -198,9 +195,6 @@ export function GoalsTable({
                       >
                         <Eye size={18} />
                       </Link>
-                      <button className="p-2 hover:bg-muted rounded-lg transition text-muted-foreground hover:text-foreground">
-                        <MoreVertical size={18} />
-                      </button>
                     </div>
                   </td>
                 </tr>
@@ -214,7 +208,7 @@ export function GoalsTable({
       <div className="md:hidden space-y-4 p-6">
         {(loading ? [] : paginatedGoals).map((goal) => {
           const statusBadge = statusConfig[goal.status as keyof typeof statusConfig]
-          const typeBadge = goalTypeConfig[goal.goalType] || "bg-muted text-muted-foreground"
+          const typeBadge = goalTypeConfig[goal.goalType.toLowerCase()] || "bg-muted text-muted-foreground"
           const isExpanded = expandedRow === goal.id
 
           return (
@@ -258,10 +252,6 @@ export function GoalsTable({
                       <Eye size={14} />
                       View
                     </Link>
-                    <button className="flex-1 flex items-center justify-center gap-2 px-3 py-2 border border-border rounded-lg text-xs font-medium text-foreground hover:bg-muted transition">
-                      <Archive size={14} />
-                      Archive
-                    </button>
                   </div>
                 </div>
               )}
@@ -301,7 +291,7 @@ export function GoalsTable({
             Previous
           </button>
 
-          {Array.from({ length: Math.min(totalPages, 10) }, (_, i) => i + 1).map((page) => (
+          {Array.from({ length: Math.min(totalPages, 10) }, (_, i) => firstPageShown + i).map((page) => (
             <button
               key={page}
               onClick={() => onPageChange(page)}
