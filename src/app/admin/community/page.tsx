@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { AdminNav } from "../../../../components/admin/admin-nav"
+import { CommunityReports } from "../../../../components/admin/community-reports"
 import { Footer } from "../../../../components/footer"
 import { getAdminCommunityPosts, deleteCommunityPost, type AdminCommunityPost } from "@/lib/admin-api"
 
@@ -23,6 +24,7 @@ function formatDate(d?: string): string {
 }
 
 export default function CommunityModerationPage() {
+  const [view, setView] = useState<"reports" | "posts">("reports")
   const [posts, setPosts] = useState<AdminCommunityPost[]>([])
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1 })
   const [loading, setLoading] = useState(true)
@@ -48,8 +50,9 @@ export default function CommunityModerationPage() {
   }
 
   useEffect(() => {
-    fetchPosts(pagination.page)
-  }, [pagination.page, filterDeleted])
+    // Loaded each time it is opened, because the reports view can change it.
+    if (view === "posts") fetchPosts(pagination.page)
+  }, [view, pagination.page, filterDeleted])
 
   function handleDelete(postId: string) {
     if (!confirm("Delete this post? This can be reverted by support.")) return
@@ -72,6 +75,26 @@ export default function CommunityModerationPage() {
             </div>
           </div>
           <div className="p-6 max-w-7xl mx-auto">
+            <div className="mb-6 flex gap-2">
+              {(["reports", "posts"] as const).map((name) => (
+                <button
+                  key={name}
+                  onClick={() => setView(name)}
+                  aria-pressed={view === name}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+                    view === name
+                      ? "bg-primary text-primary-foreground"
+                      : "border border-border text-foreground hover:bg-muted"
+                  }`}
+                >
+                  {name === "reports" ? "Reports" : "All posts"}
+                </button>
+              ))}
+            </div>
+            {view === "reports" ? (
+              <CommunityReports />
+            ) : (
+              <>
             <div className="mb-4 flex flex-wrap items-center gap-4">
               <select
                 value={filterDeleted === undefined ? "all" : filterDeleted ? "deleted" : "visible"}
@@ -165,6 +188,8 @@ export default function CommunityModerationPage() {
                   </div>
                 )}
               </div>
+            )}
+              </>
             )}
           </div>
         </main>
