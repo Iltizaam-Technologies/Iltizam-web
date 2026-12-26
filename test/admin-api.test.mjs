@@ -62,14 +62,15 @@ test("the live site uses the live API and a local copy uses the local one", asyn
   )
 })
 
-test("the sign-in token is sent until it is cleared", async () => {
+test("the login travels in the cookie, and an old saved one is never sent and is removed", async () => {
   openInBrowser("localhost")
-  api.setAdminToken("test-token")
+  localStorage.setItem("admin_token", "old-token")
   await api.getAdminMe()
-  api.clearAdminToken()
-  await api.getAdminMe()
-  assert.equal(calls[0].headers.Authorization, "Bearer test-token")
-  assert.equal("Authorization" in calls[1].headers, false)
+  assert.equal(calls[0].credentials, "include")
+  assert.equal(calls[0].headers["X-Iltizaam-Admin"], "1")
+  assert.equal("Authorization" in calls[0].headers, false)
+  api.forgetOldAdminLogin()
+  assert.equal(localStorage.getItem("admin_token"), null)
 })
 
 test("replies work with or without the data wrapper", async () => {
@@ -102,12 +103,10 @@ test("a lost connection says the server cannot be reached", async () => {
   await assert.rejects(api.getAdminMe(), /Cannot reach the server/)
 })
 
-test("sign-in tidies the email and refuses a reply without a token", async () => {
-  reply({ data: { user: {}, token: "abc" } })
-  assert.equal((await api.loginAdmin("  Admin@Example.COM ", "test-password")).token, "abc")
-  assert.equal(JSON.parse(calls[0].body).email, "admin@example.com")
+test("sign-in tidies the email and asks for a cookie instead of a token", async () => {
   reply({ data: { user: {} } })
-  await assert.rejects(api.loginAdmin("admin@example.com", "test-password"), /Invalid response from server/)
+  await api.loginAdmin("  Admin@Example.COM ", "test-password")
+  assert.deepEqual(JSON.parse(calls[0].body), { email: "admin@example.com", password: "test-password", cookie: true })
 })
 
 test("list filters reach the server, including a filter set to false", async () => {

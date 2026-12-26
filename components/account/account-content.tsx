@@ -10,6 +10,7 @@ import {
   getManageUrl,
   getSubscription,
   hasAccountToken,
+  signInFromApp,
   signInToAccount,
   signOutOfAccount,
   type Subscription,
@@ -36,6 +37,7 @@ export function AccountContent({ initialPlan }: { initialPlan: PlanInterval }) {
   const [error, setError] = useState<string | null>(null)
 
   const load = useCallback(async () => {
+    await signInFromApp()
     if (!hasAccountToken()) {
       setView("signed-out")
       return
@@ -58,6 +60,9 @@ export function AccountContent({ initialPlan }: { initialPlan: PlanInterval }) {
 
   useEffect(() => {
     void Promise.resolve().then(load)
+    // The app can open this page again while it is still open, with a new code.
+    const onHashChange = () => void load()
+    window.addEventListener("hashchange", onHashChange)
     // Coming back from Whop with the browser's back button can show the page exactly as it was left.
     const onShow = (event: PageTransitionEvent) => {
       if (event.persisted) {
@@ -66,7 +71,10 @@ export function AccountContent({ initialPlan }: { initialPlan: PlanInterval }) {
       }
     }
     window.addEventListener("pageshow", onShow)
-    return () => window.removeEventListener("pageshow", onShow)
+    return () => {
+      window.removeEventListener("pageshow", onShow)
+      window.removeEventListener("hashchange", onHashChange)
+    }
   }, [load])
 
   async function handleSignIn(event: FormEvent) {

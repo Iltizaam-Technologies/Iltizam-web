@@ -2,12 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { ApiRequestError, getAdminMe } from "@/lib/admin-api"
-
-function getToken(): string | null {
-  if (typeof window === "undefined") return null
-  return localStorage.getItem("admin_token")
-}
+import { ApiRequestError, forgetOldAdminLogin, getAdminMe } from "@/lib/admin-api"
 
 export default function AdminLayout({
   children,
@@ -23,14 +18,9 @@ export default function AdminLayout({
   const isPublicPage = pathname === "/admin/login" || pathname === "/admin/forgot-password"
 
   useEffect(() => {
+    forgetOldAdminLogin()
     if (isPublicPage) {
       setAllowed(true)
-      return
-    }
-
-    const token = getToken()
-    if (!token) {
-      router.replace("/admin/login")
       return
     }
 
@@ -39,7 +29,6 @@ export default function AdminLayout({
       .catch((err) => {
         // Only a refused login signs the admin out, not a dropped connection.
         if (err instanceof ApiRequestError && (err.statusCode === 401 || err.statusCode === 403)) {
-          localStorage.removeItem("admin_token")
           router.replace("/admin/login")
         } else {
           setFailed(true)

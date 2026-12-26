@@ -22,6 +22,28 @@ export function signOutOfAccount(): void {
   sessionStorage.removeItem(TOKEN_KEY)
 }
 
+let arrival: Promise<void> | null = null
+
+/**
+ * Signs in people sent here by the app, using the one-time code after # in the address.
+ * Call before anything else on the page. If the code no longer works, they sign in as usual.
+ */
+export function signInFromApp(): Promise<void> {
+  const code = new URLSearchParams(window.location.hash.slice(1)).get("code")
+  if (code) {
+    // Take the code out of the address first, so it is not kept in the history or shared.
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search)
+    // Never show another account that was left signed in on this browser tab.
+    signOutOfAccount()
+    arrival = accountRequest<{ token?: string }>("/api/auth/web-sign-in/redeem", { code })
+      .then(({ token }) => {
+        if (token) sessionStorage.setItem(TOKEN_KEY, token)
+      })
+      .catch(() => {})
+  }
+  return arrival ?? Promise.resolve()
+}
+
 async function accountRequest<T>(path: string, body?: unknown): Promise<T> {
   const token = sessionStorage.getItem(TOKEN_KEY)
   let res: Response
