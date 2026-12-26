@@ -15,17 +15,17 @@ export function FAQ() {
     {
       question: "Is the app free?",
       answer:
-        "Yes, ILTIZAAM offers a free tier with essential features. We also provide premium plans with advanced analytics, priority support, and exclusive features for users who want to unlock their full potential.",
+        "Yes. The free plan covers goals, promises, habits, journaling, reminders and the AI coach. Pro adds AI goal breakdowns, the financial tracker and your year-end recap. See the Pricing page for details.",
     },
     {
       question: "Can I sync across multiple devices?",
       answer:
-        "Your ILTIZAAM account syncs seamlessly across all your devices. Start tracking on your phone and continue on your desktop—your progress is always in sync.",
+        "Your goals, habits and journal are saved to your account, so you can sign in on another phone and carry on. ILTIZAAM is a phone app; there is no desktop version.",
     },
     {
       question: "How is my data protected?",
       answer:
-        "We take security seriously. All your data is encrypted with industry-standard protocols, and we never share your information with third parties. Your privacy and trust are our top priorities.",
+        "Your connection to our servers is encrypted and passwords are stored hashed. We do not sell your data. Some features, such as payments and the AI coach, use other companies' services to work.",
     },
   ]
 

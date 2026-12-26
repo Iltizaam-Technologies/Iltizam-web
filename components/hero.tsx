@@ -28,34 +28,18 @@ export function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <button className="bg-primary text-primary-foreground px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all flex items-center justify-center gap-2 group">
+              <a href="/download" className="bg-primary text-primary-foreground px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-lg hover:shadow-primary/25 transition-all flex items-center justify-center gap-2 group">
                 Get Started Free
                 <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button className="bg-secondary/50 backdrop-blur-sm border border-border text-foreground px-8 py-4 rounded-xl font-semibold text-lg hover:bg-secondary transition-colors">
-                Watch Demo
-              </button>
-            </div>
-            
-            <div className="flex items-center gap-4 pt-4 border-t border-border/50">
-              <div className="flex -space-x-3">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-10 h-10 rounded-full bg-muted border-2 border-background flex items-center justify-center overflow-hidden">
-                    <img src={`/testimonials_portrait_1780448157418.png`} alt="User" className="w-full h-full object-cover" />
-                  </div>
-                ))}
-              </div>
-              <div className="text-sm">
-                <div className="flex text-amber-500">
-                  {"★".repeat(5)}
-                </div>
-                <span className="font-medium">Loved by 10,000+ users</span>
-              </div>
+              </a>
+              <a href="/features" className="bg-secondary/50 backdrop-blur-sm border border-border text-foreground px-8 py-4 rounded-xl font-semibold text-lg hover:bg-secondary transition-colors text-center">
+                See Features
+              </a>
             </div>
           </div>
 
           {/* Right - Phone Illustration */}
-          <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-xs">
             <div className="relative rounded-3xl overflow-hidden border border-border/50 shadow-2xl shadow-primary/20 group">
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 via-transparent to-accent/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
               <Image
@@ -74,8 +58,8 @@ export function Hero() {
                   ✓
                 </div>
                 <div>
-                  <p className="text-sm font-semibold">Goal Reached</p>
-                  <p className="text-xs text-muted-foreground">+500 points</p>
+                  <p className="text-sm font-semibold">Promise kept</p>
+                  <p className="text-xs text-muted-foreground">Well done!</p>
                 </div>
               </div>
             </div>

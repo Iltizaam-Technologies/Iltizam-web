@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { Mail, MapPin, Calendar, Lock, LogOut } from "lucide-react"
+import { Mail, MapPin, Calendar, Lock } from "lucide-react"
 import { OverviewTab } from "./tabs/overview-tab"
 import { GoalsTab } from "./tabs/goals-tab"
 import { ActivityTab } from "./tabs/activity-tab"
@@ -135,17 +135,8 @@ export function UserDetailsContent({ user: userProp, stats, loading, error, onUs
           </CardContent>
 
           <CardFooter className="flex flex-col gap-3 pt-6 border-t border-border">
-            <button
-              type="button"
-              disabled
-              title="Users have no deactivate flag."
-              className="w-full px-4 py-2 border border-border text-muted-foreground text-sm font-medium rounded-lg opacity-70 cursor-not-allowed"
-            >
-              <LogOut size={16} className="inline mr-2" />
-              Deactivate unavailable
-            </button>
             <p className="text-xs text-muted-foreground">
-              The status badge comes from subscription and active goals or habits. There is no suspended flag to turn off.
+              The status badge comes from subscription and active goals or habits. It cannot be set by hand.
             </p>
             <button
               type="button"

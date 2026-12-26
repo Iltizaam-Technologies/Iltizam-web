@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Eye, MessageCircle, AlertTriangle } from "lucide-react"
+import { Eye, AlertTriangle } from "lucide-react"
 
 export interface RiskFlag {
   user: string
@@ -70,10 +70,6 @@ export function EmotionalRiskFlags({ riskData = [], loading }: EmotionalRiskFlag
                         View User
                       </Link>
                       )}
-                      <button className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium border border-border rounded-lg hover:bg-muted transition">
-                        <MessageCircle size={14} />
-                        Send Support
-                      </button>
                     </div>
                   </td>
                 </tr>
@@ -109,14 +105,15 @@ export function EmotionalRiskFlags({ riskData = [], loading }: EmotionalRiskFlag
                 <span className="text-xs font-medium text-foreground">{item.trend}</span>
               </div>
               <div className="flex gap-2">
-                <button className="flex-1 flex items-center justify-center gap-1 px-3 py-2 bg-primary text-primary-foreground rounded-lg text-xs font-medium hover:bg-primary/90 transition">
-                  <Eye size={14} />
-                  View
-                </button>
-                <button className="flex-1 flex items-center justify-center gap-1 px-3 py-2 border border-border rounded-lg text-xs font-medium hover:bg-muted transition">
-                  <MessageCircle size={14} />
-                  Support
-                </button>
+                {item.userId && (
+                  <Link
+                    href={`/admin/users/${item.userId}`}
+                    className="flex-1 flex items-center justify-center gap-1 px-3 py-2 bg-primary text-primary-foreground rounded-lg text-xs font-medium hover:bg-primary/90 transition"
+                  >
+                    <Eye size={14} />
+                    View User
+                  </Link>
+                )}
               </div>
             </div>
           )

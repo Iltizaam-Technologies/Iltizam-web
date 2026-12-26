@@ -7,6 +7,7 @@ import { GoalsTable, type Goal } from "../../../../components/admin/goal-managem
 import { GoalsStats } from "../../../../components/admin/goal-management/goal-stats"
 import { Footer } from "../../../../components/footer"
 import { getAdminGoals, getAdminStats } from "@/lib/admin-api"
+import { useDebounced } from "@/lib/use-debounced"
 
 function mapStatusFromApi(s: string): "In Progress" | "Completed" | "Archived" {
   if (s === "active") return "In Progress"
@@ -37,23 +38,29 @@ function capitalize(s: string): string {
 
 export default function GoalsManagement() {
   const [searchQuery, setSearchQuery] = useState("")
+  const search = useDebounced(searchQuery.trim())
   const [goalType, setGoalType] = useState("all")
   const [goalStatus, setGoalStatus] = useState("all")
   const [page, setPage] = useState(1)
   const [goals, setGoals] = useState<Goal[]>([])
   const [pagination, setPagination] = useState<{ totalPages: number }>({ totalPages: 1 })
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   const [stats, setStats] = useState<{ total: number; active: number; completed: number; archived: number } | null>(null)
 
   useEffect(() => {
+    let cancelled = false
     setLoading(true)
+    setError(null)
     getAdminGoals({
       page,
       limit: 10,
       status: mapStatusToApi(goalStatus),
       category: goalType === "all" ? undefined : goalType,
+      search: search || undefined,
     })
       .then((res) => {
+        if (cancelled) return
         const mapped: Goal[] = (res.items || []).map((g) => {
           const ownerNameVal = g.userName ?? (typeof g.userId === "object" && g.userId ? (g.userId as { name?: string }).name : undefined)
           return {
@@ -69,12 +76,19 @@ export default function GoalsManagement() {
         setGoals(mapped)
         setPagination({ totalPages: res.pagination?.totalPages ?? 1 })
       })
-      .catch(() => {
+      .catch((err) => {
+        if (cancelled) return
         setGoals([])
         setPagination({ totalPages: 1 })
+        setError(err instanceof Error ? err.message : "Failed to load goals")
       })
-      .finally(() => setLoading(false))
-  }, [page, goalType, goalStatus])
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [page, goalType, goalStatus, search])
 
   useEffect(() => {
     getAdminStats()
@@ -98,6 +112,7 @@ export default function GoalsManagement() {
           <div className="p-6 max-w-7xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2">
+                {error && <div className="mb-4 text-red-600 dark:text-red-400">{error}</div>}
                 <GoalsTable
                   goals={goals}
                   searchQuery={searchQuery}

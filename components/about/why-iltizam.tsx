@@ -45,10 +45,10 @@ export function WhyIltizam() {
               </p>
             </div>
 
-            <button className="bg-accent text-accent-foreground px-8 py-3 rounded-lg font-semibold text-lg hover:opacity-90 transition-opacity inline-flex items-center gap-2">
+            <a href="/download" className="bg-accent text-accent-foreground px-8 py-3 rounded-lg font-semibold text-lg hover:opacity-90 transition-opacity inline-flex items-center gap-2">
               Start Your Journey
               <ArrowRight size={20} />
-            </button>
+            </a>
           </div>
         </div>
       </div>

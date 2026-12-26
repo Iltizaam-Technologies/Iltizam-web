@@ -1,4 +1,3 @@
-import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react"
 import { BrandLogo } from "@/components/brand-logo"
 
 export function Footer() {
@@ -27,7 +26,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" className="text-sm text-foreground/70 hover:text-primary transition-colors">
+                <a href="/download" className="text-sm text-foreground/70 hover:text-primary transition-colors">
                   Download
                 </a>
               </li>
@@ -45,11 +44,6 @@ export function Footer() {
               <li>
                 <a href="/contact" className="text-sm text-foreground/70 hover:text-primary transition-colors">
                   Contact
-                </a>
-              </li>
-              <li>
-                <a href="#" className="text-sm text-foreground/70 hover:text-primary transition-colors">
-                  Blog
                 </a>
               </li>
             </ul>
@@ -77,23 +71,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Social Icons */}
+        {/* Copyright */}
         <div className="border-t border-border pt-8 flex items-center justify-between">
           <p className="text-sm text-foreground/70">© 2026 Iltizaam Technologies LLC. All rights reserved.</p>
-          <div className="flex gap-4">
-            <a href="#" className="text-foreground/70 hover:text-primary transition-colors">
-              <Facebook size={20} />
-            </a>
-            <a href="#" className="text-foreground/70 hover:text-primary transition-colors">
-              <Twitter size={20} />
-            </a>
-            <a href="#" className="text-foreground/70 hover:text-primary transition-colors">
-              <Instagram size={20} />
-            </a>
-            <a href="#" className="text-foreground/70 hover:text-primary transition-colors">
-              <Linkedin size={20} />
-            </a>
-          </div>
         </div>
       </div>
     </footer>

@@ -8,12 +8,12 @@ export function CTA() {
           Stay Committed. Stay Productive.
         </h2>
         <p className="text-lg text-primary-foreground/90 max-w-2xl mx-auto">
-          Join thousands of users who are already achieving their goals with ILTIZAAM.
+          Set a goal, keep your promises, and let ILTIZAAM help you stay on track.
         </p>
-        <button className="bg-accent text-accent-foreground px-8 py-3 rounded-lg font-semibold text-lg hover:opacity-90 transition-opacity inline-flex items-center gap-2">
+        <a href="/download" className="bg-accent text-accent-foreground px-8 py-3 rounded-lg font-semibold text-lg hover:opacity-90 transition-opacity inline-flex items-center gap-2">
           Join ILTIZAAM Now
           <ArrowRight size={20} />
-        </button>
+        </a>
       </div>
     </section>
   )

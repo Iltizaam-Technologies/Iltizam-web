@@ -1,7 +1,6 @@
 import { AboutCTA } from "../../../components/about/about-cta"
 import { AboutHero } from "../../../components/about/about-hero"
 import { MissionStatement } from "../../../components/about/mission-statement"
-import { TeamSection } from "../../../components/about/team-section"
 import { WhyIltizam } from "../../../components/about/why-iltizam"
 import { Footer } from "../../../components/footer"
 import { Header } from "../../../components/header"
@@ -19,7 +18,6 @@ export default function AboutPage() {
       <AboutHero />
       <MissionStatement />
       <WhyIltizam />
-      <TeamSection />
       <AboutCTA />
       <Footer />
     </main>
