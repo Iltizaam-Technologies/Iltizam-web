@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { usePathname, useRouter } from "next/navigation"
-import { getAdminMe } from "@/lib/admin-api"
+import { ApiRequestError, getAdminMe } from "@/lib/admin-api"
 
 function getToken(): string | null {
   if (typeof window === "undefined") return null
@@ -18,10 +18,12 @@ export default function AdminLayout({
   const router = useRouter()
   const [allowed, setAllowed] = useState<boolean | null>(null)
 
-  const isLoginPage = pathname === "/admin/login"
+  const [failed, setFailed] = useState(false)
+
+  const isPublicPage = pathname === "/admin/login" || pathname === "/admin/forgot-password"
 
   useEffect(() => {
-    if (isLoginPage) {
+    if (isPublicPage) {
       setAllowed(true)
       return
     }
@@ -34,14 +36,34 @@ export default function AdminLayout({
 
     getAdminMe()
       .then(() => setAllowed(true))
-      .catch(() => {
-        localStorage.removeItem("admin_token")
-        router.replace("/admin/login")
+      .catch((err) => {
+        // Only a refused login signs the admin out, not a dropped connection.
+        if (err instanceof ApiRequestError && (err.statusCode === 401 || err.statusCode === 403)) {
+          localStorage.removeItem("admin_token")
+          router.replace("/admin/login")
+        } else {
+          setFailed(true)
+        }
       })
-  }, [isLoginPage, pathname, router])
+  }, [isPublicPage, pathname, router])
 
-  if (isLoginPage) {
+  if (isPublicPage) {
     return <>{children}</>
+  }
+
+  if (allowed === null && failed) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 px-6 text-center">
+        <p className="text-foreground">Could not reach the server. Check your connection and try again.</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+        >
+          Try again
+        </button>
+      </div>
+    )
   }
 
   if (allowed === null) {

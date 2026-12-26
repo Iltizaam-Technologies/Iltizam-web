@@ -4,11 +4,11 @@ export function ContactCTA() {
       <div className="max-w-3xl mx-auto text-center space-y-6">
         <h2 className="text-3xl sm:text-4xl font-bold text-balance">Start Building Discipline Today</h2>
         <p className="text-lg text-primary-foreground/90">
-          Join thousands of users transforming their lives with ILTIZAAM
+          One small promise a day is enough to begin.
         </p>
-        <button className="bg-accent text-accent-foreground px-8 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity">
+        <a href="/download" className="bg-accent text-accent-foreground px-8 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity inline-block">
           Join ILTIZAAM
-        </button>
+        </a>
       </div>
     </section>
   )

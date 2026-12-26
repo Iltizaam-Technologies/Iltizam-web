@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { formatDraftSavedAt, readBrowserDraft, writeBrowserDraft } from "../ai-content/browser-draft"
+import { formatDraftSavedAt, readBrowserDraft, writeBrowserDraft } from "./browser-draft"
 
 const PENDING_NOTE = "Goal notes are not stored on the server yet."
 

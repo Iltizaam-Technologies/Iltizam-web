@@ -1,14 +1,42 @@
 "use client"
 
-import { LayoutDashboard, Users, User, Target, Heart, FileText, Brain, MessageSquare, MessageCircle, LogOut } from "lucide-react"
+import { LayoutDashboard, Users, Target, Heart, FileText, MessageSquare, MessageCircle, LogOut } from "lucide-react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { clearAdminToken } from "@/lib/admin-api"
 import { BrandLogo } from "@/components/brand-logo"
 import { ThemeToggle } from "@/components/theme-toggle"
 
+const PAGES = [
+  { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin/users", label: "Users", icon: Users },
+  { href: "/admin/goals", label: "Goals", icon: Target },
+  { href: "/admin/community", label: "Community", icon: MessageCircle },
+  { href: "/admin/mood-analytics", label: "Mood Analytics", icon: Heart },
+  { href: "/admin/reports", label: "Reports", icon: FileText },
+  { href: "/admin/whatsapp-notifications", label: "Notifications", icon: MessageSquare },
+]
+
 export function AdminNav() {
   const router = useRouter()
+  const pathname = usePathname()
+
+  const links = PAGES.map(({ href, label, icon: Icon }) => {
+    const current = pathname === href || pathname.startsWith(`${href}/`)
+    return (
+      <Link
+        key={href}
+        href={href}
+        aria-current={current ? "page" : undefined}
+        className={`flex flex-shrink-0 items-center gap-2 whitespace-nowrap hover:text-primary transition ${
+          current ? "text-foreground font-medium" : "text-muted-foreground"
+        }`}
+      >
+        <Icon size={18} />
+        <span className="text-sm">{label}</span>
+      </Link>
+    )
+  })
 
   function handleLogout() {
     clearAdminToken()
@@ -27,64 +55,7 @@ export function AdminNav() {
               textClassName="font-semibold text-foreground hidden sm:inline"
             />
 
-            <div className="hidden md:flex items-center gap-6">
-              <Link
-                href="/admin/dashboard"
-                className="flex items-center gap-2 text-foreground hover:text-primary transition"
-              >
-                <LayoutDashboard size={18} />
-                <span className="text-sm">Dashboard</span>
-              </Link>
-              <Link
-                href="/admin/users"
-                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition"
-              >
-                <Users size={18} />
-                <span className="text-sm">Users</span>
-              </Link>
-              <Link
-                href="/admin/goals"
-                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition"
-              >
-                <Target size={18} />
-                <span className="text-sm">Goals</span>
-              </Link>
-              <Link
-                href="/admin/community"
-                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition"
-              >
-                <MessageCircle size={18} />
-                <span className="text-sm">Community</span>
-              </Link>
-              <Link
-                href="/admin/mood-analytics"
-                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition"
-              >
-                <Heart size={18} />
-                <span className="text-sm">Mood Analytics</span>
-              </Link>
-              <Link
-                href="/admin/reports"
-                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition"
-              >
-                <FileText size={18} />
-                <span className="text-sm">Reports</span>
-              </Link>
-              <Link
-                href="/admin/ai-content"
-                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition"
-              >
-                <Brain size={18} />
-                <span className="text-sm">AI & Content</span>
-              </Link>
-              <Link
-                href="/admin/whatsapp-notifications"
-                className="flex items-center gap-2 text-muted-foreground hover:text-primary transition"
-              >
-                <MessageSquare size={18} />
-                <span className="text-sm">WhatsApp</span>
-              </Link>
-            </div>
+            <div className="hidden lg:flex items-center gap-6">{links}</div>
           </div>
 
           <div className="flex items-center gap-2">
@@ -99,6 +70,8 @@ export function AdminNav() {
             </button>
           </div>
         </div>
+        {/* Smaller screens: the same links in a row that scrolls sideways */}
+        <div className="lg:hidden mt-4 flex items-center gap-6 overflow-x-auto pb-1">{links}</div>
       </div>
     </nav>
   )

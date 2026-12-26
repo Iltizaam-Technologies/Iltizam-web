@@ -1,7 +1,7 @@
 /**
- * /download routing.
- * Android keeps the internal-test Play link unless NEXT_PUBLIC_ANDROID_PLAY_STORE_URL replaces it.
- * iOS uses NEXT_PUBLIC_IOS_APP_STORE_URL only when it is a real listing. The placeholder falls through to the site home.
+ * App store links for /download.
+ * Android uses the internal-test Play link until NEXT_PUBLIC_ANDROID_PLAY_STORE_URL is set to the public listing.
+ * iOS has no link until NEXT_PUBLIC_IOS_APP_STORE_URL is set to a real listing.
  */
 
 const IOS_APP_STORE_PLACEHOLDER = "https://apps.apple.com/app/iltizaam";
@@ -25,23 +25,13 @@ export const IOS_APP_STORE_URL = resolveIosAppStoreUrl();
 export const ANDROID_PLAY_STORE_URL =
   trimmedEnv("NEXT_PUBLIC_ANDROID_PLAY_STORE_URL") || ANDROID_INTERNAL_TEST_URL;
 
-export const SITE_HOME_URL = trimmedEnv("NEXT_PUBLIC_SITE_URL") || "https://iltizaam.com";
+/** False while Android still points at the invite-only test link. */
+export const ANDROID_IS_PUBLIC = ANDROID_PLAY_STORE_URL !== ANDROID_INTERNAL_TEST_URL;
 
-export type DownloadDestination = "ios" | "android" | "desktop";
-
-export function destinationFromUserAgent(userAgent: string | null): DownloadDestination {
+/** The public store listing for this device, or null when /download should show its own page. */
+export function storeRedirectUrl(userAgent: string | null): string | null {
   const ua = userAgent ?? "";
-
-  if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
-  // iPadOS 13+ often reports as Macintosh with touch.
-  if (/Macintosh/i.test(ua) && /Mobile|Touch/i.test(ua)) return "ios";
-  if (/Android/i.test(ua)) return "android";
-  return "desktop";
-}
-
-export function downloadRedirectUrl(userAgent: string | null): string {
-  const dest = destinationFromUserAgent(userAgent);
-  if (dest === "ios") return resolveIosAppStoreUrl() ?? SITE_HOME_URL;
-  if (dest === "android") return ANDROID_PLAY_STORE_URL;
-  return SITE_HOME_URL;
+  if (/iPhone|iPad|iPod/i.test(ua)) return resolveIosAppStoreUrl();
+  if (/Android/i.test(ua)) return ANDROID_IS_PUBLIC ? ANDROID_PLAY_STORE_URL : null;
+  return null;
 }

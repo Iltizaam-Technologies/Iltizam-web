@@ -22,12 +22,6 @@ export function OverviewTab({ stats }: { stats?: UserOverviewStats | null }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div className="bg-muted rounded-lg p-4">
-        <p className="text-xs text-muted-foreground font-medium mb-1">Last login</p>
-        <p className="text-lg font-semibold text-foreground">Not tracked</p>
-        <p className="text-xs text-muted-foreground mt-1">The users table does not store a last login time.</p>
-      </div>
-
-      <div className="bg-muted rounded-lg p-4">
         <p className="text-xs text-muted-foreground font-medium mb-1">Goals created</p>
         <p className="text-lg font-semibold text-foreground">{goals}</p>
         <p className="text-xs text-muted-foreground mt-1">All goals stored for this user</p>
@@ -43,7 +37,7 @@ export function OverviewTab({ stats }: { stats?: UserOverviewStats | null }) {
         <p className="text-xs text-muted-foreground font-medium mb-1">Highest habit streak</p>
         <p className="text-lg font-semibold text-foreground">{streak == null ? "—" : `${streak} days`}</p>
         <p className="text-xs text-muted-foreground mt-1">
-          {stats?.taskCompletions ?? 0} task completions are stored. Login streaks are not tracked.
+          {stats?.taskCompletions ?? 0} task completions are stored.
         </p>
       </div>
 

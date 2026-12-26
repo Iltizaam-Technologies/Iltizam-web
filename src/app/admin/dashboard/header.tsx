@@ -18,16 +18,12 @@ export function WhatsAppHeader() {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="#">Notifications</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>WhatsApp</BreadcrumbPage>
+              <BreadcrumbPage>Notifications</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        <h1 className="text-3xl font-bold text-foreground">WhatsApp Notifications</h1>
-        <p className="text-muted-foreground mt-2">Manage WhatsApp reminders, nudges, and delivery rules.</p>
+        <h1 className="text-3xl font-bold text-foreground">Notifications</h1>
+        <p className="text-muted-foreground mt-2">Send a message to users and see what was delivered. It goes to phones, and to WhatsApp for people who turned it on.</p>
       </div>
     </div>
   )

@@ -5,11 +5,7 @@ import { AdminNav } from "../../../../components/admin/admin-nav"
 import { Footer } from "../../../../components/footer"
 import { DeliveryLogs } from "../dashboard/deliver-logs"
 import { WhatsAppHeader } from "../dashboard/header"
-import { MessagePreview } from "../dashboard/message-preview"
-import { NotificationRules } from "../dashboard/notification-rules"
-import { NotificationTypesTable } from "../dashboard/notification-types-table"
 import { ProviderConfiguration } from "../dashboard/provider-configuration"
-import { StatusBar } from "../dashboard/status-bar"
 import {
   broadcastNotification,
   getAdminNotifications,
@@ -176,17 +172,8 @@ export default function WhatsAppNotificationsPage() {
               </div>
             </section>
 
-            <StatusBar />
             <ProviderConfiguration />
-            <NotificationTypesTable />
-            <NotificationRules />
-            <MessagePreview />
             <DeliveryLogs />
-
-            <p className="border-t border-border pt-6 text-sm text-muted-foreground">
-              Broadcast uses the notification API. Provider credentials stay in the server environment. Notification
-              rules, if saved, stay in this browser until a settings endpoint exists.
-            </p>
           </div>
         </main>
       </div>
