@@ -72,7 +72,7 @@ export function TermsOfUseSection() {
               <li>Post sexually explicit content</li>
               <li>Attempt to hack, reverse engineer, or exploit the App</li>
             </ul>
-            <p className="mt-4">Violation may result in account suspension or termination.</p>
+            <p className="mt-4">We may remove posts and comments that break these rules.</p>
           </CardContent>
         </Card>
 
@@ -105,16 +105,7 @@ export function TermsOfUseSection() {
             </p>
             <div className="rounded-xl bg-muted/40 p-5">
               <h4 className="font-semibold text-foreground mb-3">Refund Policy</h4>
-              <ul className="ml-4 list-disc space-y-2">
-                <li>
-                  First-time users may request a refund within <strong className="text-foreground">7 or 14 days</strong>{" "}
-                  (depending on region).
-                </li>
-                <li>No refunds after using the service beyond the trial window.</li>
-                <li>
-                  Refunds apply only to billing errors, duplicate charges, or technical failures preventing access.
-                </li>
-              </ul>
+              <p>We do not offer refunds.</p>
               <p className="mt-4">
                 Users can cancel anytime. Access continues until the end of the billing cycle.
               </p>
@@ -154,12 +145,12 @@ export function TermsOfUseSection() {
 
         <Card>
           <CardHeader>
-            <CardTitle>9. Termination of Account</CardTitle>
+            <CardTitle>9. Content Removal and Account Deletion</CardTitle>
           </CardHeader>
           <CardContent className="text-muted-foreground leading-relaxed">
             <p>
-              We may suspend or terminate accounts that violate the Terms of Use, Privacy Policy, or Community
-              Guidelines. You may also delete your account at any time.
+              We may remove posts and comments that break the Terms of Use or Community Guidelines. You may delete your
+              account at any time.
             </p>
           </CardContent>
         </Card>

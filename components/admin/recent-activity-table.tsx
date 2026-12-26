@@ -15,23 +15,6 @@ const statusConfig = {
   failed: { icon: XCircle, bg: "bg-red-50 dark:bg-red-500/15", text: "text-red-700 dark:text-red-400", label: "Failed" },
 }
 
-function formatTimeAgo(iso: string): string {
-  try {
-    const d = new Date(iso)
-    const now = new Date()
-    const diffMs = now.getTime() - d.getTime()
-    const diffMins = Math.floor(diffMs / 60000)
-    const diffHours = Math.floor(diffMs / 3600000)
-    const diffDays = Math.floor(diffMs / 86400000)
-    if (diffMins < 60) return `${diffMins} min ago`
-    if (diffHours < 24) return `${diffHours} hours ago`
-    if (diffDays < 7) return `${diffDays} days ago`
-    return d.toLocaleDateString()
-  } catch {
-    return iso
-  }
-}
-
 interface RecentActivityTableProps {
   activityData?: ActivityItem[] | null
   loading?: boolean

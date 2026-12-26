@@ -30,7 +30,7 @@ export default function DeleteAccountPage() {
             </h1>
             <p className="mt-3 text-lg text-muted-foreground md:text-xl">{LEGAL.appName}</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Permanent deletion · In-app · Google Play compliant
+              Permanent deletion · In-app
             </p>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import React from "react"
 
-type PropsWithChildren<T = {}> = React.PropsWithChildren<T>
+type PropsWithChildren<T> = React.PropsWithChildren<T>
 
 export const Card: React.FC<PropsWithChildren<{ className?: string }>> = ({ children, className = "" }) => {
   return <div className={`rounded-2xl border border-border bg-card p-0 shadow-sm ${className}`}>{children}</div>
