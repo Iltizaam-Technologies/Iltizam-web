@@ -1,17 +1,6 @@
 import Link from "next/link"
 import { Check } from "lucide-react"
-
-/**
- * Pro checkout runs on Whop. Plan ids are public; override links and price labels with
- * NEXT_PUBLIC_WHOP_MONTHLY_CHECKOUT_URL / NEXT_PUBLIC_WHOP_YEARLY_CHECKOUT_URL and
- * NEXT_PUBLIC_PRO_MONTHLY_PRICE / NEXT_PUBLIC_PRO_YEARLY_PRICE (keep them in sync with the Whop plans).
- */
-const MONTHLY_CHECKOUT_URL =
-  process.env.NEXT_PUBLIC_WHOP_MONTHLY_CHECKOUT_URL || "https://whop.com/checkout/plan_O49ysIW0mc2op"
-const YEARLY_CHECKOUT_URL =
-  process.env.NEXT_PUBLIC_WHOP_YEARLY_CHECKOUT_URL || "https://whop.com/checkout/plan_RvJHTHbYA1Fmq"
-const MONTHLY_PRICE = process.env.NEXT_PUBLIC_PRO_MONTHLY_PRICE || "$4.99"
-const YEARLY_PRICE = process.env.NEXT_PUBLIC_PRO_YEARLY_PRICE || ""
+import { PRO_PLANS } from "@/lib/pro-plans"
 
 const freeFeatures = [
   "Goal and promise tracking",
@@ -81,33 +70,29 @@ export function PricingTiers() {
               </p>
             </div>
             <div className="mb-8">
-              <span className="text-4xl font-bold text-foreground">{MONTHLY_PRICE}</span>
+              <span className="text-4xl font-bold text-foreground">{PRO_PLANS.monthly.price}</span>
               <span className="ml-2 text-foreground/60">per month</span>
               <p className="mt-1 text-sm text-foreground/60">
-                {YEARLY_PRICE ? `or ${YEARLY_PRICE} per year` : "Yearly billing also available"}
+                or {PRO_PLANS.yearly.price} per year
               </p>
             </div>
             <FeatureList features={proFeatures} />
             <div className="mt-auto space-y-3">
-              <a
-                href={MONTHLY_CHECKOUT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/account?plan=monthly"
                 className="inline-flex w-full items-center justify-center rounded-xl px-5 py-3 font-semibold transition-colors bg-primary text-primary-foreground hover:opacity-90"
               >
                 Subscribe monthly
-              </a>
-              <a
-                href={YEARLY_CHECKOUT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              </Link>
+              <Link
+                href="/account?plan=yearly"
                 className="inline-flex w-full items-center justify-center rounded-xl px-5 py-3 font-semibold transition-colors border border-primary text-primary hover:bg-primary/10"
               >
                 Subscribe yearly
-              </a>
+              </Link>
               <p className="text-xs text-foreground/60 text-center">
-                Secure checkout by Whop. Use the same email as your ILTIZAM app account so Pro unlocks
-                automatically. You can also subscribe from the app.
+                Sign in with your ILTIZAAM account, then pay securely on Whop. Pro turns on in the app
+                automatically.
               </p>
             </div>
           </div>

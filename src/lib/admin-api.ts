@@ -7,7 +7,7 @@ const LOCAL_API_URL = "http://localhost:5000";
 const PRODUCTION_API_URL = "https://api.iltizaamai.com.ng";
 const DEV_API_URL = LOCAL_API_URL;
 
-function getApiBaseUrl(): string {
+export function getApiBaseUrl(): string {
   if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL;
   // next dev: always use local backend unless NEXT_PUBLIC_API_URL is set (avoids LAN IP
   // hostnames like 192.168.x.x incorrectly targeting production).

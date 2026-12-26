@@ -26,6 +26,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="/account" className="text-sm text-foreground/70 hover:text-primary transition-colors">
+                  My account
+                </a>
+              </li>
+              <li>
                 <a href="/download" className="text-sm text-foreground/70 hover:text-primary transition-colors">
                   Download
                 </a>
