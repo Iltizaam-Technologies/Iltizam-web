@@ -34,6 +34,12 @@ const SERVICE_PROVIDERS = [
       "When you start a Pro checkout, we send Whop your Iltizaam account ID and the plan you chose. You give your payment details directly to Whop. Whop tells us your subscription status and when the paid period ends, and we may use the email address from your purchase to match it to your account. If you delete your account, we ask Whop to cancel any active subscription.",
   },
   {
+    name: "Adapty",
+    purpose: "subscription analytics",
+    shared:
+      "When you pay for Pro, we send Adapty your Iltizaam account ID, your plan, the amount, fees and tax, the payment dates, your billing country, and whether your subscription renewed, failed to renew, was canceled or was refunded. We do not send Adapty your name, email address or card details. If you delete your account, Adapty keeps these payment records under the account ID.",
+  },
+  {
     name: "HarmonWeb",
     purpose: "hosting for the App's server and database",
     shared: "Your account information and the content you save in the App are stored there.",
@@ -182,6 +188,7 @@ export function PrivacyPolicySection({ standalone = false }: { standalone?: bool
               <li>Provide personalized accountability coaching</li>
               <li>Improve user experience and app functionality</li>
               <li>Process payments and subscriptions</li>
+              <li>Understand how subscriptions are doing and set our prices</li>
               <li>Maintain community safety (posts + comments)</li>
             </ul>
             <p className="mt-5 rounded-2xl bg-marigold/25 px-5 py-4 font-semibold text-foreground">
