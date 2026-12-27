@@ -1,9 +1,10 @@
 "use client"
 
 import { LayoutDashboard, Users, Target, Heart, FileText, MessageSquare, MessageCircle, LogOut } from "lucide-react"
+import { useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { clearAdminToken } from "@/lib/admin-api"
+import { logoutAdmin } from "@/lib/admin-api"
 import { BrandLogo } from "@/components/brand-logo"
 import { ThemeToggle } from "@/components/theme-toggle"
 
@@ -20,6 +21,7 @@ const PAGES = [
 export function AdminNav() {
   const router = useRouter()
   const pathname = usePathname()
+  const [logoutFailed, setLogoutFailed] = useState(false)
 
   const links = PAGES.map(({ href, label, icon: Icon }) => {
     const current = pathname === href || pathname.startsWith(`${href}/`)
@@ -38,9 +40,14 @@ export function AdminNav() {
     )
   })
 
-  function handleLogout() {
-    clearAdminToken()
-    router.replace("/admin/login")
+  async function handleLogout() {
+    try {
+      await logoutAdmin()
+      router.replace("/admin/login")
+    } catch {
+      // Only the server can remove the login, so never look logged out when it was not reached.
+      setLogoutFailed(true)
+    }
   }
 
   return (
@@ -70,6 +77,11 @@ export function AdminNav() {
             </button>
           </div>
         </div>
+        {logoutFailed && (
+          <p role="alert" className="mt-3 text-right text-sm text-red-600 dark:text-red-400">
+            You are still logged in. Check your connection and try again.
+          </p>
+        )}
         {/* Smaller screens: the same links in a row that scrolls sideways */}
         <div className="lg:hidden mt-4 flex items-center gap-6 overflow-x-auto pb-1">{links}</div>
       </div>

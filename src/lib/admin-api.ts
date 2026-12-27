@@ -1,5 +1,5 @@
 /**
- * Admin API client — all admin backend requests with JWT
+ * Admin API client. The login is in a cookie that scripts on this page cannot read.
  */
 
 // Switch API target via Iltizam-admin-side/.env.local → NEXT_PUBLIC_API_URL
@@ -28,21 +28,9 @@ function getApiBaseUrlRuntime(): string {
   return getApiBaseUrl();
 }
 
-function getToken(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem("admin_token");
-}
-
-export function setAdminToken(token: string): void {
-  if (typeof window !== "undefined") {
-    localStorage.setItem("admin_token", token);
-  }
-}
-
-export function clearAdminToken(): void {
-  if (typeof window !== "undefined") {
-    localStorage.removeItem("admin_token");
-  }
+/** Removes the login that earlier versions kept where scripts could read it. */
+export function forgetOldAdminLogin(): void {
+  localStorage.removeItem("admin_token");
 }
 
 /** Thrown for non-OK HTTP responses so callers can distinguish auth failures from bugs. */
@@ -59,16 +47,17 @@ export class ApiRequestError extends Error {
 }
 
 async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-  const token = getToken();
   const url = `${getApiBaseUrlRuntime()}${endpoint}`;
 
   let res: Response;
   try {
     res = await fetch(url, {
       ...options,
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        // The server ignores the login cookie without this header.
+        "X-Iltizaam-Admin": "1",
         ...(options.headers as Record<string, string>),
       },
     });
@@ -103,29 +92,20 @@ async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promi
     throw new ApiRequestError(message, res.status, errBody?.error?.code);
   }
 
-  const out = ((data as { data?: T }).data !== undefined ? (data as { data: T }).data : data) as T;
-
-  if (endpoint === "/api/admin/login") {
-    const login = out as LoginResponse;
-    if (!login?.token || typeof login.token !== "string") {
-      throw new Error("Invalid response from server. Please try again.");
-    }
-  }
-
-  return out;
+  return ((data as { data?: T }).data !== undefined ? (data as { data: T }).data : data) as T;
 }
 
-export interface LoginResponse {
-  user: Record<string, unknown>;
-  token: string;
-}
-
-export function loginAdmin(email: string, password: string): Promise<LoginResponse> {
+/** The server keeps the login in a cookie, so nothing is returned. */
+export async function loginAdmin(email: string, password: string): Promise<void> {
   const normalizedEmail = email.trim().toLowerCase();
-  return apiRequest<LoginResponse>("/api/admin/login", {
+  await apiRequest("/api/admin/login", {
     method: "POST",
-    body: JSON.stringify({ email: normalizedEmail, password }),
+    body: JSON.stringify({ email: normalizedEmail, password, cookie: true }),
   });
+}
+
+export async function logoutAdmin(): Promise<void> {
+  await apiRequest("/api/admin/logout", { method: "POST" });
 }
 
 /** Always succeeds for a valid address, so it never shows whether an account exists. */

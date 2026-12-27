@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation"
 import { Lock } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
-import { ApiRequestError, loginAdmin, setAdminToken } from "@/lib/admin-api"
+import { ApiRequestError, loginAdmin } from "@/lib/admin-api"
 import { BrandLogo } from "@/components/brand-logo"
 import { ThemeToggle } from "@/components/theme-toggle"
 
@@ -25,12 +25,7 @@ export default function AdminLoginPage() {
     setIsLoading(true)
 
     try {
-      const res = await loginAdmin(email, password)
-      if (!res?.token) {
-        setError("Invalid response from server. Please try again.")
-        return
-      }
-      setAdminToken(res.token)
+      await loginAdmin(email, password)
       router.replace("/admin/dashboard")
     } catch (err) {
       const raw = err instanceof Error ? err.message : String(err)
