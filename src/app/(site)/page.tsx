@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import {
@@ -12,12 +13,42 @@ import {
   RecapPiece,
   ReminderPiece,
 } from "../../../components/site/app-pieces"
-import { availability } from "../../../components/site/availability"
 import { ClosingBand } from "../../../components/site/closing-band"
 import { CoachPicker } from "../../../components/site/coach-picker"
 import { PromiseDemo } from "../../../components/site/promise-demo"
 import { Zaam } from "../../../components/site/zaam"
+import { LEGAL } from "../../../components/privacy-terms/legal-constants"
 import { PRO_PLANS } from "@/lib/pro-plans"
+import { SITE_URL } from "@/lib/site"
+
+export const metadata: Metadata = {
+  title: "ILTIZAAM | Keep the promises you make to yourself",
+  description:
+    "ILTIZAAM turns your goals into daily promises, reminds you to keep them, and gives you an AI coach to talk to when it gets hard. Free to start.",
+  alternates: { canonical: "/" },
+}
+
+/** Tells search engines whose website this is. */
+const ORGANIZATION = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "ILTIZAAM",
+      legalName: LEGAL.company,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icons/icon-512.png`,
+      email: LEGAL.email,
+    },
+    {
+      "@type": "WebSite",
+      name: "ILTIZAAM",
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+}
 
 const DAY = [
   {
@@ -91,7 +122,7 @@ export default function Home() {
                 See what it does
               </Link>
             </div>
-            <p className="mt-6 max-w-md text-base">{availability()}</p>
+            <p className="mt-6 max-w-md text-base">Free to start. Go Pro when you are ready.</p>
           </div>
           <PromiseDemo />
         </div>
@@ -146,7 +177,7 @@ export default function Home() {
           <Zaam
             pose="focus"
             sizes="(min-width: 64rem) 480px, 340px"
-            className="mx-auto h-auto w-[21rem] max-w-full self-end lg:w-[30rem]"
+            className="climb mx-auto h-auto w-[21rem] max-w-full self-end lg:w-[30rem]"
           />
         </div>
       </section>
@@ -224,6 +255,7 @@ export default function Home() {
       </section>
 
       <ClosingBand title="Start with one promise today" text="Then keep it. That is how discipline is built." />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
     </>
   )
 }

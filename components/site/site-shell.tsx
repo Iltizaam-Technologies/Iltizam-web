@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { Archivo } from "next/font/google"
+import { Motion } from "./motion"
 import { SiteFooter } from "./site-footer"
 import { SiteHeader } from "./site-header"
 import "./site.css"
@@ -25,6 +26,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       <SiteFooter />
+      <Motion />
     </div>
   )
 }

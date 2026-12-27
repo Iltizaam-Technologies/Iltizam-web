@@ -4,6 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import { CircleAlert, CircleCheck } from "lucide-react"
+import { celebrate } from "../site/effects"
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.iltizaamai.com.ng"
 
@@ -25,8 +26,9 @@ export function ContactForm() {
     setError(null)
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const form = e.currentTarget
     setError(null)
     setLoading(true)
     try {
@@ -47,6 +49,7 @@ export function ContactForm() {
         return
       }
       setSubmitted(true)
+      celebrate(form.querySelector("button"))
       setFormData({ fullName: "", email: "", subject: "", message: "" })
       setTimeout(() => setSubmitted(false), 5000)
     } catch {

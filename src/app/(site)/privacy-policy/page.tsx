@@ -7,6 +7,7 @@ export const metadata = {
   title: "Privacy Policy | ILTIZAAM",
   description:
     "Privacy Policy for the ILTIZAAM mobile app. Learn how we collect, use, and protect your data. Contact: management@iltizaam.com",
+  alternates: { canonical: "/privacy-policy" },
 }
 
 /** Standalone privacy URL for Google Play & App Store verification */

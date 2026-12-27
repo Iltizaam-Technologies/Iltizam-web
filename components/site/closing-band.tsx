@@ -19,7 +19,7 @@ export function ClosingBand({ title, text }: { title: string; text: string }) {
         <Zaam
           pose="cheering"
           sizes="(min-width: 48rem) 380px, 300px"
-          className="mx-auto h-auto w-[18rem] self-end md:w-[23rem]"
+          className="climb mx-auto h-auto w-[18rem] self-end md:w-[23rem]"
         />
       </div>
     </section>

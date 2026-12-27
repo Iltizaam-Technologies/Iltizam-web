@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import { ThemeProvider } from "../../components/theme-provider";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "ILTIZAAM",
   description: "Your Committed Companion",
-  icons: {
-    icon: "/Iltizaam-logo.png",
-    apple: "/Iltizaam-logo.png",
-  },
 };
 
 export default function RootLayout({

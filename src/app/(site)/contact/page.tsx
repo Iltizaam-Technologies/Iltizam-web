@@ -10,6 +10,7 @@ import { PageHero } from "../../../../components/site/page-hero"
 export const metadata = {
   title: "Contact ILTIZAAM",
   description: "Get in touch with ILTIZAAM. We're here to answer your questions and guide your ILTIZAAM journey.",
+  alternates: { canonical: "/contact" },
 }
 
 const questions = [

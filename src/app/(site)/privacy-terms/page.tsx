@@ -7,6 +7,7 @@ export const metadata = {
   title: "Privacy Policy & Terms of Use | ILTIZAAM",
   description:
     "Privacy Policy and Terms of Use for ILTIZAAM, operated by Iltizaam Technologies LLC in Wyoming, United States.",
+  alternates: { canonical: "/privacy-terms" },
 }
 
 export default function PrivacyTermsPage() {
