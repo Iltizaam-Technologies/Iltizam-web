@@ -8,6 +8,7 @@ import {
   getAccount,
   getCheckoutUrl,
   getManageUrl,
+  getSignInEnd,
   getSubscription,
   hasAccountToken,
   signInFromApp,
@@ -20,6 +21,9 @@ import { PRO_PLANS, type PlanInterval } from "@/lib/pro-plans"
 
 type View = "loading" | "signed-out" | "signed-in" | "failed"
 type Account = { name?: string; email: string; subscription: Subscription }
+
+const TIME_UP =
+  "Your 10 minutes are up. If you have already paid, just open the app. If not, choose your plan again in the app, or sign in here."
 
 const primaryButton = "w-full bg-primary text-primary-foreground hover:bg-primary/90"
 
@@ -35,6 +39,17 @@ export function AccountContent({ initialPlan }: { initialPlan: PlanInterval }) {
   const [password, setPassword] = useState("")
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [endsAt, setEndsAt] = useState<number | null>(null)
+
+  const signOut = useCallback((message: string | null) => {
+    signOutOfAccount()
+    setAccount(null)
+    setEndsAt(null)
+    setError(message)
+    setView("signed-out")
+  }, [])
+
+  const handleTimeUp = useCallback(() => signOut(TIME_UP), [signOut])
 
   const load = useCallback(async () => {
     await signInFromApp()
@@ -45,18 +60,18 @@ export function AccountContent({ initialPlan }: { initialPlan: PlanInterval }) {
     try {
       const [me, subscription] = await Promise.all([getAccount(), getSubscription()])
       setAccount({ name: me.name, email: me.email, subscription })
+      setEndsAt(getSignInEnd())
       setError(null)
       setView("signed-in")
     } catch (err) {
       if (err instanceof ApiRequestError && err.statusCode === 401) {
-        signOutOfAccount()
-        setView("signed-out")
+        signOut(getSignInEnd() ? TIME_UP : null)
       } else {
         setError(messageFrom(err))
         setView("failed")
       }
     }
-  }, [])
+  }, [signOut])
 
   useEffect(() => {
     void Promise.resolve().then(load)
@@ -100,20 +115,11 @@ export function AccountContent({ initialPlan }: { initialPlan: PlanInterval }) {
     } catch (err) {
       setBusy(false)
       if (err instanceof ApiRequestError && err.statusCode === 401) {
-        signOutOfAccount()
-        setView("signed-out")
-        setError("Please sign in again.")
+        signOut(getSignInEnd() ? TIME_UP : "Please sign in again.")
       } else {
         setError(messageFrom(err))
       }
     }
-  }
-
-  function handleSignOut() {
-    signOutOfAccount()
-    setAccount(null)
-    setError(null)
-    setView("signed-out")
   }
 
   const errorLine = error && (
@@ -194,6 +200,14 @@ export function AccountContent({ initialPlan }: { initialPlan: PlanInterval }) {
               <p className="mt-2 break-words text-sm text-muted-foreground">Signed in as {account.email}</p>
             </div>
 
+            {endsAt && (
+              <Countdown
+                endsAt={endsAt}
+                label={account.subscription.premium ? "You will be signed out here in" : "Continue to payment within"}
+                onEnd={handleTimeUp}
+              />
+            )}
+
             {account.subscription.premium ? (
               <CurrentPlan subscription={account.subscription} />
             ) : (
@@ -251,7 +265,7 @@ export function AccountContent({ initialPlan }: { initialPlan: PlanInterval }) {
             )}
             <button
               type="button"
-              onClick={handleSignOut}
+              onClick={() => signOut(null)}
               className="w-full text-center text-sm text-primary hover:underline"
             >
               Sign out
@@ -260,6 +274,34 @@ export function AccountContent({ initialPlan }: { initialPlan: PlanInterval }) {
         )}
       </div>
     </section>
+  )
+}
+
+function Countdown({ endsAt, label, onEnd }: { endsAt: number; label: string; onEnd: () => void }) {
+  const [now, setNow] = useState(() => Date.now())
+  const seconds = Math.max(0, Math.ceil((endsAt - now) / 1000))
+
+  useEffect(() => {
+    // Read from the clock each time, because phones pause timers while the page is in the background.
+    const tick = () => {
+      setNow(Date.now())
+      if (Date.now() >= endsAt) onEnd()
+    }
+    const timer = setInterval(tick, 1000)
+    document.addEventListener("visibilitychange", tick)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener("visibilitychange", tick)
+    }
+  }, [endsAt, onEnd])
+
+  return (
+    <p role="timer" className="rounded-xl bg-primary/10 px-4 py-3 text-center text-sm text-foreground">
+      {label}{" "}
+      <strong className="tabular-nums">
+        {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+      </strong>
+    </p>
   )
 }
 

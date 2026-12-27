@@ -5,6 +5,8 @@ import type { PlanInterval } from "./pro-plans"
 
 /** Kept apart from the admin login, and forgotten when the browser tab closes. */
 const TOKEN_KEY = "account_token"
+/** When the login from the app ends. Not set for people who signed in here with their password. */
+const ENDS_KEY = "account_token_ends"
 
 export interface Subscription {
   premium: boolean
@@ -20,6 +22,12 @@ export function hasAccountToken(): boolean {
 
 export function signOutOfAccount(): void {
   sessionStorage.removeItem(TOKEN_KEY)
+  sessionStorage.removeItem(ENDS_KEY)
+}
+
+/** Time in milliseconds when the login from the app ends, or null when there is no limit to show. */
+export function getSignInEnd(): number | null {
+  return Number(sessionStorage.getItem(ENDS_KEY)) || null
 }
 
 let arrival: Promise<void> | null = null
@@ -35,9 +43,13 @@ export function signInFromApp(): Promise<void> {
     window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search)
     // Never show another account that was left signed in on this browser tab.
     signOutOfAccount()
-    arrival = accountRequest<{ token?: string }>("/api/auth/web-sign-in/redeem", { code })
-      .then(({ token }) => {
-        if (token) sessionStorage.setItem(TOKEN_KEY, token)
+    // Counted from before the request, so the page never shows more time than the server gives.
+    const startedAt = Date.now()
+    arrival = accountRequest<{ token?: string; expiresInSeconds?: number }>("/api/auth/web-sign-in/redeem", { code })
+      .then(({ token, expiresInSeconds }) => {
+        if (!token) return
+        sessionStorage.setItem(TOKEN_KEY, token)
+        if (expiresInSeconds) sessionStorage.setItem(ENDS_KEY, String(startedAt + expiresInSeconds * 1000))
       })
       .catch(() => {})
   }
@@ -72,6 +84,7 @@ async function accountRequest<T>(path: string, body?: unknown): Promise<T> {
 export async function signInToAccount(email: string, password: string): Promise<void> {
   const { token } = await accountRequest<{ token?: string }>("/api/auth/login", { email: email.trim(), password })
   if (!token) throw new Error("Something went wrong. Please try again.")
+  signOutOfAccount()
   sessionStorage.setItem(TOKEN_KEY, token)
 }
 
