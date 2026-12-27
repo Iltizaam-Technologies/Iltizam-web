@@ -19,7 +19,7 @@ const STYLES: { name: string; pose: ZaamPose; greeting: string }[] = [
   },
   {
     name: "Strict & disciplined",
-    pose: "confident",
+    pose: "angry",
     greeting:
       "Assalamu Alaikum. I'm your ILTIZAAM AI Coach. I'm here to hold you accountable and push you to achieve your goals. No excuses—let's get to work.",
   },
