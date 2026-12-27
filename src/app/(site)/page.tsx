@@ -145,7 +145,7 @@ export default function Home() {
           <Zaam
             pose="focus"
             sizes="(min-width: 64rem) 480px, 340px"
-            className="mx-auto h-auto w-[21rem] max-w-full self-end lg:w-[30rem]"
+            className="climb mx-auto h-auto w-[21rem] max-w-full self-end lg:w-[30rem]"
           />
         </div>
       </section>

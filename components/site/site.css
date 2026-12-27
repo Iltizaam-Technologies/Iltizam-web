@@ -395,7 +395,10 @@ body:has(.site) {
     }
 
     .site .zaam-rise {
-      animation: zaam-rise 0.7s cubic-bezier(0.2, 1.1, 0.3, 1) both;
+      transform-origin: 50% 100%;
+      animation:
+        zaam-rise 0.7s cubic-bezier(0.2, 1.1, 0.3, 1) both,
+        breathe 3.5s 0.9s ease-in-out 3;
     }
 
     .site .zaam-pop {
@@ -407,6 +410,155 @@ body:has(.site) {
     }
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    /* A page opens: the headline comes up, then what follows it. */
+    .site main > section:first-child h1 {
+      animation: come-up 0.7s cubic-bezier(0.2, 1.1, 0.3, 1) backwards;
+    }
+
+    .site main > section:first-child h1 ~ * {
+      animation: fade-up 0.6s 0.12s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+    }
+
+    .site main > section:first-child h1 ~ * ~ * {
+      animation-delay: 0.22s;
+    }
+
+    .site .swap {
+      animation: fade-up 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .site .turn-in {
+      animation: turn-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    .site .menu {
+      animation: menu-open 0.35s cubic-bezier(0.3, 0.9, 0.3, 1);
+    }
+
+    .site .menu li,
+    .site .menu > .btn {
+      animation: fade-up 0.4s cubic-bezier(0.2, 1.1, 0.3, 1) backwards;
+    }
+
+    .site .notice {
+      animation: fade-up 0.35s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+
+    .site .notice-error {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    .site .btn,
+    .site .chip,
+    .site .app button {
+      transition:
+        scale 0.2s cubic-bezier(0.2, 1.8, 0.4, 1),
+        translate 0.2s,
+        background-color 0.15s,
+        border-color 0.15s;
+    }
+
+    .site :is(.btn, .chip, .app button):active:not(:disabled) {
+      scale: 0.95;
+    }
+
+    .site .field-input {
+      transition:
+        border-color 0.2s,
+        translate 0.2s;
+    }
+
+    .site .field-input:focus {
+      translate: 0 -2px;
+    }
+
+    @media (hover: hover) {
+      .site .btn:hover:not(:disabled) {
+        translate: 0 -2px;
+      }
+
+      .site .app[role="img"] {
+        transition: translate 0.35s cubic-bezier(0.2, 1.4, 0.4, 1), rotate 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+      }
+
+      .site .app[role="img"]:hover {
+        translate: 0 -5px;
+        rotate: -0.8deg;
+      }
+    }
+
+    /* Movement tied to the scroll position, where the browser can do it by itself. */
+    @supports (animation-timeline: view()) {
+      .site .scroll-progress {
+        display: block;
+        animation: progress linear both;
+        animation-timeline: scroll(root);
+      }
+
+      .site .climb {
+        animation: climb linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+
+      .site .drift {
+        animation: drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+      }
+    }
+
+    /* Answers open smoothly. */
+    @supports (interpolate-size: allow-keywords) {
+      .site .faq details {
+        interpolate-size: allow-keywords;
+      }
+
+      .site .faq details::details-content {
+        height: 0;
+        overflow: clip;
+        transition:
+          height 0.3s cubic-bezier(0.3, 0.9, 0.3, 1),
+          content-visibility 0.3s allow-discrete;
+      }
+
+      .site .faq details[open]::details-content {
+        height: auto;
+      }
+    }
+  }
+
+  .site .scroll-progress {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 3px;
+    background: var(--bronze);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+
+  .site .nav-link {
+    position: relative;
+  }
+
+  .site .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 1rem 0.35rem;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--marigold);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  .site .nav-link:is(:hover, [aria-current="page"])::after {
+    transform: scaleX(1);
+  }
+
   .site .faq details[open] summary svg {
     rotate: 45deg;
   }
@@ -416,6 +568,82 @@ body:has(.site) {
   from {
     transform: translateY(18%);
   }
+}
+
+/* Squash and stretch from the feet up, so ZAAM never leaves the edge it stands on. */
+@keyframes breathe {
+  50% {
+    scale: 0.995 1.018;
+  }
+}
+
+@keyframes come-up {
+  from {
+    transform: translateY(0.35em) rotate(1.5deg);
+    opacity: 0.01;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    transform: translateY(1.25rem);
+    opacity: 0;
+  }
+}
+
+@keyframes turn-in {
+  from {
+    transform: rotate(-90deg) scale(0.5);
+  }
+}
+
+@keyframes menu-open {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes climb {
+  from {
+    translate: 0 28%;
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 0 14%;
+    rotate: 5deg;
+  }
+}
+
+/* The theme change: the new theme opens over the old one, drawn by site-theme-toggle.tsx. */
+[data-theme-wipe]::view-transition-old(root),
+[data-theme-wipe]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @keyframes zaam-pop {

@@ -30,5 +30,5 @@ type ZaamProps = {
 
 /** ZAAM, the coach from the app. Pictures end at the waist, so stand them on an edge. */
 export function Zaam({ pose, className = "", sizes, priority, alt = "" }: ZaamProps) {
-  return <Image src={POSES[pose]} alt={alt} sizes={sizes} priority={priority} className={className} />
+  return <Image data-zaam="" src={POSES[pose]} alt={alt} sizes={sizes} priority={priority} className={className} />
 }

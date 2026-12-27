@@ -71,7 +71,7 @@ export function CoachPicker() {
         <div className="relative flex flex-col items-center gap-0 px-5 sm:flex-row sm:items-end sm:gap-0 sm:px-8">
           <div aria-live="polite" className="app z-10 w-full p-5 sm:mb-10 sm:w-[56%] sm:shrink-0 sm:p-6">
             <p className="app-label">AI coach, first message</p>
-            <p className="mt-2 text-[1.0625rem] leading-relaxed">{style.greeting}</p>
+            <p key={style.name} className="swap mt-2 text-[1.0625rem] leading-relaxed">{style.greeting}</p>
           </div>
           <div className="flex h-64 items-end sm:-ml-8 sm:h-80">
             <Zaam

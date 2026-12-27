@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 import { BrandLogo } from "@/components/brand-logo"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { SiteThemeToggle } from "./site-theme-toggle"
 
 const LINKS = [
   { href: "/features", label: "Features" },
@@ -55,7 +55,7 @@ export function SiteHeader() {
               key={href}
               href={href}
               aria-current={current(href)}
-              className="rounded-lg px-4 py-2.5 font-semibold decoration-marigold decoration-[3px] underline-offset-8 hover:underline aria-[current=page]:underline"
+              className="nav-link rounded-lg px-4 py-2.5 font-semibold"
             >
               {label}
             </Link>
@@ -63,11 +63,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1 lg:gap-3">
-          <ThemeToggle className="min-h-11 min-w-11" />
+          <SiteThemeToggle />
           <Link
             href="/account"
             aria-current={current("/account")}
-            className="hidden rounded-lg px-3 py-2.5 font-semibold decoration-marigold decoration-[3px] underline-offset-8 hover:underline aria-[current=page]:underline lg:block"
+            className="nav-link hidden rounded-lg px-3 py-2.5 font-semibold lg:block"
           >
             My account
           </Link>
@@ -83,20 +83,22 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             className="-mr-2 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg lg:hidden"
           >
-            {isOpen ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
+            {isOpen ? <X key="close" size={26} className="turn-in" aria-hidden="true" /> : <Menu key="open" size={26} className="turn-in" aria-hidden="true" />}
           </button>
         </div>
       </div>
+
+      <span className="scroll-progress" aria-hidden="true" />
 
       {isOpen && (
         <nav
           id="mobile-menu"
           aria-label="Main"
-          className="wrap absolute inset-x-0 top-full flex h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto bg-background pb-8 pt-4 lg:hidden"
+          className="menu wrap absolute inset-x-0 top-full flex h-[calc(100dvh-4.5rem)] flex-col overflow-y-auto bg-background pb-8 pt-4 lg:hidden"
         >
           <ul>
-            {[...LINKS, { href: "/account", label: "My account" }].map(({ href, label }) => (
-              <li key={href} className="border-b border-border">
+            {[...LINKS, { href: "/account", label: "My account" }].map(({ href, label }, index) => (
+              <li key={href} className="border-b border-border" style={{ animationDelay: `${index * 60}ms` }}>
                 <Link
                   href={href}
                   onClick={close}

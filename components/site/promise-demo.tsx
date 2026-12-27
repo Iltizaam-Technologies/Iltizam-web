@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Check } from "lucide-react"
+import { celebrate } from "./effects"
 import { LogoShape } from "./logo-shape"
 import { Zaam } from "./zaam"
 
@@ -21,6 +22,7 @@ const zaamSizes = "(min-width: 64rem) 400px, 300px"
 export function PromiseDemo() {
   const [chosen, setChosen] = useState(0)
   const [kept, setKept] = useState(false)
+  const card = useRef<HTMLDivElement>(null)
   const promise = PROMISES[chosen]
 
   function choose(index: number) {
@@ -28,12 +30,17 @@ export function PromiseDemo() {
     setKept(false)
   }
 
+  function keep() {
+    setKept(true)
+    celebrate(card.current)
+  }
+
   return (
     <div className="relative mx-auto w-full max-w-[29rem]">
       <LogoShape
         color="var(--panel)"
         triangle="var(--bronze)"
-        className="absolute left-[5%] top-10 h-[23rem] w-[90%] sm:h-[28rem]"
+        className="drift absolute left-[5%] top-10 h-[23rem] w-[90%] sm:h-[28rem]"
       />
       <div className="relative h-64 overflow-hidden sm:h-80 lg:h-[21rem]">
         <div className="zaam-rise absolute inset-0">
@@ -54,13 +61,15 @@ export function PromiseDemo() {
         </div>
       </div>
 
-      <div className="app relative p-5 shadow-2xl shadow-black/30 sm:p-6">
+      <div ref={card} className="app relative p-5 shadow-2xl shadow-black/30 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <p className="app-label">Today&apos;s promise</p>
           <p className="app-label tabular-nums">{kept ? 1 : 0}/1 kept</p>
         </div>
         <p className="mt-2 min-h-[4rem] text-[1.625rem] font-extrabold leading-tight tracking-tight">
-          {promise.title}
+          <span key={promise.title} className="swap block">
+            {promise.title}
+          </span>
         </p>
         <div className="app-track mt-3" aria-hidden="true">
           <span style={{ transform: `scaleX(${kept ? 1 : 0})` }} />
@@ -82,7 +91,7 @@ export function PromiseDemo() {
 
         <button
           type="button"
-          onClick={() => (kept ? choose((chosen + 1) % PROMISES.length) : setKept(true))}
+          onClick={() => (kept ? choose((chosen + 1) % PROMISES.length) : keep())}
           className="mt-5 flex min-h-[3.25rem] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#eaa12b] px-4 font-extrabold text-black hover:bg-[#ffb84a]"
         >
           {kept ? (
