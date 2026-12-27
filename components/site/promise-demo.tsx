@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Check } from "lucide-react"
+import { Icon } from "./icon"
 import { celebrate } from "./effects"
 import { LogoShape } from "./logo-shape"
 import { Zaam } from "./zaam"
@@ -97,7 +97,7 @@ export function PromiseDemo() {
             "Make another promise"
           ) : (
             <>
-              <Check size={20} strokeWidth={3} aria-hidden="true" />I kept it
+              <Icon name="check" size={20} strokeWidth={3} />I kept it
             </>
           )}
         </button>

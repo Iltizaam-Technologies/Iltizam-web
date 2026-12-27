@@ -2,7 +2,7 @@
 
 import { useRef } from "react"
 import { flushSync } from "react-dom"
-import { Moon, Sun } from "lucide-react"
+import { Icon } from "./icon"
 import { useTheme } from "next-themes"
 import { prefersStill } from "./effects"
 
@@ -50,14 +50,14 @@ export function SiteThemeToggle() {
       title="Toggle theme"
       className="relative inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg hover:bg-muted"
     >
-      <Sun
+      <Icon
+        name="sun"
         size={20}
-        aria-hidden="true"
         className="transition-transform duration-500 dark:-rotate-180 dark:scale-0"
       />
-      <Moon
+      <Icon
+        name="moon"
         size={20}
-        aria-hidden="true"
         className="absolute rotate-180 scale-0 transition-transform duration-500 dark:rotate-0 dark:scale-100"
       />
     </button>
