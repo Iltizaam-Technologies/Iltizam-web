@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image"
 import angry from "../../public/zaam/angry.webp"
+import armsWink from "../../public/zaam/arms-wink.webp"
 import cheering from "../../public/zaam/cheering.webp"
 import confident from "../../public/zaam/confident.webp"
 import encouraging from "../../public/zaam/encouraging.webp"
@@ -10,7 +11,7 @@ import thumbsUp from "../../public/zaam/thumbs-up.webp"
 import waving from "../../public/zaam/waving.webp"
 import wink from "../../public/zaam/wink.webp"
 
-const POSES = { angry, cheering, confident, encouraging, excited, focus, thinking, thumbsUp, waving, wink } satisfies Record<
+const POSES = { angry, armsWink, cheering, confident, encouraging, excited, focus, thinking, thumbsUp, waving, wink } satisfies Record<
   string,
   StaticImageData
 >

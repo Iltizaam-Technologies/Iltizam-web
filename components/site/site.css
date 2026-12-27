@@ -338,6 +338,26 @@ body:has(.site) {
     outline-color: var(--marigold);
   }
 
+  /* The phones on the download page. They straighten up when their panel is pointed at. */
+  .site .store-phone {
+    transform: translateX(-50%) rotate(var(--lean));
+    transform-origin: 50% 100%;
+    transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+
+  .site .store-tile {
+    transform: rotate(-6deg);
+    transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+
+  .site .group:is(:hover, :focus-within) .store-phone {
+    transform: translateX(-50%) translateY(-0.5rem);
+  }
+
+  .site .group:is(:hover, :focus-within) .store-tile {
+    transform: rotate(4deg) scale(1.08);
+  }
+
   /* Questions and answers */
   .site .faq summary {
     display: flex;
