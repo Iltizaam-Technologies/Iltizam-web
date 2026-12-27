@@ -12,7 +12,6 @@ import {
   RecapPiece,
   ReminderPiece,
 } from "../../../components/site/app-pieces"
-import { availability } from "../../../components/site/availability"
 import { ClosingBand } from "../../../components/site/closing-band"
 import { CoachPicker } from "../../../components/site/coach-picker"
 import { PromiseDemo } from "../../../components/site/promise-demo"
@@ -91,7 +90,7 @@ export default function Home() {
                 See what it does
               </Link>
             </div>
-            <p className="mt-6 max-w-md text-base">{availability()}</p>
+            <p className="mt-6 max-w-md text-base">Free to start. Go Pro when you are ready.</p>
           </div>
           <PromiseDemo />
         </div>
