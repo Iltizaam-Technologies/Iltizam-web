@@ -1,0 +1,420 @@
+/*
+ * Design system for the public pages. Everything is scoped to .site, so the admin area,
+ * which shares the Tailwind tokens in globals.css, keeps its own look.
+ *
+ * The shapes come from the logo: a square with one 45° corner cut away.
+ */
+
+@layer theme, base, components, utilities;
+
+.site {
+  --ink: #1d1411;
+  --marigold: #f3c64b;
+  --bronze: #bb6e27;
+
+  --background: #ffffff;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --muted: #f4f2f0;
+  --muted-foreground: #64574f;
+  /* The brand bronze, one step deeper so small text on white passes AA. */
+  --primary: #9c5417;
+  --primary-foreground: #ffffff;
+  --accent: var(--marigold);
+  --accent-foreground: var(--ink);
+  --border: #e0dad5;
+  --input: #8d7f76;
+  --ring: #9c5417;
+
+  /* Full-width brand band, and the dark panel used on it and elsewhere. */
+  --field: var(--marigold);
+  --field-foreground: var(--ink);
+  --panel: var(--ink);
+
+  --button: var(--ink);
+  --button-foreground: #ffffff;
+  --button-hover: #3a2a23;
+
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+.dark .site {
+  --background: #14100d;
+  --foreground: #f8f2ec;
+  --card: #1e1713;
+  --card-foreground: #f8f2ec;
+  --muted: #1c1612;
+  --muted-foreground: #bbada2;
+  --primary: #eba257;
+  --primary-foreground: var(--ink);
+  --border: #3a2e27;
+  --input: #8b7b70;
+  --ring: var(--marigold);
+
+  --field: #241a14;
+  --field-foreground: #f8f2ec;
+  --panel: #30221a;
+
+  --button: var(--marigold);
+  --button-foreground: var(--ink);
+  --button-hover: #ffd968;
+}
+
+/* Bands that stay dark in both themes. */
+.site .on-dark {
+  --background: var(--ink);
+  --foreground: #f8f2ec;
+  --muted-foreground: #c9bbb0;
+  --primary: var(--marigold);
+  --border: #46372f;
+  --ring: var(--marigold);
+  --button: var(--marigold);
+  --button-foreground: var(--ink);
+  --button-hover: #ffd968;
+  color: var(--foreground);
+}
+
+.dark .site .on-dark {
+  --background: #1e1713;
+}
+
+html:has(.site) {
+  scroll-padding-top: 6rem;
+}
+
+body:has(.site) {
+  background: #ffffff;
+}
+
+.dark body:has(.site) {
+  background: #14100d;
+}
+
+.site ::selection {
+  background: var(--marigold);
+  color: var(--ink);
+}
+
+.site :focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+@layer components {
+  /* Type: one variable family. Headlines are condensed and heavy, like the lettering on ZAAM's hoodie. */
+  .site .display {
+    font-stretch: 76%;
+    font-weight: 800;
+    line-height: 0.96;
+    letter-spacing: -0.012em;
+    word-spacing: 0.07em;
+    text-wrap: balance;
+  }
+
+  .site .display-xl {
+    font-size: clamp(3.25rem, 1.9rem + 5.7vw, 6.5rem);
+    line-height: 0.92;
+  }
+
+  .site .display-lg {
+    font-size: clamp(2.6rem, 1.75rem + 3.5vw, 4.5rem);
+  }
+
+  .site .display-md {
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.35rem);
+    line-height: 1.04;
+  }
+
+  .site .lead {
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .site .wrap {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  .site .band {
+    padding-block: clamp(4.5rem, 3rem + 6vw, 8rem);
+  }
+
+  /* The logo's corner: three round, one cut at 45°. For filled shapes only. */
+  .site .cut {
+    --cut: 3.5rem;
+    border-radius: 1.5rem;
+    border-bottom-left-radius: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+  }
+
+  .site .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    color: var(--button-foreground);
+  }
+
+  /* The shape sits behind the label, so the focus ring around the button is never clipped. */
+  .site .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 0.75rem;
+    border-bottom-left-radius: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0.9rem 100%, 0 calc(100% - 0.9rem));
+    background: var(--button);
+    transition: background-color 0.15s;
+  }
+
+  .site .btn:hover::before {
+    background: var(--button-hover);
+  }
+
+  .site .btn-line {
+    color: var(--foreground);
+    border: 2px solid currentColor;
+  }
+
+  .site .btn-line::before {
+    display: none;
+  }
+
+  .site .btn-line:hover {
+    background: color-mix(in srgb, currentColor 9%, transparent);
+  }
+
+  .site .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .site .btn:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  .site .link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+
+  .site .link:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .site .field-input {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--input);
+    border-radius: 0.75rem;
+    background: var(--card);
+    color: var(--foreground);
+    font-size: 1.0625rem;
+  }
+
+  .site .field-input::placeholder {
+    color: var(--muted-foreground);
+    opacity: 0.85;
+  }
+
+  .site .field-input:focus-visible {
+    outline-offset: 0;
+    border-color: var(--ring);
+  }
+
+  .site .field-input:disabled {
+    opacity: 0.6;
+  }
+
+  .site .notice {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.9rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--muted);
+    color: var(--foreground);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .site .notice svg {
+    flex: none;
+    margin-top: 0.15rem;
+  }
+
+  .site .notice-error {
+    background: #fdecea;
+    color: #8c1d14;
+  }
+
+  .dark .site .notice-error {
+    background: #3b1916;
+    color: #ffc9c2;
+  }
+
+  /* Pieces of the app itself. The app is dark, so these look the same in both themes. */
+  .site .app {
+    --app-gold: #eaa12b;
+    background: #141416;
+    color: #ffffff;
+    border: 1px solid #2b2b31;
+    border-radius: 1.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .site .app-label {
+    color: #a9afbb;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .site .app-track {
+    height: 0.6rem;
+    border-radius: 99px;
+    background: #2f2f35;
+    overflow: hidden;
+  }
+
+  .site .app-track > span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--app-gold);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .site .chip {
+    min-height: 2.75rem;
+    padding: 0.4rem 0.95rem;
+    border: 1.5px solid #4a4a52;
+    border-radius: 99px;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .site .chip:hover {
+    border-color: var(--app-gold);
+  }
+
+  .site .chip[aria-pressed="true"] {
+    border-color: var(--app-gold);
+    background: rgb(234 161 43 / 0.18);
+    color: #ffc863;
+  }
+
+  .site .app :focus-visible {
+    outline-color: var(--marigold);
+  }
+
+  /* Questions and answers */
+  .site .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.25rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .site .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site .faq summary:hover {
+    color: var(--primary);
+  }
+
+  .site .faq summary svg {
+    flex: none;
+    color: var(--primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(.site) {
+      scroll-behavior: smooth;
+    }
+
+    .site .faq summary svg {
+      transition: rotate 0.2s;
+    }
+
+    .site .zaam-rise {
+      animation: zaam-rise 0.7s cubic-bezier(0.2, 1.1, 0.3, 1) both;
+    }
+
+    .site .zaam-pop {
+      animation: zaam-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+    }
+
+    .site .stamp {
+      animation: stamp 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+  }
+
+  .site .faq details[open] summary svg {
+    rotate: 45deg;
+  }
+}
+
+@keyframes zaam-rise {
+  from {
+    transform: translateY(18%);
+  }
+}
+
+@keyframes zaam-pop {
+  from {
+    transform: scale(0.92) translateY(4%);
+  }
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,3 +1,4 @@
+/** The footer on admin pages. The public pages use components/site/site-footer.tsx. */
 import { BrandLogo } from "@/components/brand-logo"
 
 export function Footer() {

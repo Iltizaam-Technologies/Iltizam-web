@@ -3,6 +3,7 @@
 import type React from "react"
 
 import { useState } from "react"
+import { CircleAlert, CircleCheck } from "lucide-react"
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.iltizaamai.com.ng"
 
@@ -56,83 +57,89 @@ export function ContactForm() {
   }
 
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 bg-background">
-      <div className="max-w-2xl mx-auto">
-        <div className="bg-card rounded-lg border border-border p-8 shadow-sm">
-          {submitted && (
-            <div className="mb-6 p-4 bg-primary/10 border border-primary/20 rounded-lg">
-              <p className="text-primary font-medium">Thank you for your message! We&apos;ll get back to you soon.</p>
-            </div>
-          )}
-          {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-              <p className="text-red-700 text-sm">{error}</p>
-            </div>
-          )}
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <Field label="Full Name" id="fullName">
+        <input
+          id="fullName"
+          type="text"
+          name="fullName"
+          autoComplete="name"
+          value={formData.fullName}
+          onChange={handleChange}
+          required
+          className="field-input"
+        />
+      </Field>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">Full Name</label>
-              <input
-                type="text"
-                name="fullName"
-                value={formData.fullName}
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-3 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                placeholder="John Doe"
-              />
-            </div>
+      <Field label="Email" id="email">
+        <input
+          id="email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          value={formData.email}
+          onChange={handleChange}
+          required
+          className="field-input"
+        />
+      </Field>
 
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">Email</label>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-3 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                placeholder="john@example.com"
-              />
-            </div>
+      <Field label="Subject" id="subject">
+        <input
+          id="subject"
+          type="text"
+          name="subject"
+          value={formData.subject}
+          onChange={handleChange}
+          required
+          className="field-input"
+          placeholder="How can we help?"
+        />
+      </Field>
 
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">Subject</label>
-              <input
-                type="text"
-                name="subject"
-                value={formData.subject}
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-3 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                placeholder="How can we help?"
-              />
-            </div>
+      <Field label="Message" id="message">
+        <textarea
+          id="message"
+          name="message"
+          value={formData.message}
+          onChange={handleChange}
+          required
+          rows={6}
+          className="field-input resize-y"
+          placeholder="Tell us more about your inquiry..."
+        />
+      </Field>
 
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">Message</label>
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                rows={5}
-                className="w-full px-4 py-3 border border-border rounded-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
-                placeholder="Tell us more about your inquiry..."
-              />
-            </div>
+      {error && (
+        <p role="alert" className="notice notice-error">
+          <CircleAlert size={20} aria-hidden="true" />
+          {error}
+        </p>
+      )}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-primary text-primary-foreground py-3 rounded-lg font-medium hover:opacity-90 transition-opacity disabled:opacity-50"
-            >
-              {loading ? "Sending…" : "Send Message"}
-            </button>
-          </form>
-        </div>
+      <button type="submit" disabled={loading} className="btn w-full sm:w-auto sm:min-w-48">
+        {loading ? "Sending…" : "Send Message"}
+      </button>
+
+      <div role="status">
+        {submitted && (
+          <p className="notice">
+            <CircleCheck size={20} className="text-primary" aria-hidden="true" />
+            Thank you for your message! We&apos;ll get back to you soon.
+          </p>
+        )}
       </div>
-    </section>
+    </form>
+  )
+}
+
+function Field({ label, id, children }: { label: string; id: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block font-bold">
+        {label}
+      </label>
+      {children}
+    </div>
   )
 }

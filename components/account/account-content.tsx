@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { CircleAlert, Clock } from "lucide-react"
 import {
   getAccount,
   getCheckoutUrl,
@@ -24,8 +23,6 @@ type Account = { name?: string; email: string; subscription: Subscription }
 
 const TIME_UP =
   "Your 10 minutes are up. If you have already paid, just open the app. If not, choose your plan again in the app, or sign in here."
-
-const primaryButton = "w-full bg-primary text-primary-foreground hover:bg-primary/90"
 
 function messageFrom(err: unknown): string {
   return err instanceof Error ? err.message : "Something went wrong. Please try again."
@@ -122,158 +119,173 @@ export function AccountContent({ initialPlan }: { initialPlan: PlanInterval }) {
     }
   }
 
+  const isTimeUp = error === TIME_UP
   const errorLine = error && (
-    <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+    <p role="alert" className={`notice ${isTimeUp ? "" : "notice-error"}`}>
+      {isTimeUp ? <Clock size={20} aria-hidden="true" /> : <CircleAlert size={20} aria-hidden="true" />}
       {error}
     </p>
   )
 
   return (
-    <section className="mx-auto max-w-md px-4 py-16">
-      <div className="rounded-2xl border border-border bg-card p-8 shadow-lg">
-        {view === "loading" && <p className="text-center text-muted-foreground">Loading…</p>}
-
-        {view === "failed" && (
-          <div className="space-y-4 text-center">
-            {errorLine}
-            <Button className={primaryButton} onClick={() => void load()}>
-              Try again
-            </Button>
+    <div className="rounded-3xl border border-border bg-card p-6 shadow-xl shadow-black/10 sm:p-10">
+      {view === "loading" && (
+        <div role="status">
+          <p className="display display-md">Loading…</p>
+          <div aria-hidden="true" className="mt-6 space-y-4 motion-safe:animate-pulse">
+            <div className="h-5 w-2/3 rounded-lg bg-muted" />
+            <div className="h-20 rounded-xl bg-muted" />
+            <div className="h-20 rounded-xl bg-muted" />
+            <div className="h-13 rounded-xl bg-muted" />
           </div>
-        )}
+        </div>
+      )}
 
-        {view === "signed-out" && (
-          <>
-            <h1 className="text-2xl font-semibold text-foreground">Sign in to your account</h1>
-            <p className="mb-6 mt-2 text-sm text-muted-foreground">
-              Use the same email and password as in the ILTIZAAM app.
-            </p>
-            <form onSubmit={handleSignIn} className="space-y-4">
-              <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium text-foreground">
-                  Email
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  disabled={busy}
-                />
-              </div>
-              <div className="space-y-2">
-                <label htmlFor="password" className="text-sm font-medium text-foreground">
-                  Password
-                </label>
-                <Input
-                  id="password"
-                  type="password"
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  disabled={busy}
-                />
-              </div>
-              {errorLine}
-              <Button type="submit" disabled={busy} className={primaryButton}>
-                {busy ? "Please wait…" : "Sign in"}
-              </Button>
-            </form>
-            <p className="mt-6 text-center text-sm text-muted-foreground">
-              Forgot your password? Reset it from the app&apos;s sign-in screen. No account yet?{" "}
-              <Link href="/download" className="font-medium text-primary hover:underline">
-                Get the app
-              </Link>
-            </p>
-          </>
-        )}
+      {view === "failed" && (
+        <div className="space-y-5">
+          <h1 className="display display-md">We could not open your account</h1>
+          {errorLine}
+          <button type="button" className="btn w-full" onClick={() => void load()}>
+            Try again
+          </button>
+        </div>
+      )}
 
-        {view === "signed-in" && account && (
-          <div className="space-y-6">
+      {view === "signed-out" && (
+        <>
+          <h1 className="display display-md">Sign in to your account</h1>
+          <p className="mt-2 text-muted-foreground">Use the same email and password as in the ILTIZAAM app.</p>
+          <form onSubmit={handleSignIn} className="mt-6 space-y-5">
+            {isTimeUp && errorLine}
             <div>
-              <h1 className="text-2xl font-semibold text-foreground">
-                {account.subscription.premium ? "You have Pro" : "Get ILTIZAAM Pro"}
-              </h1>
-              <p className="mt-2 break-words text-sm text-muted-foreground">Signed in as {account.email}</p>
-            </div>
-
-            {endsAt && (
-              <Countdown
-                endsAt={endsAt}
-                label={account.subscription.premium ? "You will be signed out here in" : "Continue to payment within"}
-                onEnd={handleTimeUp}
+              <label htmlFor="email" className="mb-2 block font-bold">
+                Email
+              </label>
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                disabled={busy}
+                className="field-input"
               />
-            )}
+            </div>
+            <div>
+              <label htmlFor="password" className="mb-2 block font-bold">
+                Password
+              </label>
+              <input
+                id="password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                disabled={busy}
+                className="field-input"
+              />
+            </div>
+            {!isTimeUp && errorLine}
+            <button type="submit" disabled={busy} className="btn w-full">
+              {busy ? "Please wait…" : "Sign in"}
+            </button>
+          </form>
+          <p className="mt-6 border-t border-border pt-5 text-base text-muted-foreground">
+            Forgot your password? Reset it from the app&apos;s sign-in screen. No account yet?{" "}
+            <Link href="/download" className="link">
+              Get the app
+            </Link>
+          </p>
+        </>
+      )}
 
-            {account.subscription.premium ? (
-              <CurrentPlan subscription={account.subscription} />
-            ) : (
-              <>
-                {account.subscription.subscriptionStatus === "past_due" && (
-                  <p className="text-sm text-foreground">
-                    Your last payment did not go through. Update your card under Manage subscription.
-                  </p>
-                )}
-                <fieldset className="space-y-3" disabled={busy}>
-                  <legend className="mb-3 text-sm font-medium text-foreground">Choose a plan</legend>
-                  {(Object.keys(PRO_PLANS) as PlanInterval[]).map((interval) => (
-                    <label
-                      key={interval}
-                      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 ${
-                        plan === interval ? "border-primary bg-primary/5" : "border-border"
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="plan"
-                        value={interval}
-                        checked={plan === interval}
-                        onChange={() => setPlan(interval)}
-                        className="accent-primary"
-                      />
-                      <span className="flex-1 font-medium text-foreground">{PRO_PLANS[interval].name}</span>
-                      <span className="text-right text-foreground">
-                        <strong>{PRO_PLANS[interval].price}</strong>{" "}
-                        <span className="text-sm text-muted-foreground">{PRO_PLANS[interval].period}</span>
-                      </span>
-                    </label>
-                  ))}
-                </fieldset>
-                <Button className={primaryButton} disabled={busy} onClick={() => void goTo(() => getCheckoutUrl(plan))}>
-                  {busy ? "Opening payment…" : "Continue to payment"}
-                </Button>
-                <p className="text-center text-xs text-muted-foreground">
-                  You pay on Whop, our payment provider. Enter {account.email} there too, so Pro turns on for this account.
+      {view === "signed-in" && account && (
+        <div className="space-y-6">
+          <div>
+            <h1 className="display display-md">
+              {account.subscription.premium ? "You have Pro" : "Get ILTIZAAM Pro"}
+            </h1>
+            <p className="mt-2 break-words text-muted-foreground">Signed in as {account.email}</p>
+          </div>
+
+          {endsAt && (
+            <Countdown
+              endsAt={endsAt}
+              label={account.subscription.premium ? "You will be signed out here in" : "Continue to payment within"}
+              onEnd={handleTimeUp}
+            />
+          )}
+
+          {account.subscription.premium ? (
+            <CurrentPlan subscription={account.subscription} />
+          ) : (
+            <>
+              {account.subscription.subscriptionStatus === "past_due" && (
+                <p className="notice notice-error">
+                  <CircleAlert size={20} aria-hidden="true" />
+                  Your last payment did not go through. Update your card under Manage subscription.
                 </p>
-              </>
-            )}
-
-            {errorLine}
-
-            {account.subscription.provider === "whop" && (
+              )}
+              <fieldset className="space-y-3" disabled={busy}>
+                <legend className="mb-3 font-bold">Choose a plan</legend>
+                {(Object.keys(PRO_PLANS) as PlanInterval[]).map((interval) => (
+                  <label
+                    key={interval}
+                    className={`flex min-h-20 cursor-pointer items-center gap-4 rounded-xl border-2 px-5 py-4 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ring ${
+                      plan === interval ? "border-bronze bg-bronze/10" : "border-border hover:border-input"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="plan"
+                      value={interval}
+                      checked={plan === interval}
+                      onChange={() => setPlan(interval)}
+                      className="peer sr-only"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="size-5 shrink-0 rounded-full border-2 border-input peer-checked:border-[6px] peer-checked:border-primary"
+                    />
+                    <span className="flex-1 font-bold">{PRO_PLANS[interval].name}</span>
+                    <span className="flex flex-wrap items-baseline justify-end gap-x-2 text-right">
+                      <strong className="display text-3xl">{PRO_PLANS[interval].price}</strong>{" "}
+                      <span className="text-base text-muted-foreground">{PRO_PLANS[interval].period}</span>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
               <button
                 type="button"
-                className="w-full rounded border border-border px-4 py-2 text-foreground hover:border-primary hover:text-primary"
+                className="btn w-full"
                 disabled={busy}
-                onClick={() => void goTo(getManageUrl)}
+                onClick={() => void goTo(() => getCheckoutUrl(plan))}
               >
-                Manage subscription
+                {busy ? "Opening payment…" : "Continue to payment"}
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => signOut(null)}
-              className="w-full text-center text-sm text-primary hover:underline"
-            >
+              <p className="break-words text-base text-muted-foreground">
+                You pay on Whop, our payment provider. Enter {account.email} there too, so Pro turns on for this account.
+              </p>
+            </>
+          )}
+
+          {errorLine}
+
+          {account.subscription.provider === "whop" && (
+            <button type="button" className="btn btn-line w-full" disabled={busy} onClick={() => void goTo(getManageUrl)}>
+              Manage subscription
+            </button>
+          )}
+          <div className="border-t border-border pt-4 text-center">
+            <button type="button" onClick={() => signOut(null)} className="link min-h-11 cursor-pointer px-4">
               Sign out
             </button>
           </div>
-        )}
-      </div>
-    </section>
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -296,9 +308,12 @@ function Countdown({ endsAt, label, onEnd }: { endsAt: number; label: string; on
   }, [endsAt, onEnd])
 
   return (
-    <p role="timer" className="rounded-xl bg-primary/10 px-4 py-3 text-center text-sm text-foreground">
+    <p
+      role="timer"
+      className="flex items-center justify-between gap-4 rounded-xl bg-marigold px-5 py-3 font-semibold leading-snug text-ink"
+    >
       {label}{" "}
-      <strong className="tabular-nums">
+      <strong className="display text-4xl tabular-nums">
         {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
       </strong>
     </p>
@@ -308,7 +323,7 @@ function Countdown({ endsAt, label, onEnd }: { endsAt: number; label: string; on
 function CurrentPlan({ subscription }: { subscription: Subscription }) {
   const { planInterval, subscriptionPeriodEnd } = subscription
   return (
-    <p className="text-foreground">
+    <p>
       {planInterval ? `Your ${PRO_PLANS[planInterval].name.toLowerCase()} plan is active` : "Your plan is active"}
       {subscriptionPeriodEnd &&
         `. This period ends on ${new Date(subscriptionPeriodEnd).toLocaleDateString("en-GB", {
