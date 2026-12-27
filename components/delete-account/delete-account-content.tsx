@@ -1,13 +1,6 @@
 import Link from "next/link"
-import {
-  AlertTriangle,
-  CheckCircle2,
-  HelpCircle,
-  Mail,
-  Smartphone,
-  Trash2,
-} from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Mail, Trash2 } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle } from "../privacy-terms/legal-parts"
 import { LEGAL } from "../privacy-terms/legal-constants"
 
 const DELETION_STEPS = [
@@ -32,14 +25,11 @@ const REMOVED_DATA = [
 
 export function DeleteAccountContent() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       {/* Introduction */}
-      <Card className="border-primary/20 shadow-sm">
+      <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-xl md:text-2xl">
-            <Smartphone className="h-5 w-5 text-primary shrink-0" />
-            Account deletion in the app
-          </CardTitle>
+          <CardTitle as="h2">Account deletion in the app</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
@@ -51,7 +41,7 @@ export function DeleteAccountContent() {
             meet{" "}
             <a
               href="https://support.google.com/googleplay/android-developer/answer/13327111"
-              className="text-primary font-medium hover:underline"
+              className="link"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -65,23 +55,20 @@ export function DeleteAccountContent() {
       {/* How to delete */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Trash2 className="h-5 w-5 text-primary shrink-0" />
-            How to delete your account
-          </CardTitle>
+          <CardTitle as="h2">How to delete your account</CardTitle>
         </CardHeader>
         <CardContent>
           <ol className="space-y-4">
             {DELETION_STEPS.map((step, index) => (
               <li key={step} className="flex gap-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
+                <span className="display flex size-10 shrink-0 items-center justify-center rounded-xl rounded-bl-none bg-marigold text-xl text-ink">
                   {index + 1}
                 </span>
-                <p className="pt-1 text-muted-foreground leading-relaxed">{step}</p>
+                <p className="pt-1.5 leading-relaxed">{step}</p>
               </li>
             ))}
           </ol>
-          <p className="mt-6 rounded-lg bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
+          <p className="notice mt-6">
             After confirmation, your account is deleted immediately and you are signed out on that device.
           </p>
         </CardContent>
@@ -90,23 +77,20 @@ export function DeleteAccountContent() {
       {/* What happens after */}
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
-            What happens after deletion
-          </CardTitle>
+          <CardTitle as="h2">What happens after deletion</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-muted-foreground leading-relaxed">
             Account deletion is <strong className="text-foreground">permanent</strong> and cannot be undone. The
             following data associated with your account is removed:
           </p>
-          <ul className="grid gap-2 sm:grid-cols-2">
+          <ul className="grid gap-x-8 sm:grid-cols-2">
             {REMOVED_DATA.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2.5 text-sm text-muted-foreground"
+                className="flex items-start gap-3 border-b border-border py-3"
               >
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <Trash2 className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
                 <span>{item}</span>
               </li>
             ))}
@@ -118,11 +102,10 @@ export function DeleteAccountContent() {
             is kept and you are asked to try again.
           </p>
 
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5">
-            <div className="flex gap-3">
-              <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
-              <div className="space-y-2 text-sm text-muted-foreground leading-relaxed">
-                <p className="font-semibold text-foreground">Data we may retain</p>
+          <div className="rounded-2xl bg-marigold/25 p-5 sm:p-6">
+            <div>
+              <div className="space-y-3 text-muted-foreground leading-relaxed">
+                <p className="text-lg font-bold text-foreground">Data we may retain</p>
                 <p>
                   We may retain limited information where required by applicable law or for legitimate security and
                   fraud-prevention purposes. Any retained information is stored only for the period required by law
@@ -140,12 +123,9 @@ export function DeleteAccountContent() {
       </Card>
 
       {/* Need help */}
-      <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-transparent">
+      <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <HelpCircle className="h-5 w-5 text-primary shrink-0" />
-            Need help?
-          </CardTitle>
+          <CardTitle as="h2">Need help?</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
           <p>
@@ -154,18 +134,18 @@ export function DeleteAccountContent() {
           </p>
           <a
             href={`mailto:${LEGAL.email}?subject=Account%20Deletion%20Support`}
-            className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-background px-4 py-3 font-semibold text-primary transition-colors hover:bg-primary/5"
+            className="btn btn-line max-w-full text-foreground"
           >
-            <Mail className="h-4 w-4" />
+            <Mail className="size-5 shrink-0" aria-hidden="true" />
             {LEGAL.email}
           </a>
-          <p className="text-sm">
+          <p>
             See also our{" "}
-            <Link href="/privacy-policy" className="text-primary font-medium hover:underline">
+            <Link href="/privacy-policy" className="link">
               Privacy Policy
             </Link>{" "}
             and{" "}
-            <Link href="/privacy-terms#terms" className="text-primary font-medium hover:underline">
+            <Link href="/privacy-terms#terms" className="link">
               Terms of Use
             </Link>
             .

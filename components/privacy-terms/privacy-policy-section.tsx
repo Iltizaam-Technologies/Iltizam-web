@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./legal-parts"
 import { LEGAL } from "./legal-constants"
 
 /** Keep in step with what the backend really sends to each service. */
@@ -46,17 +46,18 @@ const SERVICE_PROVIDERS = [
   },
 ]
 
-export function PrivacyPolicySection() {
+/** `standalone` is for the page that already has this title at the top. */
+export function PrivacyPolicySection({ standalone = false }: { standalone?: boolean }) {
   return (
-    <section id="privacy" className="scroll-mt-24 mb-20">
+    <section id="privacy" className="mb-20">
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-foreground">Privacy Policy</h2>
+        <h2 className={standalone ? "sr-only" : "display display-lg"}>Privacy Policy</h2>
         <p className="mt-2 text-muted-foreground">
           How {LEGAL.appName} collects, uses, and protects your information.
         </p>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-10">
         <Card className="border-primary/20 shadow-sm">
           <CardHeader>
             <CardTitle>1. Introduction</CardTitle>
@@ -81,8 +82,8 @@ export function PrivacyPolicySection() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="rounded-xl bg-muted/40 p-5">
-              <h4 className="font-semibold text-foreground mb-3">A. Information You Provide</h4>
+            <div className="rounded-2xl bg-muted p-5 sm:p-6">
+              <h4 className="mb-3 text-lg font-bold text-foreground">A. Information You Provide</h4>
               <ul className="space-y-2 text-muted-foreground ml-4 list-disc leading-relaxed">
                 <li>
                   <strong className="text-foreground">Name</strong> — required for your account profile
@@ -126,8 +127,8 @@ export function PrivacyPolicySection() {
               </ul>
             </div>
 
-            <div className="rounded-xl bg-muted/40 p-5">
-              <h4 className="font-semibold text-foreground mb-3">B. Automatically Collected Information</h4>
+            <div className="rounded-2xl bg-muted p-5 sm:p-6">
+              <h4 className="mb-3 text-lg font-bold text-foreground">B. Automatically Collected Information</h4>
               <ul className="space-y-2 text-muted-foreground ml-4 list-disc leading-relaxed">
                 <li>
                   <strong className="text-foreground">Push notification token</strong> — used to send reminders and
@@ -143,8 +144,8 @@ export function PrivacyPolicySection() {
               </ul>
             </div>
 
-            <div className="rounded-xl bg-muted/40 p-5">
-              <h4 className="font-semibold text-foreground mb-3">C. Phone Permissions</h4>
+            <div className="rounded-2xl bg-muted p-5 sm:p-6">
+              <h4 className="mb-3 text-lg font-bold text-foreground">C. Phone Permissions</h4>
               <ul className="space-y-2 text-muted-foreground ml-4 list-disc leading-relaxed">
                 <li>
                   <strong className="text-foreground">Microphone</strong> — used only if you speak to the AI coach. Your phone&apos;s own speech service
@@ -159,8 +160,8 @@ export function PrivacyPolicySection() {
               </ul>
             </div>
 
-            <div className="rounded-xl border border-primary/20 bg-primary/5 p-5">
-              <h4 className="font-semibold text-foreground mb-3">D. Payment Information</h4>
+            <div className="rounded-2xl bg-muted p-5 sm:p-6">
+              <h4 className="mb-3 text-lg font-bold text-foreground">D. Payment Information</h4>
               <p className="text-muted-foreground leading-relaxed">
                 Payments are processed by <strong className="text-foreground">Whop</strong>, a secure third-party
                 provider. We do not store or access your full payment card details.
@@ -183,7 +184,7 @@ export function PrivacyPolicySection() {
               <li>Process payments and subscriptions</li>
               <li>Maintain community safety (posts + comments)</li>
             </ul>
-            <p className="mt-5 rounded-lg bg-accent/10 border border-accent/30 px-4 py-3 font-semibold text-foreground">
+            <p className="mt-5 rounded-2xl bg-marigold/25 px-5 py-4 font-semibold text-foreground">
               We do NOT sell your data to third parties.
             </p>
           </CardContent>
@@ -196,7 +197,7 @@ export function PrivacyPolicySection() {
           <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
             <p>We share data with:</p>
             <div>
-              <h4 className="font-semibold text-foreground mb-2">A. Essential Service Providers</h4>
+              <h4 className="mb-2 text-lg font-bold text-foreground">A. Essential Service Providers</h4>
               <ul className="ml-4 list-disc space-y-3">
                 {SERVICE_PROVIDERS.map((provider) => (
                   <li key={provider.name}>
@@ -208,7 +209,7 @@ export function PrivacyPolicySection() {
               <p className="mt-3">We have data protection agreements with these providers.</p>
             </div>
             <div>
-              <h4 className="font-semibold text-foreground mb-2">B. Legal Requirements</h4>
+              <h4 className="mb-2 text-lg font-bold text-foreground">B. Legal Requirements</h4>
               <p>
                 We may disclose information if required by law, court order, or to protect user safety.
               </p>
@@ -244,7 +245,7 @@ export function PrivacyPolicySection() {
             </ul>
             <p className="mt-4">
               Contact:{" "}
-              <a href={`mailto:${LEGAL.email}`} className="font-semibold text-primary hover:underline">
+              <a href={`mailto:${LEGAL.email}`} className="link">
                 {LEGAL.email}
               </a>
             </p>

@@ -1,15 +1,15 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "./legal-parts"
 import { LEGAL } from "./legal-constants"
 
 export function TermsOfUseSection() {
   return (
-    <section id="terms" className="scroll-mt-24 mb-16">
-      <div className="mb-8 border-t border-border pt-16">
-        <h2 className="text-3xl font-bold text-foreground">Terms of Use</h2>
+    <section id="terms">
+      <div className="mb-8">
+        <h2 className="display display-lg">Terms of Use</h2>
         <p className="mt-2 text-muted-foreground">Effective {LEGAL.effectiveDate}</p>
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-10">
         <Card>
           <CardHeader>
             <CardTitle>1. Acceptance of Terms</CardTitle>
@@ -37,7 +37,7 @@ export function TermsOfUseSection() {
               <li>A community space with posts + comments</li>
               <li>Subscription-based premium features</li>
             </ul>
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+            <div className="rounded-2xl bg-marigold/25 p-5 sm:p-6">
               <p className="font-semibold text-foreground">Important</p>
               <p className="mt-2">
                 The App does not provide medical, psychological, therapeutic, or legal advice.
@@ -103,8 +103,8 @@ export function TermsOfUseSection() {
               renews automatically until you cancel. You can manage or cancel your subscription from your Whop
               account.
             </p>
-            <div className="rounded-xl bg-muted/40 p-5">
-              <h4 className="font-semibold text-foreground mb-3">Refund Policy</h4>
+            <div className="rounded-2xl bg-muted p-5 sm:p-6">
+              <h4 className="mb-3 text-lg font-bold text-foreground">Refund Policy</h4>
               <p>We do not offer refunds.</p>
               <p className="mt-4">
                 Users can cancel anytime. Access continues until the end of the billing cycle.
@@ -187,12 +187,12 @@ export function TermsOfUseSection() {
           </CardHeader>
           <CardContent className="text-muted-foreground leading-relaxed">
             <p>For support, privacy questions, or account issues:</p>
-            <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-5">
-              <a href={`mailto:${LEGAL.email}`} className="text-lg font-semibold text-primary hover:underline">
+            <div className="mt-4 rounded-2xl bg-muted p-5 sm:p-6">
+              <a href={`mailto:${LEGAL.email}`} className="link break-words text-lg">
                 {LEGAL.email}
               </a>
-              <p className="mt-2 text-sm">{LEGAL.company}</p>
-              <p className="mt-1 text-sm">{LEGAL.address}</p>
+              <p className="mt-2">{LEGAL.company}</p>
+              <p className="mt-1">{LEGAL.address}</p>
             </div>
           </CardContent>
         </Card>
