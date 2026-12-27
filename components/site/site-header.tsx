@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
-import { Menu, X } from "lucide-react"
+import { Icon } from "./icon"
 import { BrandLogo } from "@/components/brand-logo"
 import { SiteThemeToggle } from "./site-theme-toggle"
 
@@ -83,7 +83,7 @@ export function SiteHeader() {
             aria-controls="mobile-menu"
             className="-mr-2 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg lg:hidden"
           >
-            {isOpen ? <X key="close" size={26} className="turn-in" aria-hidden="true" /> : <Menu key="open" size={26} className="turn-in" aria-hidden="true" />}
+            {isOpen ? <Icon key="close" name="close" size={26} className="turn-in" /> : <Icon key="open" name="menu" size={26} className="turn-in" />}
           </button>
         </div>
       </div>

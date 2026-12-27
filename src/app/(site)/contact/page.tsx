@@ -1,6 +1,6 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { Mail, MapPin, Phone } from "lucide-react"
+import { Icon } from "../../../../components/site/icon"
 import { ContactForm } from "../../../../components/contact/contact-form"
 import { LEGAL } from "../../../../components/privacy-terms/legal-constants"
 import { ClosingBand } from "../../../../components/site/closing-band"
@@ -71,17 +71,17 @@ export default function ContactPage() {
           </div>
           <div>
             <h2 className="display display-md mb-8 lg:mt-5">Contact information</h2>
-            <Detail icon={<Mail size={24} aria-hidden="true" />} title="Business email">
+            <Detail icon={<Icon name="mail" size={24} />} title="Business email">
               <a href={`mailto:${LEGAL.email}`} className="link">
                 {LEGAL.email}
               </a>
             </Detail>
-            <Detail icon={<Phone size={24} aria-hidden="true" />} title="Phone">
+            <Detail icon={<Icon name="phone" size={24} />} title="Phone">
               <a href="tel:+13072162518" className="link">
                 {LEGAL.phone}
               </a>
             </Detail>
-            <Detail icon={<MapPin size={24} aria-hidden="true" />} title="Business address">
+            <Detail icon={<Icon name="location" size={24} />} title="Business address">
               {LEGAL.company}
               <br />
               {LEGAL.address}

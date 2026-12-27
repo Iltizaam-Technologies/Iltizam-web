@@ -9,13 +9,13 @@ const STYLES: { name: string; pose: ZaamPose; greeting: string }[] = [
     name: "Gentle & kind",
     pose: "waving",
     greeting:
-      "Assalamu Alaikum! 👋 I'm your ILTIZAAM AI Coach. I'm here to support you with kindness and understanding on your journey to becoming more committed and accountable.",
+      "Assalamu Alaikum! I'm your ILTIZAAM AI Coach. I'm here to support you with kindness and understanding on your journey to becoming more committed and accountable.",
   },
   {
     name: "Playful & funny",
     pose: "wink",
     greeting:
-      "Hey there! 👋 I'm your ILTIZAAM AI Coach, and I'm here to make your journey to commitment fun and engaging! Let's do this together! 🚀",
+      "Hey there! I'm your ILTIZAAM AI Coach, and I'm here to make your journey to commitment fun and engaging! Let's do this together!",
   },
   {
     name: "Strict & disciplined",
@@ -27,13 +27,13 @@ const STYLES: { name: string; pose: ZaamPose; greeting: string }[] = [
     name: "Islamic + motivational",
     pose: "encouraging",
     greeting:
-      "Assalamu Alaikum wa Rahmatullahi wa Barakatuh! 👋 I'm your ILTIZAAM AI Coach. I'm here to support you on your journey of commitment, grounded in faith and seeking Allah's pleasure.",
+      "Assalamu Alaikum wa Rahmatullahi wa Barakatuh! I'm your ILTIZAAM AI Coach. I'm here to support you on your journey of commitment, grounded in faith and seeking Allah's pleasure.",
   },
   {
     name: "A mix of everything",
     pose: "thumbsUp",
     greeting:
-      "Assalamu Alaikum! 👋 I'm your ILTIZAAM AI Coach. I'm here to support you in whatever way works best for you—whether that's gentle encouragement, firm accountability, or a mix of both.",
+      "Assalamu Alaikum! I'm your ILTIZAAM AI Coach. I'm here to support you in whatever way works best for you—whether that's gentle encouragement, firm accountability, or a mix of both.",
   },
 ]
 

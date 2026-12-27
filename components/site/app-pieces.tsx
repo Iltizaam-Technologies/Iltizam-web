@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { Bell, Check, Play } from "lucide-react"
+import { Icon, type IconName } from "./icon"
 
 /**
  * Small pictures of the app, drawn in HTML from its real screens and wording.
@@ -62,7 +62,7 @@ export function ReminderPiece() {
     <Piece label="A reminder: You haven't worked on your goals today. Small progress still counts.">
       <div className="flex gap-3">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#eaa12b] text-black">
-          <Bell size={20} />
+          <Icon name="bell" size={20} />
         </span>
         <div>
           <p className="font-bold">Stay Consistent</p>
@@ -75,21 +75,21 @@ export function ReminderPiece() {
   )
 }
 
-const MOODS = ["😰", "😴", "😐", "😊", "🤩"]
+const MOODS: IconName[] = ["mood-stressed", "mood-tired", "mood-neutral", "mood-happy", "mood-excited"]
 
 export function JournalPiece() {
   return (
     <Piece label="A journal entry in the app, with five moods to choose from">
       <p className="app-label">How are you feeling?</p>
-      <div className="mt-3 flex justify-between gap-1 text-2xl">
+      <div className="mt-3 flex justify-between gap-1">
         {MOODS.map((mood, index) => (
           <span
             key={mood}
             className={`flex aspect-square w-full max-w-12 items-center justify-center rounded-xl border ${
-              index === 3 ? "border-[#eaa12b] bg-[#eaa12b]/15" : "border-[#3c3c44]"
+              index === 3 ? "border-[#eaa12b] bg-[#eaa12b]/15 text-[#ffc863]" : "border-[#3c3c44]"
             }`}
           >
-            {mood}
+            <Icon name={mood} size={26} />
           </span>
         ))}
       </div>
@@ -100,12 +100,21 @@ export function JournalPiece() {
 
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
+function Streak({ days }: { days: number }) {
+  return (
+    <p className="flex items-center gap-1.5 font-semibold text-[#ffc863]">
+      <Icon name="fire" size={18} />
+      {days} in a row
+    </p>
+  )
+}
+
 export function HabitPiece() {
   return (
     <Piece label="Two habits: Read for 10 minutes, kept 6 days in a row, and Stretch before Fajr, kept 2 in a row">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <p className="text-lg font-bold">Read for 10 minutes</p>
-        <p className="font-semibold text-[#ffc863]">6 in a row 🔥</p>
+        <Streak days={6} />
       </div>
       <div className="mt-4 grid grid-cols-7 gap-1.5 text-center text-[0.8125rem] text-[#a9afbb]">
         {DAYS.map((day, index) => (
@@ -115,7 +124,7 @@ export function HabitPiece() {
                 index < 6 ? "bg-[#eaa12b] text-black" : "border-2 border-dashed border-[#4a4a52]"
               }`}
             >
-              {index < 6 && <Check size={18} strokeWidth={3} />}
+              {index < 6 && <Icon name="check" size={18} strokeWidth={3} />}
             </span>
             {day}
           </div>
@@ -123,7 +132,7 @@ export function HabitPiece() {
       </div>
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 border-t border-[#2f2f35] pt-4">
         <p className="text-lg font-bold">Stretch before Fajr</p>
-        <p className="font-semibold text-[#ffc863]">2 in a row 🔥</p>
+        <Streak days={2} />
       </div>
     </Piece>
   )
@@ -143,7 +152,7 @@ export function BreakdownPiece() {
                   index === 0 ? "bg-[#eaa12b] text-black" : "border-2 border-[#6b6b75]"
                 }`}
               >
-                {index === 0 && <Check size={13} strokeWidth={4} />}
+                {index === 0 && <Icon name="check" size={13} strokeWidth={4} />}
               </span>
               {task}
             </li>
@@ -193,7 +202,7 @@ export function RecapPiece() {
           <p className="mt-0.5 text-[#c9ced8]">Tasks, habits, moods, and wins.</p>
         </div>
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#eaa12b] text-black">
-          <Play size={20} fill="currentColor" />
+          <Icon name="play" size={20} filled />
         </span>
       </div>
       <ul className="mt-4 space-y-2 border-t border-[#2f2f35] pt-4 font-semibold">

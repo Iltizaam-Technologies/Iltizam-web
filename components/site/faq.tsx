@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { Plus } from "lucide-react"
+import { Icon } from "./icon"
 
 export type Question = { question: string; answer: ReactNode }
 
@@ -11,7 +11,7 @@ export function Faq({ items }: { items: Question[] }) {
         <details key={question} className="border-b border-border">
           <summary>
             {question}
-            <Plus size={24} aria-hidden="true" />
+            <Icon name="plus" size={24} />
           </summary>
           <div className="max-w-2xl pb-6 text-muted-foreground">{answer}</div>
         </details>
