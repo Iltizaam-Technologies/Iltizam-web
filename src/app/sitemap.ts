@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next"
-
-const BASE = "https://www.iltizaamai.com.ng"
+import { SITE_URL as BASE } from "@/lib/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date()
@@ -12,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/contact`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/about`, lastModified, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/features`, lastModified, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${BASE}/download`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/pricing`, lastModified, changeFrequency: "monthly", priority: 0.7 },
   ]
 }

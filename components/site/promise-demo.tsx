@@ -53,7 +53,6 @@ export function PromiseDemo() {
           />
           <Zaam
             pose="excited"
-            priority
             sizes={zaamSizes}
             alt={kept ? "ZAAM punching the air with stars for eyes" : ""}
             className={`${zaamClass} ${kept ? "zaam-pop" : "invisible"}`}

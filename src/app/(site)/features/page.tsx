@@ -21,6 +21,7 @@ export const metadata = {
   title: "Features - ILTIZAAM",
   description:
     "Discover the powerful features of ILTIZAAM that help you build consistency, achieve goals, and stay emotionally balanced through smart goal setting, AI coaching, focus mode, and more.",
+  alternates: { canonical: "/features" },
 }
 
 type Feature = {

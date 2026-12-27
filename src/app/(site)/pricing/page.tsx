@@ -5,6 +5,7 @@ export const metadata = {
   title: "Pricing - Iltizaam Technologies LLC",
   description:
     "ILTIZAAM pricing: Free plan and $15 monthly Pro subscription for accountability coaching, reminders, and focus tools.",
+  alternates: { canonical: "/pricing" },
 }
 
 export default function PricingPage() {

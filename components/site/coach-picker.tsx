@@ -73,13 +73,18 @@ export function CoachPicker() {
             <p className="app-label">AI coach, first message</p>
             <p key={style.name} className="swap mt-2 text-[1.0625rem] leading-relaxed">{style.greeting}</p>
           </div>
-          <div className="flex h-64 items-end sm:-ml-8 sm:h-80">
-            <Zaam
-              key={style.pose}
-              pose={style.pose}
-              sizes="280px"
-              className="zaam-pop h-full w-auto max-w-none object-contain object-bottom"
-            />
+          <div className="relative flex h-64 items-end sm:-ml-8 sm:h-80">
+            {/* All poses are there from the start, so choosing another one never waits for a download. */}
+            {STYLES.map(({ name, pose }, index) => (
+              <Zaam
+                key={name}
+                pose={pose}
+                sizes="280px"
+                className={`h-full w-auto max-w-none object-contain object-bottom ${
+                  index === chosen ? "zaam-pop" : "invisible absolute bottom-0"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </div>

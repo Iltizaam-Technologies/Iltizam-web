@@ -12,6 +12,7 @@ export const metadata = {
   title: "About ILTIZAAM",
   description:
     "Learn about ILTIZAAM, our mission to help you stay committed to your goals through discipline, focus, and personal growth.",
+  alternates: { canonical: "/about" },
 }
 
 export default function AboutPage() {

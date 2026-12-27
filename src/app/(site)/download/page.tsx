@@ -14,7 +14,8 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Download ILTIZAAM",
-  description: "Get the ILTIZAAM app for your phone.",
+  description: "Get ILTIZAAM for Android and iPhone. Make a promise, keep it, and let ZAAM, your AI coach, hold you to it.",
+  alternates: { canonical: "/download" },
 };
 
 const STEPS: { pose: ZaamPose; height: string; title: string; text: string }[] = [
