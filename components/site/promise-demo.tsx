@@ -91,7 +91,7 @@ export function PromiseDemo() {
         <button
           type="button"
           onClick={() => (kept ? choose((chosen + 1) % PROMISES.length) : keep())}
-          className="mt-5 flex min-h-[3.25rem] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#eaa12b] px-4 font-extrabold text-black hover:bg-[#ffb84a]"
+          className="mt-5 flex min-h-[3.25rem] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#bb6e27] px-4 font-extrabold text-black hover:bg-[#ffb84a]"
         >
           {kept ? (
             "Make another promise"
@@ -103,7 +103,7 @@ export function PromiseDemo() {
         </button>
         <p role="status" className="mt-3 min-h-6 text-center text-[#c9ced8]">
           {kept ? (
-            <strong className="stamp inline-block text-[#ffc863]">Promise kept. You kept your word!</strong>
+            <strong className="stamp inline-block text-[#bb6e27]">Promise kept. You kept your word!</strong>
           ) : (
             "Try it. Nothing here is saved."
           )}
