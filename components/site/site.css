@@ -9,7 +9,7 @@
 
 .site {
   --ink: #1d1411;
-  --marigold: #f3c64b;
+  --marigold: #bb6e27;
   --bronze: #bb6e27;
 
   --background: #ffffff;
@@ -66,7 +66,7 @@
 
   --button: var(--marigold);
   --button-foreground: var(--ink);
-  --button-hover: #ffd968;
+  --button-hover: #eba257;
 }
 
 /* Bands that stay dark in both themes. */
@@ -79,7 +79,7 @@
   --ring: var(--marigold);
   --button: var(--marigold);
   --button-foreground: var(--ink);
-  --button-hover: #ffd968;
+  --button-hover: #eba257;
   color: var(--foreground);
 }
 
@@ -282,7 +282,7 @@ body:has(.site) {
 
   /* Pieces of the app itself. The app is dark, so these look the same in both themes. */
   .site .app {
-    --app-gold: #eaa12b;
+    --app-gold: #bb6e27;
     background: #141416;
     color: #ffffff;
     border: 1px solid #2b2b31;
@@ -329,8 +329,8 @@ body:has(.site) {
 
   .site .chip[aria-pressed="true"] {
     border-color: var(--app-gold);
-    background: rgb(234 161 43 / 0.18);
-    color: #ffc863;
+    background: rgb(187 110 39 / 0.18);
+    color: #f8f2ec;
   }
 
   .site .app :focus-visible {

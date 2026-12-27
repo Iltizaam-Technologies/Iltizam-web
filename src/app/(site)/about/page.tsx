@@ -65,7 +65,7 @@ export default function AboutPage() {
           <div className="relative order-last mx-auto w-full max-w-sm pt-10 md:order-first md:pt-16">
             <LogoShape
               color="var(--marigold)"
-              triangle="var(--bronze)"
+              triangle="var(--ink)"
               className="absolute inset-x-0 bottom-0 h-[80%] w-full"
             />
             <Zaam

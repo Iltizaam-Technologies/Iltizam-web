@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Keep the promises you make to yourself.",
     start_url: "/",
     display: "browser",
-    background_color: "#f3c64b",
-    theme_color: "#f3c64b",
+    background_color: "#bb6e27",
+    theme_color: "#bb6e27",
     icons: [
       { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },

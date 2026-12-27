@@ -73,7 +73,7 @@ export default async function DownloadPage() {
               logo={AppStoreLogo}
               pose="armsWink"
               lean="right"
-              className="bg-bronze text-white [--button-foreground:#fff] [--button-hover:#3a2a23] [--button:var(--ink)] [--ring:#fff]"
+              className="on-dark bg-panel"
               screen="bg-[#f8efe2]"
             >
               <ScorePiece />

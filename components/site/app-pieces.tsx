@@ -22,7 +22,7 @@ export function PromisePiece() {
         Read 20 pages before bed
       </p>
       <div className="mt-3 flex gap-2 text-sm font-semibold">
-        <span className="rounded-full border border-[#eaa12b] bg-[#eaa12b]/15 px-3 py-1 text-[#ffc863]">Study</span>
+        <span className="rounded-full border border-[#bb6e27] bg-[#bb6e27]/15 px-3 py-1 text-[#f8f2ec]">Study</span>
         <span className="rounded-full border border-[#3c3c44] px-3 py-1">Daily</span>
       </div>
     </Piece>
@@ -41,7 +41,7 @@ export function LockInPiece() {
             cy="60"
             r="52"
             fill="none"
-            stroke="#eaa12b"
+            stroke="#bb6e27"
             strokeWidth="9"
             strokeLinecap="round"
             strokeDasharray={circumference}
@@ -61,7 +61,7 @@ export function ReminderPiece() {
   return (
     <Piece label="A reminder: You haven't worked on your goals today. Small progress still counts.">
       <div className="flex gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#eaa12b] text-black">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#bb6e27] text-black">
           <Icon name="bell" size={20} />
         </span>
         <div>
@@ -86,7 +86,7 @@ export function JournalPiece() {
           <span
             key={mood}
             className={`flex aspect-square w-full max-w-12 items-center justify-center rounded-xl border ${
-              index === 3 ? "border-[#eaa12b] bg-[#eaa12b]/15 text-[#ffc863]" : "border-[#3c3c44]"
+              index === 3 ? "border-[#bb6e27] bg-[#bb6e27]/15 text-[#bb6e27]" : "border-[#3c3c44]"
             }`}
           >
             <Icon name={mood} size={26} />
@@ -102,7 +102,7 @@ const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 function Streak({ days }: { days: number }) {
   return (
-    <p className="flex items-center gap-1.5 font-semibold text-[#ffc863]">
+    <p className="flex items-center gap-1.5 font-semibold text-[#bb6e27]">
       <Icon name="fire" size={18} />
       {days} in a row
     </p>
@@ -121,7 +121,7 @@ export function HabitPiece() {
           <div key={day}>
             <span
               className={`mx-auto mb-1.5 flex aspect-square max-w-11 items-center justify-center rounded-lg ${
-                index < 6 ? "bg-[#eaa12b] text-black" : "border-2 border-dashed border-[#4a4a52]"
+                index < 6 ? "bg-[#bb6e27] text-black" : "border-2 border-dashed border-[#4a4a52]"
               }`}
             >
               {index < 6 && <Icon name="check" size={18} strokeWidth={3} />}
@@ -149,7 +149,7 @@ export function BreakdownPiece() {
             <li key={task} className="flex items-start gap-3 rounded-xl bg-[#1f1f23] px-3.5 py-2.5">
               <span
                 className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${
-                  index === 0 ? "bg-[#eaa12b] text-black" : "border-2 border-[#6b6b75]"
+                  index === 0 ? "bg-[#bb6e27] text-black" : "border-2 border-[#6b6b75]"
                 }`}
               >
                 {index === 0 && <Icon name="check" size={13} strokeWidth={4} />}
@@ -176,7 +176,7 @@ export function MoneyPiece() {
       <div className="app-track mt-3">
         <span style={{ transform: "scaleX(0.64)" }} />
       </div>
-      <p className="mt-4 rounded-xl border border-[#eaa12b] py-2.5 text-center font-bold text-[#ffc863]">Add savings</p>
+      <p className="mt-4 rounded-xl border border-[#bb6e27] py-2.5 text-center font-bold text-[#bb6e27]">Add savings</p>
     </Piece>
   )
 }
@@ -188,7 +188,7 @@ export function CommunityPiece() {
       <p className="mt-3 min-h-20 rounded-xl border border-[#3c3c44] bg-[#0a0a0c] px-4 py-3 text-[#a9afbb]">
         What win do you want to celebrate?
       </p>
-      <p className="mt-3 rounded-xl bg-[#eaa12b] py-2.5 text-center font-extrabold text-black">Post to Community</p>
+      <p className="mt-3 rounded-xl bg-[#bb6e27] py-2.5 text-center font-extrabold text-black">Post to Community</p>
     </Piece>
   )
 }
@@ -201,7 +201,7 @@ export function RecapPiece() {
           <p className="text-lg font-bold">Your year in focus</p>
           <p className="mt-0.5 text-[#c9ced8]">Tasks, habits, moods, and wins.</p>
         </div>
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#eaa12b] text-black">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#bb6e27] text-black">
           <Icon name="play" size={20} filled />
         </span>
       </div>
@@ -222,7 +222,7 @@ export function ScorePiece() {
           <p className="app-label">Promise Score</p>
           <p className="mt-1 text-lg font-bold">3/4 promises kept</p>
         </div>
-        <p className="text-4xl font-extrabold tabular-nums tracking-tight text-[#ffc863]">75%</p>
+        <p className="text-4xl font-extrabold tabular-nums tracking-tight text-[#bb6e27]">75%</p>
       </div>
       <div className="app-track mt-4">
         <span style={{ transform: "scaleX(0.75)" }} />

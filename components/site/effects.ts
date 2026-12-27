@@ -15,7 +15,7 @@ export function sparks(x: number, y: number, count = 7) {
   if (prefersStill()) return
   for (let i = 0; i < count; i++) {
     const angle = (360 / count) * i - 90
-    const el = piece(x, y, "width:4px;height:13px;margin:-6px -2px;border-radius:4px;background:#eaa12b")
+    const el = piece(x, y, "width:4px;height:13px;margin:-6px -2px;border-radius:4px;background:#bb6e27")
     el.animate(
       [
         { transform: `rotate(${angle}deg) translateY(-10px) scaleY(0.3)`, opacity: 1 },
@@ -27,7 +27,7 @@ export function sparks(x: number, y: number, count = 7) {
   }
 }
 
-const COLOURS = ["#f3c64b", "#bb6e27", "#eaa12b", "#fff3d6"]
+const COLOURS = ["#bb6e27", "#eba257", "#fff3d6"]
 
 /** Confetti with the logo's cut corner, for a promise kept. */
 export function celebrate(from: Element | null) {
