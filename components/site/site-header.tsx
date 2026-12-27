@@ -103,7 +103,7 @@ export function SiteHeader() {
                   href={href}
                   onClick={close}
                   aria-current={current(href)}
-                  className="display block py-4 text-[2.25rem] aria-[current=page]:text-primary"
+                  className="display block py-4 text-[1.9rem] aria-[current=page]:text-primary"
                 >
                   {label}
                 </Link>

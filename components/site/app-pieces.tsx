@@ -224,7 +224,7 @@ export function ScorePiece() {
 
 export function ProTag() {
   return (
-    <span className="inline-block rounded-md bg-marigold px-2 py-0.5 align-middle text-[0.9375rem] font-bold tracking-normal text-ink [font-stretch:100%]">
+    <span className="inline-block rounded-md bg-marigold px-2 py-0.5 align-middle text-[0.9375rem] font-bold tracking-normal text-ink [font-family:var(--font-archivo)]">
       Pro
     </span>
   )
