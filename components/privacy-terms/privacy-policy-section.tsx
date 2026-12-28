@@ -5,9 +5,9 @@ import { LEGAL } from "./legal-constants"
 const SERVICE_PROVIDERS = [
   {
     name: "Groq",
-    purpose: "AI coach replies and task suggestions",
+    purpose: "AI coach replies, chat notes, web search and task suggestions",
     shared:
-      "When you message the AI coach, we send Groq your message, recent messages from the same chat, the answers you gave when you joined (such as your personality type, main struggle, main life focus and coaching style), your commitment statement, and a summary of your progress. The summary includes the titles of your active goals, the names and streaks of your active habits, and your promise and focus session totals. When you ask for task suggestions, we send the goal's title, description and category, and the tasks already on it.",
+      "When you message the AI coach, we send Groq your message, recent messages from the same chat, and what the coach needs to know you: the answers you gave when you joined (such as your personality type, main struggle, main life focus, coaching style and biggest distraction), your commitment statement, your goals, tasks, habits and savings goals (including their names, descriptions, dates, amounts and progress), your focus session totals, your recent moods, and your local date and time. We also send short notes about your earlier chats, the titles of recent chats, and parts of earlier chats that fit your message. To make those notes, we send Groq your earlier chats. We do not send Groq the text of your journal entries. If the coach needs a fact from the internet, Groq runs a web search through its search provider, Exa. That search is a separate request that does not include your account information, records or chats, and the coach is told to keep personal details out of the question. When you ask for task suggestions, we send the goal's title, description and category, and the tasks already on it.",
   },
   {
     name: "Meta (WhatsApp)",
@@ -112,15 +112,19 @@ export function PrivacyPolicySection({ standalone = false }: { standalone?: bool
                   personalize your coaching
                 </li>
                 <li>
-                  <strong className="text-foreground">Savings goals</strong> — the names, amounts and deadlines you enter
+                  <strong className="text-foreground">Savings goals</strong> — the names, amounts and deadlines you enter;
+                  also used to personalize your coaching
                 </li>
                 <li>
-                  <strong className="text-foreground">Journal entries and moods</strong> — saved so you can look back on them. We also use moods in
-                  reports that help us understand how people are doing. The text of your journal entries is not sent to
-                  the AI coach
+                  <strong className="text-foreground">Journal entries and moods</strong> — saved so you can look back on them. We also use moods to
+                  personalize your coaching, and in reports that help us understand how people are doing. The text of your
+                  journal entries is not sent to the AI coach
                 </li>
                 <li>
-                  <strong className="text-foreground">AI coach chats</strong> — kept on your phone, and sent to our AI provider to create replies
+                  <strong className="text-foreground">AI coach chats</strong> — kept on your phone, and sent to our AI provider to create replies.
+                  Our AI provider also turns your chats into short notes, so the coach can remember what you told it.
+                  The notes are kept on your phone, not in our database. Deleting a chat deletes its notes, and signing out
+                  deletes all chats and notes from your phone
                 </li>
                 <li>
                   <strong className="text-foreground">Community activity</strong> — your posts, comments, likes, reports and blocks. Your posts and
@@ -281,7 +285,7 @@ export function PrivacyPolicySection({ standalone = false }: { standalone?: bool
           </CardHeader>
           <CardContent className="text-muted-foreground leading-relaxed">
             <p>
-              The App and our website do not use cookies. The App keeps you signed in, and saves your AI coach chats, using
+              The App and our website do not use cookies. The App keeps you signed in, and saves your AI coach chats and the notes about them, using
               storage on your phone. Our website uses your browser&apos;s storage to remember your light or dark theme.
             </p>
           </CardContent>
