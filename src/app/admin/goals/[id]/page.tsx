@@ -1,133 +1,110 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import { useParams } from "next/navigation"
-import { AdminNav } from "../../../../../components/admin/admin-nav"
-import { Footer } from "../../../../../components/footer"
-import { ActivityTimeline } from "../../../../../components/goal-details/activity-timeline"
-import { AdminNotesSection } from "../../../../../components/goal-details/admin-notes"
-import { GoalOverview, type GoalOverviewData } from "../../../../../components/goal-details/goal-overview"
-import { GoalDetailsHeader } from "../../../../../components/goal-details/goals-details-header"
-import { TasksSection, type TaskItem } from "../../../../../components/goal-details/tasks-section"
-import { getAdminGoalById } from "@/lib/admin-api"
+import { GOAL_TONES, formatDate, formatDateTime, goalStatus, readable } from "../../../../../components/admin/format"
+import { AdminNotes } from "../../../../../components/admin/goals/admin-notes"
+import { TaskList, goalOwner } from "../../../../../components/admin/goals/goal-parts"
+import { Icon } from "../../../../../components/admin/icon"
+import { Avatar, Bones, ErrorNote, Facts, Panel, Pill, Progress, TextLink } from "../../../../../components/admin/ui"
+import { useLoad } from "../../../../../components/admin/use-load"
+import { getAdminGoalById, getGoalActivity } from "@/lib/admin-api"
 
-function initials(name: string): string {
-  return name
-    .trim()
-    .split(/\s+/)
-    .map((p) => p[0])
-    .join("")
-    .toUpperCase()
-    .slice(0, 2) || "?"
-}
+export default function GoalPage() {
+  const { id } = useParams<{ id: string }>()
+  const { data: goal, error, reload } = useLoad(id, () => getAdminGoalById(id))
 
-function formatDate(d?: string): string {
-  if (!d) return "—"
-  try {
-    return new Date(d).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })
-  } catch {
-    return "—"
+  if (error) return <ErrorNote onRetry={reload}>{error}</ErrorNote>
+  if (!goal) {
+    return (
+      <div className="panel p-6">
+        <Bones rows={8} />
+      </div>
+    )
   }
-}
 
-function mapStatus(s: string): string {
-  if (s === "active") return "In Progress"
-  if (s === "completed") return "Completed"
-  if (s === "paused") return "Archived"
-  return "In Progress"
-}
-
-function capitalize(s: string): string {
-  return s ? s.charAt(0).toUpperCase() + s.slice(1) : "—"
-}
-
-export default function GoalDetailsPage() {
-  const params = useParams()
-  const id = typeof params?.id === "string" ? params.id : ""
-  const [goalOverview, setGoalOverview] = useState<GoalOverviewData | null>(null)
-  const [tasks, setTasks] = useState<TaskItem[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!id) {
-      setLoading(false)
-      setError("Invalid goal ID")
-      return
-    }
-    let cancelled = false
-    setLoading(true)
-    setError(null)
-    getAdminGoalById(id)
-      .then((data) => {
-        if (cancelled) return
-        const owner = data.owner ?? data.userId
-        const nameVal = data.userName ?? (typeof owner === "object" && owner ? (owner as { name?: string }).name : undefined)
-        const emailVal = data.userEmail ?? (typeof owner === "object" && owner ? (owner as { email?: string }).email : undefined)
-        const name = typeof nameVal === "string" ? nameVal : "—"
-        const email = typeof emailVal === "string" ? emailVal : "—"
-        setGoalOverview({
-          title: data.title ?? "—",
-          ownerName: name,
-          ownerEmail: email,
-          ownerAvatar: initials(name),
-          type: capitalize(data.category ?? "personal"),
-          status: mapStatus(data.status ?? "active"),
-          progress: data.progress ?? 0,
-          startDate: formatDate(data.createdAt),
-          endDate: data.targetDate ? formatDate(data.targetDate) : "—",
-          description: data.description ?? "No description.",
-        })
-        setTasks(
-          (data.tasks ?? []).map((t: { _id: string; title?: string; completed?: boolean; dueDate?: string }) => ({
-            id: t._id,
-            title: t.title ?? "—",
-            status: t.completed ? "Done" as const : "Pending" as const,
-            dueDate: t.dueDate ? new Date(t.dueDate).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "—",
-          }))
-        )
-      })
-      .catch((err) => {
-        if (!cancelled) setError(err instanceof Error ? err.message : "Failed to load goal")
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false)
-      })
-    return () => { cancelled = true }
-  }, [id])
+  const status = goalStatus(goal.status)
+  const owner = goalOwner(goal)
+  const tasks = goal.tasks ?? []
 
   return (
-    <div className="min-h-screen bg-background">
-      <AdminNav />
-      <div className="flex">
-        <main className="flex-1">
-          <GoalDetailsHeader />
-          <div className="p-6 max-w-7xl mx-auto">
-            {error && (
-              <div className="mb-4 p-4 rounded-lg bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-400 text-sm">{error}</div>
-            )}
-            {loading ? (
-              <div className="py-12 text-center text-muted-foreground">Loading goal…</div>
-            ) : (
-              <>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-                  <div className="lg:col-span-2">
-                    <GoalOverview goal={goalOverview} />
-                  </div>
-                  <div className="space-y-6">
-                    <TasksSection tasks={tasks} />
-                    <ActivityTimeline goalId={id} />
-                  </div>
-                </div>
-                <div>
-                  <AdminNotesSection goalId={id} />
-                </div>
-              </>
-            )}
-          </div>
-        </main>
+    <>
+      <header className="panel p-5 sm:p-6">
+        <div className="flex flex-wrap gap-2">
+          <Pill tone={GOAL_TONES[status]}>{status}</Pill>
+          <Pill>{readable(goal.category || "personal")}</Pill>
+        </div>
+        <h1 className="title mt-3 break-words text-[clamp(1.6rem,1.3rem+1.2vw,2.25rem)]">{goal.title ?? "—"}</h1>
+        <p className="mt-2 max-w-3xl whitespace-pre-wrap break-words text-muted-foreground">
+          {goal.description || "No description."}
+        </p>
+        <div className="mt-5 max-w-xl">
+          <Progress value={goal.progress ?? 0} label="Progress" />
+        </div>
+      </header>
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        <div className="space-y-6 lg:col-span-2">
+          <Panel title="Tasks" note={`${tasks.filter((task) => task.completed).length} of ${tasks.length} done`}>
+            <TaskList tasks={tasks} />
+          </Panel>
+          <AdminNotes goalId={id} />
+        </div>
+        <div className="space-y-6">
+          <Panel title="Owner">
+            <div className="flex items-center gap-3">
+              <Avatar name={owner.name} />
+              <div className="min-w-0">
+                <p className="break-words font-semibold">
+                  {owner.id ? <TextLink href={`/admin/users/${owner.id}`}>{owner.name}</TextLink> : owner.name}
+                </p>
+                {owner.email && <p className="break-all text-sm text-muted-foreground">{owner.email}</p>}
+              </div>
+            </div>
+            <div className="mt-4 border-t border-border">
+              <Facts
+                items={[
+                  ["Started", formatDate(goal.createdAt)],
+                  ["Target date", formatDate(goal.targetDate)],
+                ]}
+              />
+            </div>
+          </Panel>
+          <Timeline goalId={id} />
+        </div>
       </div>
-      <Footer />
-    </div>
+    </>
+  )
+}
+
+const EVENT_ICONS = { created: "goal", updated: "plus", progress: "check" } as const
+
+function Timeline({ goalId }: { goalId: string }) {
+  const { data, error, reload } = useLoad(goalId, () => getGoalActivity(goalId))
+  return (
+    <Panel title="Timeline">
+      {error ? (
+        <ErrorNote onRetry={reload}>{error}</ErrorNote>
+      ) : !data ? (
+        <Bones rows={4} />
+      ) : !data.length ? (
+        <p className="text-muted-foreground">Nothing has happened on this goal yet.</p>
+      ) : (
+        <ol className="arrive">
+          {data.map((event) => (
+            <li key={event.id} className="relative flex gap-3 pb-6 last:pb-0">
+              {/* The line down to the next one. */}
+              <span aria-hidden="true" className="absolute bottom-0 left-[1.1rem] top-9 w-px bg-border [li:last-child>&]:hidden" />
+              <span className="flex size-9 flex-none items-center justify-center rounded-full bg-muted">
+                <Icon name={EVENT_ICONS[event.type] ?? "plus"} size={18} />
+              </span>
+              <div className="min-w-0 pt-1 text-[0.9375rem]">
+                <p className="break-words font-semibold">{event.text}</p>
+                <p className="text-sm text-muted-foreground">{formatDateTime(event.timestamp)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </Panel>
   )
 }

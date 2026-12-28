@@ -1,0 +1,475 @@
+/*
+ * Design system for the admin area. Everything is scoped to .admin, so the public pages
+ * (components/site/site.css) are not affected. Same brand: brown, Lora headlines, the logo's cut corner.
+ * Pop-ups are drawn inside .admin too (see overlay.tsx), so they get these colours.
+ */
+
+@layer theme, base, components, utilities;
+
+.admin {
+  --ink: #1d1411;
+  --background: #f8f6f4;
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --muted: #f1edea;
+  --muted-foreground: #64574f;
+  /* The brand brown, one step deeper so small text on white passes AA. */
+  --primary: #9c5417;
+  --primary-foreground: #ffffff;
+  --border: #e3dcd7;
+  --input: #8d7f76;
+  --ring: #9c5417;
+  --chart: #bb6e27;
+  --button-hover: #7f420f;
+  --shade: rgb(29 20 17 / 0.5);
+
+  --good: #17663a;
+  --good-soft: #e4f4ea;
+  --warn: #7d4b00;
+  --warn-soft: #fdf0d3;
+  --bad: #a3231a;
+  --bad-soft: #fdecea;
+  --bad-hover: #85190f;
+
+  --rail: 5rem;
+  --sidebar: 16.5rem;
+  --move: cubic-bezier(0.22, 0.9, 0.3, 1);
+
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.dark .admin {
+  --background: #14100d;
+  --foreground: #f8f2ec;
+  --card: #1e1713;
+  --card-foreground: #f8f2ec;
+  --muted: #2a201a;
+  --muted-foreground: #bbada2;
+  --primary: #eba257;
+  --primary-foreground: var(--ink);
+  --border: #3a2e27;
+  --input: #8b7b70;
+  --ring: #eba257;
+  --chart: #d4843c;
+  --button-hover: #f5b878;
+  --shade: rgb(0 0 0 / 0.65);
+
+  --good: #86dca6;
+  --good-soft: #17301f;
+  --warn: #f4c46c;
+  --warn-soft: #37290f;
+  --bad: #ffb4ab;
+  --bad-soft: #3b1916;
+  --bad-hover: #ffd0ca;
+}
+
+/* The sidebar stays dark in both themes, like the bands on the public pages. */
+.admin .sidebar {
+  --background: #1d1411;
+  --foreground: #f8f2ec;
+  --muted: #33261f;
+  --muted-foreground: #c9bbb0;
+  --border: #3d2f28;
+  --ring: #eba257;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.dark .admin .sidebar {
+  --background: #1e1713;
+}
+
+body:has(.admin) {
+  background: #f8f6f4;
+}
+
+.dark body:has(.admin) {
+  background: #14100d;
+}
+
+.admin ::selection {
+  background: #bb6e27;
+  color: #1d1411;
+}
+
+.admin :focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.admin [data-panel]:focus-visible,
+.admin main:focus-visible {
+  outline: none;
+}
+
+/* The same circle the public pages use when the theme changes. */
+[data-theme-wipe]::view-transition-old(root),
+[data-theme-wipe]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@layer components {
+  .admin .title {
+    font-family: var(--font-lora), Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .admin .panel {
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--card);
+    color: var(--card-foreground);
+  }
+
+  .admin .panel-lift {
+    transition:
+      transform 0.25s var(--move),
+      border-color 0.25s;
+  }
+
+  @media (hover: hover) {
+    .admin .panel-lift:hover {
+      transform: translateY(-3px);
+      border-color: var(--chart);
+    }
+  }
+
+  /* The logo's corner: three round, one cut at 45°. */
+  .admin .cut {
+    border-radius: 0.65rem;
+    border-bottom-left-radius: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0.7rem 100%, 0 calc(100% - 0.7rem));
+  }
+
+  .admin .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 0.65rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s,
+      transform 0.15s var(--move);
+  }
+
+  .admin .btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .admin .btn:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  .admin .btn-main {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .admin .btn-main:hover:not(:disabled) {
+    background: var(--button-hover);
+  }
+
+  .admin .btn-line {
+    border-color: var(--border);
+    background: var(--card);
+    color: var(--foreground);
+  }
+
+  .admin .btn-line:hover:not(:disabled),
+  .admin .btn-icon:hover:not(:disabled) {
+    background: var(--muted);
+  }
+
+  .admin .btn-danger {
+    background: var(--bad);
+    color: var(--card);
+  }
+
+  .admin .btn-danger:hover:not(:disabled) {
+    background: var(--bad-hover);
+  }
+
+  .admin .btn-danger-soft {
+    background: var(--bad-soft);
+    color: var(--bad);
+  }
+
+  .admin .btn-danger-soft:hover:not(:disabled) {
+    border-color: currentColor;
+  }
+
+  .admin .btn-icon {
+    width: 2.75rem;
+    padding: 0;
+    flex: none;
+  }
+
+  .admin .field {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--input);
+    border-radius: 0.65rem;
+    background: var(--card);
+    color: var(--foreground);
+    /* Below 16px, iPhones zoom the page when a field is tapped. */
+    font-size: 1rem;
+    transition: border-color 0.15s;
+  }
+
+  .admin select.field {
+    appearance: none;
+    padding-right: 2.4rem;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(-45deg, transparent 50%, currentColor 50%);
+    background-position:
+      right 1.25rem center,
+      right 0.95rem center;
+    background-size: 0.32rem 0.32rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  .admin .field::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  .admin .field:focus-visible {
+    outline-offset: 0;
+    border-color: var(--ring);
+  }
+
+  .admin .field:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .admin .bar {
+    height: 0.5rem;
+    border-radius: 99px;
+    background: var(--muted);
+    overflow: hidden;
+  }
+
+  .admin .bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 99px;
+    background: var(--chart);
+    transform-origin: left;
+    animation: admin-grow 0.8s var(--move) backwards;
+  }
+
+  .admin .bone {
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, var(--muted) 25%, var(--border) 50%, var(--muted) 75%);
+    background-size: 300% 100%;
+    animation: admin-shimmer 1.6s linear infinite;
+  }
+
+  .admin .spinner {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 99px;
+    animation: admin-spin 0.7s linear infinite;
+  }
+
+  /* Pieces of a page arrive one after another. */
+  .admin .arrive > * {
+    animation: admin-rise 0.5s var(--move) backwards;
+  }
+
+  .admin .arrive > :nth-child(2) {
+    animation-delay: 0.06s;
+  }
+
+  .admin .arrive > :nth-child(3) {
+    animation-delay: 0.12s;
+  }
+
+  .admin .arrive > :nth-child(n + 4) {
+    animation-delay: 0.18s;
+  }
+
+  .admin .row-in {
+    animation: admin-rise 0.35s var(--move) backwards;
+    animation-delay: calc(min(var(--i, 0), 10) * 25ms);
+  }
+
+  .admin .fade-in {
+    animation: admin-fade 0.25s ease-out backwards;
+  }
+
+  .admin .shade {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: var(--shade);
+  }
+
+  .admin .shade[data-state="open"] {
+    animation: admin-fade 0.2s ease-out;
+  }
+
+  .admin .shade[data-state="closed"] {
+    animation: admin-fade 0.18s ease-in reverse forwards;
+  }
+
+  /* Pop-ups: up from the bottom on phones; the middle or the right-hand side on wider screens. */
+  .admin .popup {
+    position: fixed;
+    z-index: 51;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    max-height: 90dvh;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.3);
+    --from: 0 100%;
+  }
+
+  .admin .popup-left {
+    inset: 0 auto 0 0;
+    width: min(18.5rem, 86vw);
+    max-height: none;
+    border-radius: 0;
+    --from: -100% 0;
+  }
+
+  @media (min-width: 40rem) {
+    .admin .popup-modal {
+      inset: 50% auto auto 50%;
+      width: min(30rem, calc(100vw - 3rem));
+      translate: -50% -50%;
+      border-radius: 1.25rem;
+    }
+
+    .admin .popup-drawer {
+      inset: 0 0 0 auto;
+      width: min(30rem, 92vw);
+      max-height: none;
+      border-radius: 1.25rem 0 0 1.25rem;
+      --from: 100% 0;
+    }
+  }
+
+  .admin .popup[data-state="open"] {
+    animation: admin-slide-in 0.38s var(--move);
+  }
+
+  .admin .popup[data-state="closed"] {
+    animation: admin-slide-out 0.22s ease-in forwards;
+  }
+
+  @media (min-width: 40rem) {
+    .admin .popup-modal[data-state="open"] {
+      animation: admin-pop 0.25s var(--move);
+    }
+
+    .admin .popup-modal[data-state="closed"] {
+      animation: admin-pop 0.16s ease-in reverse forwards;
+    }
+  }
+
+  .admin .tip {
+    z-index: 60;
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.5rem;
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.875rem;
+    font-weight: 600;
+    animation: admin-fade 0.15s ease-out;
+  }
+}
+
+@keyframes admin-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+}
+
+@keyframes admin-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes admin-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes admin-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.96);
+  }
+}
+
+@keyframes admin-slide-in {
+  from {
+    translate: var(--from);
+  }
+}
+
+@keyframes admin-slide-out {
+  to {
+    translate: var(--from);
+  }
+}
+
+@keyframes admin-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes admin-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin,
+  .admin *,
+  .admin *::before,
+  .admin *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
