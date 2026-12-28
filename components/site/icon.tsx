@@ -1,4 +1,3 @@
-import { createElement } from "react"
 import Add01Icon from "@hugeicons/core-free-icons/Add01Icon"
 import Call02Icon from "@hugeicons/core-free-icons/Call02Icon"
 import Cancel01Icon from "@hugeicons/core-free-icons/Cancel01Icon"
@@ -16,6 +15,7 @@ import SmileIcon from "@hugeicons/core-free-icons/SmileIcon"
 import Sun03Icon from "@hugeicons/core-free-icons/Sun03Icon"
 import Tick02Icon from "@hugeicons/core-free-icons/Tick02Icon"
 import WorryIcon from "@hugeicons/core-free-icons/WorryIcon"
+import { Hugeicon, type HugeiconProps } from "../hugeicon"
 
 const ICONS = {
   bell: Notification03Icon,
@@ -39,27 +39,7 @@ const ICONS = {
 
 export type IconName = keyof typeof ICONS
 
-type Props = { name: IconName; size?: number; strokeWidth?: number; filled?: boolean; className?: string }
-
 /** Every icon on the public pages is a Hugeicons drawing, the same set as the app. Decorative: label what holds it. */
-export function Icon({ name, size = 24, strokeWidth = 1.8, filled = false, className }: Props) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill={filled ? "currentColor" : "none"}
-      className={className}
-      aria-hidden="true"
-    >
-      {ICONS[name].map(([tag, { key, fill, ...attrs }], index) =>
-        createElement(tag, {
-          ...attrs,
-          key: key ?? index,
-          ...(attrs.stroke ? { strokeWidth } : null),
-          ...(fill && !filled ? { fill } : null),
-        })
-      )}
-    </svg>
-  )
+export function Icon({ name, ...props }: HugeiconProps & { name: IconName }) {
+  return <Hugeicon drawing={ICONS[name]} {...props} />
 }

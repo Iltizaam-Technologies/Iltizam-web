@@ -1,21 +1,9 @@
 import type { ReactNode } from "react"
-import { Archivo, Lora } from "next/font/google"
+import { archivo, lora } from "../fonts"
 import { Motion } from "./motion"
 import { SiteFooter } from "./site-footer"
 import { SiteHeader } from "./site-header"
 import "./site.css"
-
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-})
-
-/** Headlines only. */
-const lora = Lora({
-  variable: "--font-lora",
-  subsets: ["latin"],
-  weight: "700",
-})
 
 /** Header, footer and design system around every public page. The admin area does not use it. */
 export function SiteShell({ children }: { children: ReactNode }) {

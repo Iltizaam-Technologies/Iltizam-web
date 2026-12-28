@@ -1,11 +1,9 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
 import Link from "next/link"
-import { Lock } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { useState, type FormEvent } from "react"
+import { SignInFrame } from "../../../../components/admin/sign-in-frame"
+import { ErrorNote, Field, PasswordInput, TextLink } from "../../../../components/admin/ui"
 import { requestPasswordCode, resetPasswordWithCode } from "@/lib/admin-api"
 
 export default function AdminForgotPasswordPage() {
@@ -16,7 +14,7 @@ export default function AdminForgotPasswordPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  async function handleSubmit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault()
     setBusy(true)
     setError(null)
@@ -36,104 +34,94 @@ export default function AdminForgotPasswordPage() {
     }
   }
 
-  return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-6">
-      <div className="fixed right-4 top-4 z-50">
-        <ThemeToggle />
-      </div>
-      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 shadow-lg">
-        <div className="mb-4 flex justify-center">
-          <div className="rounded-lg bg-primary p-3">
-            <Lock className="h-8 w-8 text-primary-foreground" />
-          </div>
-        </div>
-        <h1 className="mb-2 text-center text-2xl font-semibold text-foreground">
-          {step === "done" ? "Password changed" : "Forgot password?"}
-        </h1>
-        <p className="mb-6 text-center text-sm text-muted-foreground" role="status">
-          {step === "email" && "Enter your email and we'll send you a code."}
-          {step === "code" && `If ${email.trim()} has an account, an 8-digit code is on its way. It works for 15 minutes.`}
-          {step === "done" && "You can now sign in with your new password."}
-        </p>
+  if (step === "done") {
+    return (
+      <SignInFrame title="Password changed" note="You can now sign in with your new password." pose="thumbsUp">
+        <Link href="/admin/login" className="btn btn-main">
+          Go to sign in
+        </Link>
+      </SignInFrame>
+    )
+  }
 
-        {step !== "done" && (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {step === "email" ? (
-              <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium text-foreground">
-                  Email
-                </label>
-                <Input
-                  id="email"
-                  type="email"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+  return (
+    <SignInFrame
+      title={step === "email" ? "Forgot password?" : "Check your email"}
+      note={
+        step === "email"
+          ? "Enter your email and we'll send you a code."
+          : `If ${email.trim()} has an account, an 8-digit code is on its way. It works for 15 minutes.`
+      }
+      pose="thinking"
+    >
+      <form onSubmit={submit} className="space-y-5">
+        {error && <ErrorNote>{error}</ErrorNote>}
+        {step === "email" ? (
+          <Field label="Email">
+            {(ids) => (
+              <input
+                {...ids}
+                type="email"
+                autoComplete="email"
+                className="field"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+                disabled={busy}
+              />
+            )}
+          </Field>
+        ) : (
+          <>
+            <Field label="Code from the email">
+              {(ids) => (
+                <input
+                  {...ids}
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  className="field"
+                  value={code}
+                  onChange={(event) => setCode(event.target.value)}
                   required
                   disabled={busy}
                 />
-              </div>
-            ) : (
-              <>
-                <div className="space-y-2">
-                  <label htmlFor="code" className="text-sm font-medium text-foreground">
-                    Code from the email
-                  </label>
-                  <Input
-                    id="code"
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    value={code}
-                    onChange={(e) => setCode(e.target.value)}
-                    required
-                    disabled={busy}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="new-password" className="text-sm font-medium text-foreground">
-                    New password, at least 8 characters
-                  </label>
-                  <Input
-                    id="new-password"
-                    type="password"
-                    autoComplete="new-password"
-                    minLength={8}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    disabled={busy}
-                  />
-                </div>
-              </>
-            )}
-            {error && (
-              <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-                {error}
-              </p>
-            )}
-            <Button type="submit" disabled={busy} className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-              {busy ? "Please wait…" : step === "email" ? "Send code" : "Change password"}
-            </Button>
-            {step === "code" && (
-              <button
-                type="button"
-                onClick={() => {
-                  setStep("email")
-                  setCode("")
-                  setError(null)
-                }}
-                className="w-full text-sm text-primary hover:underline"
-              >
-                Use another email or get a new code
-              </button>
-            )}
-          </form>
+              )}
+            </Field>
+            <Field label="New password" hint="At least 8 characters.">
+              {(ids) => (
+                <PasswordInput
+                  {...ids}
+                  value={password}
+                  onChange={setPassword}
+                  autoComplete="new-password"
+                  minLength={8}
+                  disabled={busy}
+                />
+              )}
+            </Field>
+          </>
         )}
-
-        <Link href="/admin/login" className="mt-6 block text-center text-sm font-medium text-primary hover:underline">
-          Back to login
-        </Link>
-      </div>
-    </div>
+        <button type="submit" className="btn btn-main w-full" disabled={busy}>
+          {busy && <span className="spinner" />}
+          {busy ? "Please wait…" : step === "email" ? "Send code" : "Change password"}
+        </button>
+        {step === "code" && (
+          <button
+            type="button"
+            className="btn btn-line w-full"
+            onClick={() => {
+              setStep("email")
+              setCode("")
+              setError(null)
+            }}
+          >
+            Use another email or get a new code
+          </button>
+        )}
+      </form>
+      <p className="mt-6 text-center">
+        <TextLink href="/admin/login">Back to sign in</TextLink>
+      </p>
+    </SignInFrame>
   )
 }
