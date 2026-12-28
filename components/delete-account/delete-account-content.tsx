@@ -20,7 +20,7 @@ const REMOVED_DATA = [
   "Financial goals and related data",
   "Community posts, comments, and likes",
   "In-app notifications and push notification tokens",
-  "AI coaching chats, which are kept only on your phone",
+  "AI coaching chats and the notes about them, which are kept only on your phone",
 ]
 
 export function DeleteAccountContent() {
