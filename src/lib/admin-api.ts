@@ -24,8 +24,16 @@ export function getApiBaseUrl(): string {
   return PRODUCTION_API_URL;
 }
 
-function getApiBaseUrlRuntime(): string {
-  return getApiBaseUrl();
+/**
+ * The server is on iltizaamai.com.ng, so browsers drop its login cookie on iltizaam.com. There,
+ * calls that need the cookie go to the same address as the page, and next.config.ts passes them on.
+ */
+function needsSameSite(endpoint: string): boolean {
+  return (
+    typeof window !== "undefined" &&
+    /^(www\.)?iltizaam\.com$/i.test(window.location?.hostname ?? "") &&
+    /^\/api\/(admin|community\/posts)\//.test(endpoint)
+  );
 }
 
 /** Removes the login that earlier versions kept where scripts could read it. */
@@ -47,7 +55,7 @@ export class ApiRequestError extends Error {
 }
 
 async function apiRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-  const url = `${getApiBaseUrlRuntime()}${endpoint}`;
+  const url = needsSameSite(endpoint) ? endpoint : `${getApiBaseUrl()}${endpoint}`;
 
   let res: Response;
   try {

@@ -62,6 +62,25 @@ test("the live site uses the live API and a local copy uses the local one", asyn
   )
 })
 
+test("on iltizaam.com, calls that need the login go through the website itself", async () => {
+  for (const host of ["iltizaam.com", "www.iltizaam.com"]) {
+    calls = []
+    openInBrowser(host)
+    await api.loginAdmin("a@example.com", "test-password")
+    await api.getAdminMe()
+    await api.deleteCommunityPost("5")
+    await api.requestPasswordCode("a@example.com")
+    assert.deepEqual(
+      calls.map((call) => call.url),
+      ["/api/admin/login", "/api/admin/me", "/api/community/posts/5", "https://api.iltizaamai.com.ng/api/auth/forgot-password"]
+    )
+  }
+  calls = []
+  openInBrowser("iltizaam.com.example.test")
+  await api.getAdminMe()
+  assert.equal(calls[0].url, "https://api.iltizaamai.com.ng/api/admin/me")
+})
+
 test("the login travels in the cookie, and an old saved one is never sent and is removed", async () => {
   openInBrowser("localhost")
   localStorage.setItem("admin_token", "old-token")
