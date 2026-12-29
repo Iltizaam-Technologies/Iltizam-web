@@ -6,17 +6,14 @@ const nextConfig: NextConfig = {
 
   poweredByHeader: false,
 
-  // The admin login cookie only works on the same domain as the server (iltizaamai.com.ng), so
-  // the admin area cannot stay signed in on iltizaam.com.
-  async redirects() {
-    return [
-      {
-        source: "/admin/:path*",
-        has: [{ type: "host", value: "(?:www\\.)?iltizaam\\.com" }],
-        destination: "https://www.iltizaamai.com.ng/admin/:path*",
-        permanent: false,
-      },
-    ];
+  // On iltizaam.com the admin pages reach the server through the website itself (see
+  // needsSameSite in src/lib/admin-api.ts), so the browser keeps the login cookie.
+  async rewrites() {
+    const api = process.env.NEXT_PUBLIC_API_URL || "https://api.iltizaamai.com.ng";
+    return ["/api/admin/:path*", "/api/community/posts/:path*"].map((source) => ({
+      source,
+      destination: `${api}${source}`,
+    }));
   },
 
   turbopack: {
