@@ -4,15 +4,15 @@ import { PageHero } from "../../../../components/site/page-hero"
 export const metadata = {
   title: "Pricing - Iltizaam Technologies LLC",
   description:
-    "ILTIZAAM pricing: Free plan and $15 monthly Pro subscription for accountability coaching, reminders, and focus tools.",
+    "ILTIZAAM pricing: a three-week free trial of every feature, then Pro at $15 per month or $160 per year.",
   alternates: { canonical: "/pricing" },
 }
 
 export default function PricingPage() {
   return (
     <>
-      <PageHero title="Start free. Go Pro when you are ready.">
-        <p>Simple plans for individuals who want to stay consistent.</p>
+      <PageHero title="Three weeks free. Then go Pro.">
+        <p>Every feature is unlocked from the start.</p>
       </PageHero>
       <PricingTiers />
     </>

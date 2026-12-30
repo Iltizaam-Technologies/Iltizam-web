@@ -1,37 +1,41 @@
 import Link from "next/link"
-import { Check, Minus } from "lucide-react"
+import { Check } from "lucide-react"
 import { Faq } from "../site/faq"
 import { PRO_PLANS } from "@/lib/pro-plans"
 
-const freeFeatures = [
-  "Goal and promise tracking",
-  "Daily reminders (push and WhatsApp)",
-  "AI coach conversations",
-  "Journal, habits, and progress insights",
+const trialFeatures = [
+  "Every Pro feature unlocked",
+  "Three weeks to build the habit",
+  "Choose monthly or yearly Pro to carry on after that",
 ]
 
 const proFeatures = [
-  "Everything in Free",
-  "AI goal breakdowns into step-by-step tasks",
-  "Financial tracker for money goals and savings",
-  "Year-end recap of your wins",
+  "Goals, promises, habits and your journal",
+  "AI coach and AI goal breakdowns",
+  "Phone and WhatsApp reminders",
+  "Financial tracker and year-end recap",
 ]
 
-const comparison = [
-  { feature: "Goals and promises", free: true },
-  { feature: "Habits and streaks", free: true },
-  { feature: "Journal and moods", free: true },
-  { feature: "Progress insights", free: true },
-  { feature: "Phone and WhatsApp reminders", free: true },
-  { feature: "AI coach", free: true },
-  { feature: "Lock In and Block App", free: true },
-  { feature: "Community", free: true },
-  { feature: "AI goal breakdowns", free: false },
-  { feature: "Financial tracker", free: false },
-  { feature: "Year-end recap", free: false },
+const everything = [
+  "Goals and promises",
+  "Habits and streaks",
+  "Journal and moods",
+  "Progress insights",
+  "Phone and WhatsApp reminders",
+  "AI coach",
+  "AI goal breakdowns",
+  "Lock In and Block App",
+  "Community",
+  "Financial tracker",
+  "Year-end recap",
 ]
 
 const questions = [
+  {
+    question: "Is there a free version?",
+    answer:
+      "No. ILTIZAAM is a paid app with a three-week free trial. The trial unlocks every Pro feature. After that, you need Pro to carry on.",
+  },
   {
     question: "How do I get Pro?",
     answer:
@@ -73,20 +77,6 @@ function FeatureList({ features }: { features: string[] }) {
   )
 }
 
-function Included({ yes }: { yes: boolean }) {
-  const Icon = yes ? Check : Minus
-  return (
-    <>
-      <Icon
-        className={`mx-auto size-5 ${yes ? "text-primary" : "text-muted-foreground"}`}
-        strokeWidth={3}
-        aria-hidden="true"
-      />
-      <span className="sr-only">{yes ? "Included" : "Not included"}</span>
-    </>
-  )
-}
-
 export function PricingTiers() {
   return (
     <>
@@ -94,15 +84,15 @@ export function PricingTiers() {
         <div className="absolute inset-x-0 top-0 h-56 bg-field" aria-hidden="true" />
         <div className="wrap relative grid gap-6 lg:grid-cols-[1fr_1.35fr]">
           <div className="flex flex-col rounded-3xl border border-border bg-card p-6 sm:p-10">
-            <h2 className="display display-md">Free</h2>
+            <h2 className="display display-md">Free trial</h2>
             <p className="mt-2 text-muted-foreground">
-              Start building discipline with core accountability tools and the AI coach.
+              Try the whole app before you pay.
             </p>
             <p className="my-8 flex items-baseline gap-2">
               <span className="display text-7xl">$0</span>
-              <span className="text-muted-foreground">forever</span>
+              <span className="text-muted-foreground">for three weeks</span>
             </p>
-            <FeatureList features={freeFeatures} />
+            <FeatureList features={trialFeatures} />
             <div className="mt-auto pt-10">
               <Link href="/download" className="btn btn-line w-full">
                 Get the app
@@ -113,7 +103,7 @@ export function PricingTiers() {
           <div className="on-dark flex flex-col rounded-3xl bg-background p-6 sm:p-10 dark:border dark:border-border">
             <h2 className="display display-md">Pro</h2>
             <p className="mt-2 text-muted-foreground">
-              Go further with AI goal planning, money goals, and your year-end recap.
+              Keep everything after your trial, on the plan that suits you.
             </p>
             <div className="my-8 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2">
               {(["monthly", "yearly"] as const).map((interval) => (
@@ -138,37 +128,16 @@ export function PricingTiers() {
 
       <section className="band">
         <div className="wrap max-w-4xl">
-          <h2 className="display display-lg">What is in each plan</h2>
-          <table className="mt-10 w-full border-collapse text-left">
-            <thead>
-              <tr className="border-b-2 border-foreground">
-                <th scope="col" className="py-3 font-bold">
-                  Feature
-                </th>
-                <th scope="col" className="w-20 py-3 text-center font-bold sm:w-32">
-                  Free
-                </th>
-                <th scope="col" className="w-20 py-3 text-center font-bold sm:w-32">
-                  Pro
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {comparison.map(({ feature, free }) => (
-                <tr key={feature} className="border-b border-border">
-                  <th scope="row" className="py-3.5 pr-3 font-normal">
-                    {feature}
-                  </th>
-                  <td className="py-3.5 text-center">
-                    <Included yes={free} />
-                  </td>
-                  <td className="py-3.5 text-center">
-                    <Included yes />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <h2 className="display display-lg">Everything you get</h2>
+          <p className="mt-4 text-muted-foreground">The same in your free trial and in Pro.</p>
+          <ul className="mt-10 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10">
+            {everything.map((feature) => (
+              <li key={feature} className="flex items-center gap-3 border-b border-border py-3.5">
+                <Check className="size-5 shrink-0 text-primary" strokeWidth={3} aria-hidden="true" />
+                {feature}
+              </li>
+            ))}
+          </ul>
 
           <h2 className="display display-lg mb-8 mt-24">Before you pay</h2>
           <Faq items={questions} />

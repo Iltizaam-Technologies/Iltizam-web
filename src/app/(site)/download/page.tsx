@@ -48,7 +48,7 @@ export default async function DownloadPage() {
       <section className="bg-field pb-16 pt-14 text-field-foreground md:pb-24 md:pt-20">
         <div className="wrap">
           <h1 className="display display-xl">Put ZAAM in your pocket</h1>
-          <p className="lead mt-5">Get ILTIZAAM on your phone. It is free to start.</p>
+          <p className="lead mt-5">Get ILTIZAAM on your phone. Your first three weeks are free.</p>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:mt-14 xl:grid-cols-2">
             <StorePanel

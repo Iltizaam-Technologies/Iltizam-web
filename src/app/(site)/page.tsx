@@ -9,7 +9,6 @@ import {
   LockInPiece,
   MoneyPiece,
   PromisePiece,
-  ProTag,
   RecapPiece,
   ReminderPiece,
 } from "../../../components/site/app-pieces"
@@ -24,7 +23,7 @@ import { SITE_URL } from "@/lib/site"
 export const metadata: Metadata = {
   title: "ILTIZAAM | Keep the promises you make to yourself",
   description:
-    "ILTIZAAM turns your goals into daily promises, reminds you to keep them, and gives you an AI coach to talk to when it gets hard. Free to start.",
+    "ILTIZAAM turns your goals into daily promises, reminds you to keep them, and gives you an AI coach to talk to when it gets hard. Three weeks free.",
   alternates: { canonical: "/" },
 }
 
@@ -80,13 +79,11 @@ const DAY = [
 function Tool({
   title,
   text,
-  pro,
   children,
   className = "",
 }: {
   title: string
   text: string
-  pro?: boolean
   children: ReactNode
   className?: string
 }) {
@@ -94,7 +91,7 @@ function Tool({
     <div className={`flex flex-col gap-6 rounded-3xl bg-muted p-6 sm:p-8 ${className}`}>
       <div>
         <h3 className="display display-md">
-          {title} {pro && <ProTag />}
+          {title}
         </h3>
         <p className="mt-2 max-w-md text-muted-foreground">{text}</p>
       </div>
@@ -122,7 +119,7 @@ export default function Home() {
                 See what it does
               </Link>
             </div>
-            <p className="mt-6 max-w-md text-base">Free to start. Go Pro when you are ready.</p>
+            <p className="mt-6 max-w-md text-base">Three weeks free. Then go Pro.</p>
           </div>
           <PromiseDemo />
         </div>
@@ -196,7 +193,6 @@ export default function Home() {
             <Tool
               title="Big goals, small steps"
               text="Write the goal. AI breaks it into tasks you can start on."
-              pro
               className="lg:col-span-3"
             >
               <BreakdownPiece />
@@ -204,7 +200,6 @@ export default function Home() {
             <Tool
               title="Money goals"
               text="Set a target and a deadline, and add to it as you save."
-              pro
               className="lg:col-span-2"
             >
               <MoneyPiece />
@@ -219,7 +214,6 @@ export default function Home() {
             <Tool
               title="Year-end recap"
               text="Your year of wins, ready to share."
-              pro
               className="md:col-span-2 lg:col-span-2"
             >
               <RecapPiece />
@@ -232,18 +226,18 @@ export default function Home() {
         <div className="wrap">
           <div className="grid gap-8 rounded-3xl border-2 border-foreground p-6 sm:grid-cols-2 sm:p-10 lg:grid-cols-[1.2fr_1fr_1fr] lg:items-center">
             <div className="sm:col-span-2 lg:col-span-1">
-              <h2 className="display display-lg">Start free</h2>
+              <h2 className="display display-lg">Try it free for three weeks</h2>
               <p className="mt-3 max-w-sm text-muted-foreground">
-                Promises, reminders, habits, your journal and the AI coach cost nothing.
+                Every Pro feature is unlocked during your trial. After that, choose a monthly or yearly plan.
               </p>
               <Link href="/pricing" className="btn mt-6">
-                Compare plans
+                See pricing
               </Link>
             </div>
             <div className="border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <p className="font-bold">Free</p>
+              <p className="font-bold">Free trial</p>
               <p className="display display-lg mt-1">$0</p>
-              <p className="mt-1 text-muted-foreground">forever</p>
+              <p className="mt-1 text-muted-foreground">for three weeks</p>
             </div>
             <div className="border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <p className="font-bold">Pro</p>

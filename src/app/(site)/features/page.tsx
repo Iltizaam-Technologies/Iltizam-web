@@ -8,7 +8,6 @@ import {
   LockInPiece,
   MoneyPiece,
   PromisePiece,
-  ProTag,
   RecapPiece,
   ReminderPiece,
   ScorePiece,
@@ -28,7 +27,6 @@ type Feature = {
   id: string
   name: string
   title: string
-  pro?: boolean
   text: string
   points: string[]
   pieces: ReactNode
@@ -56,7 +54,6 @@ const FEATURES: Feature[] = [
     id: "breakdowns",
     name: "AI goal breakdowns",
     title: "Big goals, broken down",
-    pro: true,
     text: "Not sure where to start? AI reads your goal and suggests step-by-step tasks. Edit them, delete them or add your own.",
     points: ["Works from your goal's title, description and category", "Skips tasks you already have"],
     pieces: <BreakdownPiece />,
@@ -125,7 +122,6 @@ const FEATURES: Feature[] = [
     id: "money",
     name: "Financial tracker",
     title: "Money goals you can see",
-    pro: true,
     text: "Set a target and a deadline for savings, an investment or something you want to buy, and record what you put aside.",
     points: ["You enter the amounts yourself. The app does not connect to your bank"],
     pieces: <MoneyPiece />,
@@ -134,7 +130,6 @@ const FEATURES: Feature[] = [
     id: "recap",
     name: "Year-end recap",
     title: "Your year, played back",
-    pro: true,
     text: "The tasks you finished, the habits you held, your moods and the goals you completed, told as a story you can share.",
     points: [],
     pieces: <RecapPiece />,
@@ -165,7 +160,7 @@ export default function FeaturesPage() {
         </nav>
 
         <div className="min-w-0 divide-y divide-border">
-          {FEATURES.map(({ id, name, title, pro, text, points, pieces }) => (
+          {FEATURES.map(({ id, name, title, text, points, pieces }) => (
             <section
               key={id}
               id={id}
@@ -174,7 +169,7 @@ export default function FeaturesPage() {
             >
               <div>
                 <p className="font-semibold text-primary">
-                  {name} {pro && <ProTag />}
+                  {name}
                 </p>
                 <h2 id={`${id}-title`} className="display display-lg mt-2">
                   {title}
@@ -199,7 +194,7 @@ export default function FeaturesPage() {
       <section className="pb-20 lg:pb-28">
         <div className="wrap">
           <p className="lead rounded-3xl bg-muted p-6 sm:p-8">
-            Anything marked <ProTag /> comes with the paid plan. Everything else is free.{" "}
+            Try every feature free for three weeks. After that, carry on with Pro.{" "}
             <Link href="/pricing" className="link">
               See pricing
             </Link>

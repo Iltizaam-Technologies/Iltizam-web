@@ -23,8 +23,7 @@ const questions = [
     question: "Is the app free?",
     answer: (
       <>
-        Yes. The free plan covers goals, promises, habits, journaling, reminders and the AI coach. Pro adds AI goal
-        breakdowns, the financial tracker and your year-end recap. See the{" "}
+        It is free for three weeks, with every Pro feature unlocked. After that, you need Pro to carry on. See the{" "}
         <Link href="/pricing" className="link">
           Pricing page
         </Link>{" "}
