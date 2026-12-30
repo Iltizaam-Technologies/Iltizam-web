@@ -13,7 +13,7 @@ const SERVICE_PROVIDERS = [
     name: "Meta (WhatsApp)",
     purpose: "WhatsApp reminders",
     shared:
-      "If you save a phone number and WhatsApp notifications are on, we send Meta your phone number and the text of each reminder or announcement. Meta tells us whether the message was delivered or read. Saving a number turns WhatsApp notifications on. You can turn them off in your Profile.",
+      "If you save a phone number and WhatsApp notifications are on, we send Meta your phone number and the text of each reminder or announcement. Meta tells us whether the message was delivered or read. Saving a number does not turn WhatsApp notifications on. You choose that yourself. You can turn them off in your Profile.",
   },
   {
     name: "Expo",
