@@ -254,7 +254,7 @@ export default function Home() {
         </div>
       </section>
 
-      <ClosingBand title="Start with one promise today" text="Then keep it. That is how discipline is built." />
+      <ClosingBand title="Start with one promise today" text="Become the version of you you've always dreamt of." />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
     </>
   )
