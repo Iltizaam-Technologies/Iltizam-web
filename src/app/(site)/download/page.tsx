@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { JournalPiece, ScorePiece } from "../../../../components/site/app-pieces";
+import { KeptPiece, ScorePiece } from "../../../../components/site/app-pieces";
 import { AppStoreLogo, GooglePlayLogo } from "../../../../components/site/store-logos";
 import { StorePanel } from "../../../../components/site/store-panel";
 import { Zaam, type ZaamPose } from "../../../../components/site/zaam";
@@ -48,13 +48,12 @@ export default async function DownloadPage() {
       <section className="bg-field pb-16 pt-14 text-field-foreground md:pb-24 md:pt-20">
         <div className="wrap">
           <h1 className="display display-xl">Put ZAAM in your pocket</h1>
-          <p className="lead mt-5">Get ILTIZAAM on your phone. It is free to start.</p>
+          <p className="lead mt-5">Get ILTIZAAM on your phone. Your first 21 days are free.</p>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:mt-14 xl:grid-cols-2">
             <StorePanel
               name="Android"
               text="Install it from Google Play."
-              action="Open Google Play"
               href={ANDROID_PLAY_STORE_URL}
               logo={GooglePlayLogo}
               pose="excited"
@@ -62,13 +61,12 @@ export default async function DownloadPage() {
               className="on-dark bg-panel"
               screen="bg-marigold"
             >
-              <JournalPiece />
+              <KeptPiece />
             </StorePanel>
             {/* Goes to the contact page while NEXT_PUBLIC_IOS_APP_STORE_URL is not set. */}
             <StorePanel
               name="iPhone"
               text="Install it from the App Store."
-              action="Open the App Store"
               href={resolveIosAppStoreUrl() ?? "/contact"}
               logo={AppStoreLogo}
               pose="armsWink"

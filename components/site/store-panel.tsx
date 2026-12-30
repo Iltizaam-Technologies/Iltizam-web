@@ -4,7 +4,6 @@ import { Zaam, type ZaamPose } from "./zaam"
 type StorePanelProps = {
   name: string
   text: string
-  action: string
   href: string
   logo: (props: { className?: string }) => ReactNode
   pose: ZaamPose
@@ -21,7 +20,6 @@ type StorePanelProps = {
 export function StorePanel({
   name,
   text,
-  action,
   href,
   logo: Logo,
   pose,
@@ -43,7 +41,12 @@ export function StorePanel({
         <p className="mt-3 text-xl font-bold leading-snug">{text}</p>
         <a href={href} className="btn mt-7 whitespace-nowrap">
           <Logo className="size-6 shrink-0" />
-          {action}
+          <span className="text-left leading-tight">
+            <span className="block">Start Executing</span>
+            <span className="block text-sm font-semibold">
+              Download Iltizaam<span className="sr-only"> for {name}</span>
+            </span>
+          </span>
         </a>
       </div>
 

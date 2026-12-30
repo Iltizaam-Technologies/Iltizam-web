@@ -36,7 +36,7 @@ export function SiteFooter() {
         <div>
           <BrandLogo size={40} textClassName="text-2xl font-extrabold tracking-tight text-foreground" />
           <p className="mt-4 max-w-xs text-muted-foreground">
-            Your committed companion for productivity and accountability.
+            Welcome to Iltizaam, the Home of The Committed.
           </p>
         </div>
 

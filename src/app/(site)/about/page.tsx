@@ -11,16 +11,26 @@ const arabic = Alexandria({ subsets: ["arabic"], weight: "700", preload: false }
 export const metadata = {
   title: "About ILTIZAAM",
   description:
-    "Learn about ILTIZAAM, our mission to help you stay committed to your goals through discipline, focus, and personal growth.",
+    "We believe your word should mean something. Even to yourself. Iltizaam helps people bridge the gap between intention and execution.",
   alternates: { canonical: "/about" },
 }
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="Commitment is the whole idea">
-        <p>Your journey to discipline, focus, and personal growth starts here.</p>
+      <PageHero title="We believe your word should mean something. Even to YOURSELF.">
+        <p>Everyone has ambitions. Everyone has things they want to accomplish.</p>
       </PageHero>
+
+      <section className="band">
+        <div className="wrap">
+          <p className="lead max-w-3xl text-muted-foreground">
+            But somewhere between making plans and taking action, promises get postponed, commitments get abandoned and
+            self-trust begins to disappear.
+          </p>
+          <h2 className="display display-lg mt-6">We believe there&apos;s a better way.</h2>
+        </div>
+      </section>
 
       <section className="on-dark bg-background">
         <div className="wrap grid items-center gap-8 py-16 md:grid-cols-[1.1fr_1fr] md:gap-16 md:py-24">
@@ -34,29 +44,18 @@ export default function AboutPage() {
           <div>
             <h2 className="display display-md">Iltizam, Arabic for commitment</h2>
             <p className="lead mt-4 text-muted-foreground">
-              It means binding yourself to something and staying with it. That is what the app is for: the promises you
-              make to yourself, kept one day at a time.
+              It&apos;s about binding yourself to something and honouring that commitment.
             </p>
           </div>
         </div>
       </section>
 
       <section className="band">
-        <div className="wrap grid gap-12 md:grid-cols-2 md:gap-16 lg:gap-24">
-          <div>
-            <h2 className="display display-lg">The problem</h2>
-            <p className="lead mt-5 text-muted-foreground">
-              In today&apos;s world, distraction is everywhere. We set ambitious goals but struggle with inconsistency.
-              Without accountability, even the best intentions fade.
-            </p>
-          </div>
-          <div>
-            <h2 className="display display-lg">Our answer</h2>
-            <p className="lead mt-5 text-muted-foreground">
-              An AI-powered companion that combines smart routines, personalized motivation, and accountability. No
-              judgment, just support. No excuses, just progress.
-            </p>
-          </div>
+        <div className="wrap">
+          <p className="display display-md max-w-4xl leading-snug">
+            We built Iltizaam to help people bridge the gap between intention and execution through daily promises,
+            intelligent accountability and a community that believes in following through.
+          </p>
         </div>
       </section>
 
@@ -78,13 +77,10 @@ export default function AboutPage() {
           <div className="pt-16 md:py-24">
             <h2 className="display display-lg">Our mission</h2>
             <p className="lead mt-5">
-              ILTIZAAM is built to help individuals stay committed to their goals, improve productivity, and develop
-              strong personal discipline through AI-guided routines, emotional support, and consistent accountability.
+              To help people become individuals who can trust themselves to do what they said they would do.
             </p>
-            <p className="mt-5 text-muted-foreground">
-              We believe that commitment is not just about willpower. It&apos;s about having a trusted companion that
-              understands your challenges and guides you toward sustainable success.
-            </p>
+            <p className="mt-5 text-muted-foreground">We are not here to help you collect more goals.</p>
+            <p className="mt-2 text-xl font-bold">We&apos;re here to help you keep your promises.</p>
             <p className="mt-8 border-t border-border pt-5 text-base text-muted-foreground">
               ILTIZAAM is operated by {LEGAL.company}, {LEGAL.state}, {LEGAL.country}.
             </p>
@@ -92,7 +88,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ClosingBand title="Ready to build a better you?" text="Start with one promise today, and keep it." />
+      <ClosingBand
+        title="Ready to build a better you?"
+        text="Start with one promise today, and keep it."
+        action="Join the Committed"
+      />
     </>
   )
 }

@@ -23,8 +23,8 @@ const questions = [
     question: "Is the app free?",
     answer: (
       <>
-        Yes. The free plan covers goals, promises, habits, journaling, reminders and the AI coach. Pro adds AI goal
-        breakdowns, the financial tracker and your year-end recap. See the{" "}
+        No, but you get a 21-day free trial with full access to every feature. After the trial, a subscription is
+        required to continue. See the{" "}
         <Link href="/pricing" className="link">
           Pricing page
         </Link>{" "}
@@ -35,7 +35,7 @@ const questions = [
   {
     question: "Can I sync across multiple devices?",
     answer:
-      "Your goals, habits and journal are saved to your account, so you can sign in on another phone and carry on. ILTIZAAM is a phone app; there is no desktop version.",
+      "Your goals and promises are saved to your account, so you can sign in on another phone and carry on. ILTIZAAM is a phone app; there is no desktop version.",
   },
   {
     question: "How is my data protected?",
