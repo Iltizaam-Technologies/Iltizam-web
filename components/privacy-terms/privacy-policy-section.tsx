@@ -98,7 +98,8 @@ export function PrivacyPolicySection({ standalone = false }: { standalone?: bool
                   <strong className="text-foreground">Email address</strong> — required for login and communication
                 </li>
                 <li>
-                  <strong className="text-foreground">Phone number</strong> — optional; used for WhatsApp reminders
+                  <strong className="text-foreground">WhatsApp number</strong> — required when you sign up; used for WhatsApp reminders if
+                  you turn them on
                 </li>
                 <li>
                   <strong className="text-foreground">Password</strong> — securely hashed; never stored in plain text
