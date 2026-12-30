@@ -193,7 +193,6 @@ export default function Home() {
               Want to stay off social media for a few hours, a day or even a few weeks? Choose the apps you want to block
               and set how long you want them out of reach.
             </p>
-            <p className="mt-5 text-base text-muted-foreground">App blocking works on Android.</p>
           </div>
           <BlockPiece />
         </div>

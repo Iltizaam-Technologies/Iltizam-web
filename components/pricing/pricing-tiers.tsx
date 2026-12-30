@@ -18,7 +18,7 @@ const everything = [
   "AI goal breakdowns",
   "ZAAM, your AI Accountability Coach",
   "Lock In",
-  "Block Apps (Android)",
+  "Block Apps",
   "Check-ins on your phone and WhatsApp",
   "Community",
 ]

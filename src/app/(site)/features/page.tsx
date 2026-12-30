@@ -99,7 +99,6 @@ const FEATURES: Feature[] = [
       "Want to stay off social media for a few hours, a day or even a few weeks?",
       "Choose the apps you want to block and set how long you want them out of reach.",
     ],
-    note: "App blocking works on Android. It is not available on iPhone.",
     pieces: <BlockPiece />,
   },
   {
