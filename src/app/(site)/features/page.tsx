@@ -1,15 +1,12 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 import {
+  BlockPiece,
   BreakdownPiece,
+  CheckInPiece,
   CommunityPiece,
-  HabitPiece,
-  JournalPiece,
   LockInPiece,
-  MoneyPiece,
   PromisePiece,
-  RecapPiece,
-  ReminderPiece,
   ScorePiece,
 } from "../../../../components/site/app-pieces"
 import { ClosingBand } from "../../../../components/site/closing-band"
@@ -19,7 +16,7 @@ import { Zaam } from "../../../../components/site/zaam"
 export const metadata = {
   title: "Features - ILTIZAAM",
   description:
-    "Discover the powerful features of ILTIZAAM that help you build consistency, achieve goals, and stay emotionally balanced through smart goal setting, AI coaching, focus mode, and more.",
+    "Promises, AI goal breakdowns, ZAAM your AI Accountability Coach, Lock In, Block Apps, check-ins and a community that takes commitments seriously.",
   alternates: { canonical: "/features" },
 }
 
@@ -27,21 +24,26 @@ type Feature = {
   id: string
   name: string
   title: string
-  text: string
-  points: string[]
+  /** One entry for each paragraph. */
+  text: string[]
+  points?: string[]
+  /** What a phone can and cannot do. */
+  note?: string
   pieces: ReactNode
 }
 
 const FEATURES: Feature[] = [
   {
     id: "promises",
-    name: "Goals and promises",
-    title: "Say it, then do it",
-    text: "Name a goal, choose what part of life it belongs to, and turn it into promises you can keep today.",
+    name: "Promises",
+    title: "Say it. Commit to it. Keep your promise.",
+    text: [
+      "Every promise you make to yourself is an opportunity to build self-trust. Create promises, decide when you'll keep them, and let Iltizaam hold you accountable.",
+    ],
     points: [
-      "Study, career, health, ibadah and personal promises",
-      "One-time promises, or ones that repeat daily, weekly or monthly, or on days you pick",
-      "A Promise Score that shows how much of today you kept",
+      "One-time promises.",
+      "Daily, weekly and monthly promises.",
+      "A Promise Score that shows how consistently you follow through.",
     ],
     pieces: (
       <>
@@ -54,19 +56,23 @@ const FEATURES: Feature[] = [
     id: "breakdowns",
     name: "AI goal breakdowns",
     title: "Big goals, broken down",
-    text: "Not sure where to start? AI reads your goal and suggests step-by-step tasks. Edit them, delete them or add your own.",
+    text: [
+      "Not sure where to start? AI reads your goal and suggests step-by-step tasks. Edit them, delete them or add your own.",
+    ],
     points: ["Works from your goal's title, description and category", "Skips tasks you already have"],
     pieces: <BreakdownPiece />,
   },
   {
     id: "coach",
     name: "AI coach",
-    title: "Someone to answer to",
-    text: "Talk to your coach when you are stuck, tired or tempted to skip. It knows your goals, habits and streaks, and the answers you gave when you joined.",
+    title: "Someone in your corner. Someone who holds you accountable.",
+    text: [
+      "Meet ZAAM, your AI Accountability Coach. Whether you're struggling to start, losing momentum or tempted to abandon a commitment, ZAAM helps you get back on track.",
+    ],
     points: [
-      "Gentle, playful, strict, Islamic, or a mix of everything",
-      "Type, or speak and let your phone turn it into text",
-      "Your chats are kept on your phone",
+      "Personalised guidance.",
+      "Support when motivation disappears.",
+      "Accountability that adapts to your needs.",
     ],
     pieces: (
       <div className="cut flex justify-center bg-bronze px-6 pt-8">
@@ -75,64 +81,51 @@ const FEATURES: Feature[] = [
     ),
   },
   {
-    id: "focus",
-    name: "Focus",
-    title: "Lock in, or lock them out",
-    text: "Lock In keeps you in ILTIZAAM until the time is up. Block App lets you use your phone, but keeps the apps you choose shut.",
-    points: [
-      "25, 45 or 60 minutes, or a time you set",
-      "On Android, Block App also silences notifications while the timer runs",
-      "On iPhone, Lock In uses Apple's Guided Access. App blocking and silencing are not available there",
+    id: "lock-in",
+    name: "Lock in",
+    title: "Make time for what you promised.",
+    text: [
+      "Distractions can wait. When it's time to execute, Lock In helps you stay focused on the commitment you made.",
+      "Set your timer and get to work. Lock In keeps you focused until your session ends.",
     ],
+    note: "On iPhone, Lock In uses Apple's Guided Access.",
     pieces: <LockInPiece />,
   },
   {
-    id: "habits",
-    name: "Habits",
-    title: "Small things, every day",
-    text: "Pick a habit and the days you want to do it. Tick it off and your streak grows.",
-    points: ["Every day, or only on the days you choose", "A daily reminder so it does not slip"],
-    pieces: <HabitPiece />,
+    id: "block-apps",
+    name: "Block Apps",
+    title: "Your distractions don't have to be one tap away.",
+    text: [
+      "Want to stay off social media for a few hours, a day or even a few weeks?",
+      "Choose the apps you want to block and set how long you want them out of reach.",
+    ],
+    note: "App blocking works on Android. It is not available on iPhone.",
+    pieces: <BlockPiece />,
   },
   {
-    id: "journal",
-    name: "Journal and moods",
-    title: "Notice how you are doing",
-    text: "Write about your day, your wins and your struggles, and log how you feel. Look back whenever you need to.",
-    points: ["Five moods, from stressed to excited", "Prompts for days when the page feels empty"],
-    pieces: <JournalPiece />,
-  },
-  {
-    id: "reminders",
-    name: "Reminders",
-    title: "A nudge at the right moment",
-    text: "Reminders arrive as phone notifications. Add your number and turn on WhatsApp to get them there too.",
-    points: ["Switch either one off in your profile"],
-    pieces: <ReminderPiece />,
+    id: "check-ins",
+    name: "Check-ins",
+    title: "Accountability that doesn't leave you to figure it out alone.",
+    text: [
+      "ZAAM checks in with you throughout the day, helping you stay on track, reflect on your progress and follow through on the promises you made.",
+    ],
+    note: "Check-ins arrive as phone notifications, and on WhatsApp if you turn that on.",
+    pieces: (
+      <>
+        <CheckInPiece when="morning" />
+        <CheckInPiece />
+      </>
+    ),
   },
   {
     id: "community",
     name: "Community",
-    title: "Celebrate together",
-    text: "Share wins and stay inspired with others on ILTIZAAM.",
-    points: ["Post, like and comment", "Report a post or block a person when you need to"],
+    title: "You don't have to do it alone.",
+    text: [
+      "The journey can get tough and feel lonely. You're not doing this alone. Get a breather with fellow Executors.",
+      "Share your struggles, celebrate your wins, share your progress and surround yourself with people who take their commitments seriously.",
+    ],
     pieces: <CommunityPiece />,
-  },
-  {
-    id: "money",
-    name: "Financial tracker",
-    title: "Money goals you can see",
-    text: "Set a target and a deadline for savings, an investment or something you want to buy, and record what you put aside.",
-    points: ["You enter the amounts yourself. The app does not connect to your bank"],
-    pieces: <MoneyPiece />,
-  },
-  {
-    id: "recap",
-    name: "Year-end recap",
-    title: "Your year, played back",
-    text: "The tasks you finished, the habits you held, your moods and the goals you completed, told as a story you can share.",
-    points: [],
-    pieces: <RecapPiece />,
   },
 ]
 
@@ -160,7 +153,7 @@ export default function FeaturesPage() {
         </nav>
 
         <div className="min-w-0 divide-y divide-border">
-          {FEATURES.map(({ id, name, title, text, points, pieces }) => (
+          {FEATURES.map(({ id, name, title, text, points, note, pieces }) => (
             <section
               key={id}
               id={id}
@@ -168,22 +161,25 @@ export default function FeaturesPage() {
               className="grid items-center gap-10 py-14 md:grid-cols-2 md:gap-14 md:py-20"
             >
               <div>
-                <p className="font-semibold text-primary">
-                  {name}
-                </p>
+                <p className="font-semibold text-primary">{name}</p>
                 <h2 id={`${id}-title`} className="display display-lg mt-2">
                   {title}
                 </h2>
-                <p className="mt-4 text-muted-foreground">{text}</p>
-                {points.length > 0 && (
+                {text.map((paragraph) => (
+                  <p key={paragraph} className="mt-4 text-muted-foreground">
+                    {paragraph}
+                  </p>
+                ))}
+                {points && (
                   <ul className="mt-5 space-y-2.5">
                     {points.map((point) => (
-                      <li key={point} className="relative pl-6 before:absolute before:left-0 before:top-[0.55em] before:size-2.5 before:rounded-[3px] before:rounded-bl-none before:bg-bronze">
+                      <li key={point} className="point">
                         {point}
                       </li>
                     ))}
                   </ul>
                 )}
+                {note && <p className="mt-5 text-base text-muted-foreground">{note}</p>}
               </div>
               <div className="grid gap-4">{pieces}</div>
             </section>
@@ -194,7 +190,7 @@ export default function FeaturesPage() {
       <section className="pb-20 lg:pb-28">
         <div className="wrap">
           <p className="lead rounded-3xl bg-muted p-6 sm:p-8">
-            Try every feature free for three weeks. After that, carry on with Pro.{" "}
+            21 days. Full access. Every feature. After the trial, a subscription is required to continue.{" "}
             <Link href="/pricing" className="link">
               See pricing
             </Link>
@@ -205,6 +201,7 @@ export default function FeaturesPage() {
       <ClosingBand
         title="Your disciplined future starts with one step"
         text="Make a promise today and let ZAAM hold you to it."
+        action="Start Keeping Your Promises"
       />
     </>
   )

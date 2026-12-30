@@ -3,38 +3,31 @@ import { Check } from "lucide-react"
 import { Faq } from "../site/faq"
 import { PRO_PLANS } from "@/lib/pro-plans"
 
-const trialFeatures = [
-  "Every Pro feature unlocked",
-  "Three weeks to build the habit",
-  "Choose monthly or yearly Pro to carry on after that",
-]
+const trialFeatures = ["21 days", "Full access", "Every feature"]
 
 const proFeatures = [
-  "Goals, promises, habits and your journal",
-  "AI coach and AI goal breakdowns",
-  "Phone and WhatsApp reminders",
-  "Financial tracker and year-end recap",
+  "Promises and your Promise Score",
+  "ZAAM, your AI Accountability Coach",
+  "AI goal breakdowns",
+  "Lock In, Block Apps and check-ins",
 ]
 
 const everything = [
-  "Goals and promises",
-  "Habits and streaks",
-  "Journal and moods",
-  "Progress insights",
-  "Phone and WhatsApp reminders",
-  "AI coach",
+  "One-time, daily, weekly and monthly promises",
+  "Promise Score",
   "AI goal breakdowns",
-  "Lock In and Block App",
+  "ZAAM, your AI Accountability Coach",
+  "Lock In",
+  "Block Apps (Android)",
+  "Check-ins on your phone and WhatsApp",
   "Community",
-  "Financial tracker",
-  "Year-end recap",
 ]
 
 const questions = [
   {
     question: "Is there a free version?",
     answer:
-      "No. ILTIZAAM is a paid app with a three-week free trial. The trial unlocks every Pro feature. After that, you need Pro to carry on.",
+      "No. You get a 21-day free trial with full access to every feature. After the trial, a subscription is required to continue.",
   },
   {
     question: "How do I get Pro?",
@@ -86,16 +79,16 @@ export function PricingTiers() {
           <div className="flex flex-col rounded-3xl border border-border bg-card p-6 sm:p-10">
             <h2 className="display display-md">Free trial</h2>
             <p className="mt-2 text-muted-foreground">
-              Try the whole app before you pay.
+              After the trial, a subscription is required to continue.
             </p>
             <p className="my-8 flex items-baseline gap-2">
               <span className="display text-7xl">$0</span>
-              <span className="text-muted-foreground">for three weeks</span>
+              <span className="text-muted-foreground">for 21 days</span>
             </p>
             <FeatureList features={trialFeatures} />
             <div className="mt-auto pt-10">
               <Link href="/download" className="btn btn-line w-full">
-                Get the app
+                Start Your 21-Day Free Trial
               </Link>
             </div>
           </div>
@@ -128,7 +121,7 @@ export function PricingTiers() {
 
       <section className="band">
         <div className="wrap max-w-4xl">
-          <h2 className="display display-lg">Everything you get</h2>
+          <h2 className="display display-lg">What you get</h2>
           <p className="mt-4 text-muted-foreground">The same in your free trial and in Pro.</p>
           <ul className="mt-10 grid border-t-2 border-foreground sm:grid-cols-2 sm:gap-x-10">
             {everything.map((feature) => (

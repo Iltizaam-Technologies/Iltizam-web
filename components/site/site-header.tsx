@@ -72,7 +72,7 @@ export function SiteHeader() {
             My account
           </Link>
           <Link href="/download" className="btn hidden min-h-11 px-5 py-2 sm:inline-flex">
-            Get the app
+            Start Executing
           </Link>
           <button
             ref={menuButton}
@@ -111,7 +111,7 @@ export function SiteHeader() {
             ))}
           </ul>
           <Link href="/download" onClick={close} className="btn mt-8 w-full">
-            Get the app
+            Start Executing
           </Link>
         </nav>
       )}

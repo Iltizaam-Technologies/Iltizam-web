@@ -2,7 +2,14 @@ import Link from "next/link"
 import { Zaam } from "./zaam"
 
 /** The last band before the footer: one line, one action, and ZAAM. */
-export function ClosingBand({ title, text }: { title: string; text: string }) {
+type ClosingBandProps = {
+  title: string
+  text: string
+  /** What the button says. Each page has its own. */
+  action?: string
+}
+
+export function ClosingBand({ title, text, action = "Start Executing" }: ClosingBandProps) {
   return (
     <section className="overflow-hidden bg-bronze text-white">
       <div className="wrap grid items-end gap-6 md:grid-cols-[1.3fr_1fr]">
@@ -13,7 +20,7 @@ export function ClosingBand({ title, text }: { title: string; text: string }) {
             href="/download"
             className="btn mt-8 [--button-foreground:#fff] [--button-hover:#3a2a23] [--button:var(--ink)] [--ring:#fff]"
           >
-            Get the app
+            {action}
           </Link>
         </div>
         <Zaam

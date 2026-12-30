@@ -291,6 +291,22 @@ body:has(.site) {
     line-height: 1.45;
   }
 
+  .site .point {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .site .point::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 3px 3px 3px 0;
+    background: var(--bronze);
+  }
+
   .site .app-label {
     color: #a9afbb;
     font-size: 0.875rem;
